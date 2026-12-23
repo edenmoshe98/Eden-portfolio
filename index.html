@@ -2679,6 +2679,47 @@ footer{overflow-x:clip;overflow-y:visible}
   .hero-meta>div{padding-right:12px}
   .hero-meta>div+div{padding-left:14px}
 }
+
+/* ===== v70 everything raised up under the nav + tap-to-open on touch =====
+   The hero is no longer vertically centred inside a full 100svh screen
+   (that centring was the big empty gap between the nav bar and the
+   first line, worst on tall phones). It now starts right under the
+   nav, is only as tall as its content, and the marquee follows close
+   behind — so the whole page below it rises too. On touch screens the
+   pull-drag is gone: a plain tap opens the project with the same
+   smooth fly-out + sheet animation, and scrolling over the folders
+   never grabs one. Mouse/pen pull on desktop is unchanged. */
+.hero{justify-content:flex-start;min-height:0;
+  padding-top:92px;padding-bottom:22px}
+.hero-top{margin-bottom:clamp(14px,2vh,22px)}
+.hero-sub{margin-top:clamp(20px,3vh,34px)}
+.marquee{margin-top:30px}
+.sec-note .hint-tap{display:none}
+@media(pointer:coarse){
+  .sec-note .hint-pull{display:none}
+  .sec-note .hint-tap{display:inline}
+  .chapters .chapter-btn{cursor:pointer}
+  .chapters.anim .chapter.in:hover,
+  .chapters.anim .chapter.in:active{transform:none}
+  .chapters .chapter:not(.opening):hover .folder-tab{transform:none}
+  .chapters .chapter:active .folder-tab{transform:translateY(-2px)}
+}
+@media(min-width:761px){
+  /* smiley key sits beside I THINK, clear of the Hebrew line above it */
+  .hero-key{top:.02em}
+}
+@media(min-width:1024px){
+  /* sticker cluster raised with the hero so 404/dino are not clipped
+     by the hero's bottom edge */
+  .sticker-cluster{bottom:-14px}
+}
+@media(max-width:760px){
+  .hero{padding-top:68px;padding-bottom:10px}
+  .hero-top{margin-top:-10px;margin-bottom:20px}
+  .hero-sub{margin-top:22px}
+  .marquee{margin-top:18px}
+  .marquee.lime{margin-top:8px}
+}
 </style>
 </head>
 <body class="loading">
@@ -2743,7 +2784,7 @@ footer{overflow-x:clip;overflow-y:visible}
 <img class="xel rkey work-heart" style="--kglow:rgba(200,245,66,.50);rotate:7deg;animation-duration:9s" data-asset="assets/keys/key-heart.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><div class="xel hm work-dino" style="rotate:-4deg" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#ff1e9d"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><div class="xel errwin hm work-err" style="rotate:5deg" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div><div class="xel work-file" style="rotate:-8deg" aria-hidden="true"><svg viewBox="0 0 24 30" class="pxsvg file-svg" aria-hidden="true"><path d="M3 1h11l7 7v21H3z" fill="#2bff2b" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><path d="M14 1v7h7" fill="#12c90e" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><rect x="7" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="14" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="8" y="22" width="8" height="2.4" fill="#0a0a0a"/></svg></div>
   <div class="sec-head reveal">
     <h2>Selected<br><span class="outline">work</span> <span class="mag">✦</span></h2>
-    <p class="sec-note"><b>Pull a tab up</b> — or just tap it — to open a project.</p>
+    <p class="sec-note"><span class="hint-pull"><b>Pull a tab up</b> — or just tap it — to open a project.</span><span class="hint-tap"><b>Tap a tab</b> to open a project.</span></p>
   </div>
 
   <div class="filters" role="group" aria-label="Filter projects">
@@ -2874,9 +2915,10 @@ var CAT={branding:'Branding',campaign:'Campaign',print:'Editorial / Print',digit
 var chaptersEl=document.getElementById('chapters');
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)chaptersEl.classList.add('anim');
 var dotsEl=document.getElementById('dots');
-/* pull a tab for real: drag a folder up (touch or mouse) and it follows
-   your finger; release past the threshold and the project opens.
-   A plain tap/click still opens via the click handler. */
+/* pull a tab for real (mouse/pen only): drag a folder up and it follows
+   the pointer; release past the threshold and the project opens.
+   Touch never pulls — a plain tap opens via the click handler, so
+   scrolling over the folders on a phone stays plain scrolling. */
 function attachPull(a,btn){
   var startX=0,startY=0,dy=0,active=false,pulling=false;
   function begin(x,y){startX=x;startY=y;dy=0;active=true;pulling=false;}
@@ -2918,15 +2960,7 @@ function attachPull(a,btn){
     finish(true);
   });
   btn.addEventListener('pointercancel',function(){finish(false);});
-  /* touch: non-passive move so an upward pull can hold the scroll */
-  btn.addEventListener('touchstart',function(e){
-    var t=e.touches[0];begin(t.clientX,t.clientY);
-  },{passive:true});
-  btn.addEventListener('touchmove',function(e){
-    var t=e.touches[0];move(t.clientX,t.clientY,e);
-  },{passive:false});
-  btn.addEventListener('touchend',function(){finish(true);});
-  btn.addEventListener('touchcancel',function(){finish(false);});
+  /* no touch handlers on purpose: tap-to-open only on touch screens */
 }
 PROJECTS.forEach(function(p,i){
   var a=document.createElement('article');
