@@ -2330,14 +2330,16 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
    away; the hand reopens at ~2.7s and everything returns. Software
    icons are the stones: Ae/Ps/Id/Pr across the knuckles, Ai big in
    the centre, Dw green on the thumb. Floats gently; plays by itself
-   while the footer is on screen. Press = snap now. ===== */
+   while the footer is on screen. Press = snap now. Only the animated
+   glove is in the page — no static poster under it (that showed
+   through the transparency as a second, stuck glove). ===== */
 .foot-gauntlet{pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;
   z-index:3;aspect-ratio:760/1064;
   width:clamp(230px,22vw,340px);right:clamp(10px,3vw,64px);top:6px;
   animation:gauntfloat 7s ease-in-out infinite;
   filter:drop-shadow(0 26px 34px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(255,30,157,.18))}
 .g-stage{position:absolute;inset:0;display:block}
-.foot-gauntlet .g-poster,.foot-gauntlet .g-video{position:absolute;inset:0;
+.foot-gauntlet .g-video{position:absolute;inset:0;
   width:100%;height:100%;object-fit:contain;display:block;
   transition:filter .25s ease}
 /* mobile: the gauntlet sits in flow, centred above the footer title,
@@ -2345,7 +2347,7 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
 @media(max-width:760px){
   .foot-gauntlet{position:relative;right:auto;top:auto;display:block;
     width:min(212px,56vw);margin:-72px auto 12px}}
-.foot-gauntlet:hover .g-poster,.foot-gauntlet:hover .g-video{filter:brightness(1.07)}
+.foot-gauntlet:hover .g-video{filter:brightness(1.07)}
 .foot-gauntlet:focus-visible{outline:2.5px solid var(--lime);outline-offset:6px;border-radius:24px}
 @keyframes gauntfloat{0%,100%{transform:translateY(0) rotate(1.1deg)}
   50%{transform:translateY(-10px) rotate(-.7deg)}}
@@ -2500,6 +2502,14 @@ footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-awa
 @media(max-width:760px){
   .chapters .chapter .folder-tab{padding:2px 20px 7px;gap:10px}
 }
+
+/* ===== v53 project boards in one full vertical sequence: every board
+   full-width, one after another in original order — no grid, no halves.
+   All boards are 16:9 (the two banners 1440/375), so each fills the
+   case width exactly; scroll the sheet to walk through the project. ===== */
+.gallery{display:flex;flex-direction:column;gap:clamp(18px,2.6vw,32px)}
+.gallery figure,.gallery figure.full,.gallery figure.half{width:100%;flex:none}
+.gallery button{border-radius:12px}
 </style>
 </head>
 <body class="loading">
@@ -2610,7 +2620,7 @@ footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-awa
 </section>
 
 <footer id="contact">
-<div class="xel foot-dino" style="rotate:-4deg" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#ff1e9d"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><button class="xel foot-gauntlet" id="footGauntlet" type="button" aria-label="Golden infinity gauntlet with After Effects, Photoshop, InDesign and Premiere icons across the knuckles, Illustrator in the centre and Dreamweaver on the thumb. It snaps by itself and the footer vanishes, then returns. Press to snap now"><span class="g-stage" aria-hidden="true"><img class="g-poster" data-asset="assets/gauntlet-poster.webp" alt="" width="760" height="1064" draggable="false" loading="eager" decoding="async"><video class="g-video" id="gauntVideo" data-asset="assets/gauntlet-snap.webm" width="640" height="896" muted defaultmuted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="snap-flash" aria-hidden="true"></span><span class="snap-ring" aria-hidden="true"></span><span class="snap-ring r2" aria-hidden="true"></span></span></button><div class="xel kc-pair hm foot-ctrl" style="rotate:4deg" aria-hidden="true"><img class="kc-wide rkey" style="--kglow:rgba(255,122,198,.50);animation-duration:9s" data-asset="assets/keys/key-ctrl.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><img class=" rkey" style="--kglow:rgba(255,30,157,.50);animation-duration:8s;animation-delay:-2s" data-asset="assets/keys/key-z.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"></div><div class="xel errwin hm foot-err" style="rotate:-6deg" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div>
+<div class="xel foot-dino" style="rotate:-4deg" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#ff1e9d"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><button class="xel foot-gauntlet" id="footGauntlet" type="button" aria-label="Golden infinity gauntlet with After Effects, Photoshop, InDesign and Premiere icons across the knuckles, Illustrator in the centre and Dreamweaver on the thumb. It snaps by itself and the footer vanishes, then returns. Press to snap now"><span class="g-stage" aria-hidden="true"><video class="g-video" id="gauntVideo" data-asset="assets/gauntlet-snap.webm" width="640" height="896" muted defaultmuted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="snap-flash" aria-hidden="true"></span><span class="snap-ring" aria-hidden="true"></span><span class="snap-ring r2" aria-hidden="true"></span></span></button><div class="xel kc-pair hm foot-ctrl" style="rotate:4deg" aria-hidden="true"><img class="kc-wide rkey" style="--kglow:rgba(255,122,198,.50);animation-duration:9s" data-asset="assets/keys/key-ctrl.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><img class=" rkey" style="--kglow:rgba(255,30,157,.50);animation-duration:8s;animation-delay:-2s" data-asset="assets/keys/key-z.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"></div><div class="xel errwin hm foot-err" style="rotate:-6deg" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div>
   <h2 class="foot-title"><span class="ft-line ft-l1">Let's make</span><span class="ft-line ft-l2">letters</span><span class="ft-line ft-l3">speak!<span class="star ft-star" aria-hidden="true"></span></span></h2>
   <div class="foot-cta">
     <a class="cta" href="#work">See the work <span class="star"></span></a>
@@ -2824,10 +2834,8 @@ function fillCase(i){
   var gal=panel.querySelector('.gallery'); gal.innerHTML='';
   for(var k=1;k<=p.n;k++){
     (function(k){
-      var wide=(k===1)||(k%5===0)||imgAspect(p,k)==='1440/375';
-      if(!wide&&k===p.n)wide=true; /* never leave a lone half */
       var fig=document.createElement('figure');
-      fig.className=wide?'full':'half';
+      fig.className='full'; /* one board after another, full width */
       var vs=vidSrc(p,k);
       fig.innerHTML='<button aria-label="Enlarge '+p.t+' board '+k+' of '+p.n+'" style="aspect-ratio:'+imgAspect(p,k)+'">'+
         (vs?'<video src="'+vs+'" poster="'+imgSrc(p,k)+'" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true"'+(reduced?'':' autoplay')+'></video>'
@@ -3362,6 +3370,11 @@ if(gauntEl){
   var fallbackStarted=false;
   var SNAP_AT=1.45, RETURN_AT=2.7;
   var phase='idle', timer=null, raf=null, inView=false;
+  /* no poster image: nudge the video to its first frame so the open
+     hand is what rests on screen between snaps */
+  if(vid) vid.addEventListener('loadeddata',function(){
+    if(phase==='idle'){ try{ vid.currentTime=0.01; }catch(e){} }
+  });
   var snappedDone=false, returnedDone=false, fallbackTimers=[];
   function dustBurst(){
     if(reduced)return;
@@ -3411,7 +3424,7 @@ if(gauntEl){
   function fallback(){
     if(fallbackStarted)return; fallbackStarted=true;
     /* video could not play (old browser): keep the same beats
-       on timers over the still poster */
+       on timers so the footer still dusts away and returns */
     fallbackTimers.push(setTimeout(doSnap,SNAP_AT*1000));
     fallbackTimers.push(setTimeout(doReturn,RETURN_AT*1000));
     fallbackTimers.push(setTimeout(finish,3150));
