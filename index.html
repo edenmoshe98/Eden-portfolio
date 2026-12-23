@@ -2448,6 +2448,39 @@ footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-awa
   .bf-body small{font-size:12.5px}
   .folder-tab .ft-cat{font-size:13.5px}
 }
+
+/* ===== v48 desktop: folder tabs hug their own label — each tab is only
+   as wide as its number + name, instead of one long fixed width ===== */
+@media(min-width:761px){
+  .folder-tab{width:max-content;
+    max-width:calc(100% - var(--tabx,0%));
+    padding:2px 26px 8px}
+  .folder-tab .ft-title{margin-left:0;min-width:0}
+}
+
+/* ===== v51 pill labels centred on both axes, pill sized to its label:
+   filter buttons + tool chips. Each pill hugs its own text (width follows
+   the label, never stretched by its row/column), and the label is centred
+   horizontally and vertically. The Minecraft capitals sit in the top
+   three-quarters of the em box (cap height .75em, descent .25em), so the
+   vertical padding is optically balanced — a touch more above the text
+   than below — and the right padding gives back the last glyph's side
+   bearing plus the trailing letter-spacing, so the ink itself, not just
+   the text box, lands dead centre. ===== */
+.filters,.tools{align-items:flex-start}
+.filters button,.tools span{display:inline-flex;align-items:center;
+  justify-content:center;text-align:center;line-height:1;white-space:nowrap;
+  width:max-content;max-width:100%;flex:0 0 auto}
+.filters button{min-height:0;
+  padding:calc(10.5px + .125em) calc(17px - .09em) calc(10.5px - .125em) 17px}
+.tools span{
+  padding:calc(10px + .125em) calc(16px - .09em) calc(10px - .125em) 16px}
+@media(min-width:761px){
+  .filters button{
+    padding:calc(10.5px + .125em) calc(20px - .09em) calc(10.5px - .125em) 20px}
+  .tools span{
+    padding:calc(10.5px + .125em) calc(18px - .09em) calc(10.5px - .125em) 18px}
+}
 </style>
 </head>
 <body class="loading">
