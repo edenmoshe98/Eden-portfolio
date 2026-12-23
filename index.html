@@ -2324,10 +2324,12 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
   .foot-apps{right:calc(50% - 610px)}
 }
 
-/* ===== v49 infinity gauntlet — Eden's own snap GIF (Adobe-Snap-Soft),
-   compressed to a transparent WebM: open hand, fingers curl, thumb
-   meets middle finger with a flash at ~1.45s and the footer dusts
-   away; the hand reopens at ~2.7s and everything returns. Software
+/* ===== v49/v73 pink snap gauntlet — Eden's EDEN-Pink-Snap GIF as a
+   transparent WebM (3.09s): open hand, fingers curl, snap with a glow
+   at ~1.42s. Sequence: the snap dusts the whole footer away — title,
+   button, bar, stickers, then the glove itself — leaving only the
+   CTRL+Z keys below, which press themselves (undo) and bring the
+   whole footer back; then the animation resets and loops. Software
    icons are the stones: Ae/Ps/Id/Pr across the knuckles, Ai big in
    the centre, Dw green on the thumb. Floats gently; plays by itself
    while the footer is on screen. Press = snap now. Only the animated
@@ -2352,7 +2354,7 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
 @keyframes gauntfloat{0%,100%{transform:translateY(0) rotate(1.1deg)}
   50%{transform:translateY(-10px) rotate(-.7deg)}}
 /* shockwave + flash exactly where thumb meets middle finger */
-.snap-ring{position:absolute;left:29%;top:23%;width:20%;aspect-ratio:1;z-index:2;
+.snap-ring{position:absolute;left:36%;top:19%;width:20%;aspect-ratio:1;z-index:2;
   border:3px solid var(--lime);border-radius:50%;opacity:0;pointer-events:none;
   transform:translate(-50%,-50%) scale(.3)}
 .snap-ring.r2{border-color:var(--magenta);animation-delay:.09s}
@@ -2360,24 +2362,44 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
 .foot-gauntlet.ringing .snap-ring.r2{animation:ringout .75s ease-out .09s}
 @keyframes ringout{0%{opacity:.9;transform:translate(-50%,-50%) scale(.3)}
   100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
-.snap-flash{position:absolute;left:29%;top:23%;width:20%;aspect-ratio:1;z-index:2;
+.snap-flash{position:absolute;left:36%;top:19%;width:20%;aspect-ratio:1;z-index:2;
   border-radius:50%;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.4);
   background:radial-gradient(circle,rgba(255,255,238,.95) 0%,rgba(200,245,66,.8) 30%,rgba(255,30,157,.4) 58%,transparent 70%)}
 .foot-gauntlet.ringing .snap-flash{animation:snapflash .45s ease-out}
 @keyframes snapflash{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}
   100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
-/* the snap dusts the whole footer section away — title, buttons, bar
-   and stickers — then it all drifts back when the hand reopens */
+/* the snap dusts the whole footer away — title, button, bar and
+   stickers first, then the glove itself — everything except the
+   CTRL+Z keys below: they stay on the black screen, glow, press
+   themselves, and the undo brings the whole footer back */
 footer .foot-title,footer .foot-cta,footer .foot-bar,
-footer .foot-dino,footer .foot-ctrl,footer .foot-err{
-  transition:opacity .95s ease,transform .95s cubic-bezier(.3,.7,.4,1),filter .95s ease,visibility 0s}
+footer .foot-dino,footer .foot-err{
+  transition:opacity .8s ease,transform .8s cubic-bezier(.3,.7,.4,1),filter .8s ease,visibility 0s}
 footer.snapped-away .foot-title{opacity:0;transform:translateY(-26px) skewX(-4deg);filter:blur(7px);transition-delay:.05s}
 footer.snapped-away .foot-cta{opacity:0;transform:translateY(20px);filter:blur(6px);transition-delay:.16s;pointer-events:none}
 footer.snapped-away .foot-bar{opacity:0;transform:translateY(16px);filter:blur(6px);transition-delay:.26s}
 footer.snapped-away .foot-dino{opacity:0!important;filter:blur(5px) grayscale(.7);transition-delay:.1s}
-footer.snapped-away .foot-ctrl{opacity:0!important;filter:blur(5px) grayscale(.7);transition-delay:.2s}
 footer.snapped-away .foot-err{opacity:0!important;filter:blur(5px) grayscale(.7);transition-delay:0s}
-footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-away .foot-bar{visibility:hidden;transition:opacity .95s ease,transform .95s cubic-bezier(.3,.7,.4,1),filter .95s ease,visibility 0s 1s}
+footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-away .foot-bar{visibility:hidden;transition:opacity .8s ease,transform .8s cubic-bezier(.3,.7,.4,1),filter .8s ease,visibility 0s .85s}
+/* the glove lingers in its snapped pose a beat, then dusts away too */
+.foot-gauntlet{transition:opacity .55s ease,filter .55s ease}
+footer.glove-away .foot-gauntlet{opacity:0;filter:blur(6px) grayscale(.4);pointer-events:none}
+/* CTRL+Z: the survivor. It glows while everything else is gone… */
+.foot-ctrl{z-index:5;transition:filter .5s ease}
+.foot-ctrl .ctrl-key{animation-duration:9s}
+.foot-ctrl .z-key{animation-duration:8s;animation-delay:-2s}
+footer.snapped-away .foot-ctrl{filter:drop-shadow(0 0 22px rgba(255,30,157,.75)) drop-shadow(0 0 44px rgba(200,245,66,.35))}
+/* …then presses itself: CTRL goes down and holds, Z taps on top */
+footer.undo-press .foot-ctrl img{animation:undopress .62s cubic-bezier(.3,.7,.4,1) both}
+footer.undo-press .foot-ctrl .z-key{animation-delay:.14s}
+@keyframes undopress{0%{translate:0 0;scale:1;filter:brightness(1)}
+  22%{translate:0 8px;scale:.93;filter:brightness(1.35) drop-shadow(0 0 18px rgba(200,245,66,.8))}
+  68%{translate:0 8px;scale:.93;filter:brightness(1.3) drop-shadow(0 0 18px rgba(200,245,66,.8))}
+  100%{translate:0 0;scale:1;filter:brightness(1.12)}}
+.undo-ring{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;z-index:2;
+  border:3px solid var(--lime);border-radius:50%;opacity:0;pointer-events:none;
+  transform:translate(-50%,-50%) scale(.4)}
+footer.undo-press .undo-ring{animation:ringout .7s ease-out .16s}
 .dustp{position:absolute;width:5px;height:5px;z-index:4;pointer-events:none;
   animation:dustfly 1.5s ease-out forwards}
 @keyframes dustfly{0%{opacity:1;transform:translate(0,0) rotate(0deg)}
@@ -2385,7 +2407,7 @@ footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-awa
 @media(prefers-reduced-motion:reduce){
   .foot-gauntlet{animation:none}
   footer .foot-title,footer .foot-cta,footer .foot-bar,
-  footer .foot-dino,footer .foot-ctrl,footer .foot-err{transition:opacity .3s ease}}
+  footer .foot-dino,footer .foot-err{transition:opacity .3s ease}}
 
 /* ===== v47 Minecraft pixel font (Eden's file): running text + all pixel
    text. Wider than VT323, so small sizes step down and tracking tightens.
@@ -2768,6 +2790,49 @@ footer{overflow-x:clip;overflow-y:visible}
   h1{font-size:clamp(32px,10.3vw,64px)}
   .hero-key{left:8.02em;right:auto;top:-.06em;width:.82em}
 }
+
+/* ===== v73 pink gauntlet sequence (see v49 block): on mobile the
+   CTRL+Z keys join the footer flow under the glove — they are part
+   of the animation now, so they can no longer hide on phones ===== */
+@media(max-width:760px){
+  footer .foot-ctrl{order:4;position:relative;left:auto;right:auto;
+    bottom:auto;width:min(176px,48vw);margin:22px auto 0}
+  footer .foot-bar{order:5}
+}
+/* ===== v74 clean titles: hero + footer share one system — a single
+   typeface (Archivo 900), uppercase, flush alignment, tight leading,
+   white with one magenta accent word and lime punctuation. No more
+   outline / serif-italic / italic mixing. The hero sub is now just
+   the role line. ===== */
+h1{line-height:.92;letter-spacing:-.025em}
+h1 .row:last-child{margin-left:0}
+h1 .mag{font-style:normal}
+.hero-sub p{font-size:clamp(17px,1.6vw,21px);font-weight:700;
+  letter-spacing:.01em;color:var(--white)}
+@media(min-width:761px){
+  h1{font-size:clamp(56px,8.6vw,128px)}
+}
+@media(max-width:760px){
+  h1{font-size:clamp(31px,8.8vw,52px)}
+  .hero-sub p{font-size:16.5px}
+}
+/* smiley key flows inline after the comma, sized to the cap height */
+h1 .hero-key{position:relative;display:inline-block;left:auto;right:auto;
+  top:auto;width:.78em;height:auto;vertical-align:-.06em;margin-left:.16em}
+/* footer title, same clean system, centred */
+footer h2.foot-title{line-height:.92;letter-spacing:-.025em;
+  font-size:clamp(64px,8.8vw,128px)}
+.foot-title .ft-l1,.foot-title .ft-l2,.foot-title .ft-l3{
+  font-family:var(--font);font-style:normal;font-weight:900;
+  text-transform:uppercase;font-size:1em;letter-spacing:inherit;
+  margin:0;-webkit-text-stroke:0;text-shadow:none;background:none}
+.foot-title .ft-l1,.foot-title .ft-l2{color:var(--white)}
+.foot-title .ft-l3{color:var(--magenta)}
+.foot-title .ft-star{width:.3em;height:.3em;margin-left:.18em;
+  vertical-align:.4em;background:var(--lime)}
+@media(max-width:760px){
+  footer h2.foot-title{font-size:clamp(42px,11.5vw,56px)}
+}
 </style>
 </head>
 <body class="loading">
@@ -2805,13 +2870,12 @@ footer{overflow-x:clip;overflow-y:visible}
 <header class="hero" id="top">
   <div class="xel errwin hm hero-err" style="rotate:-5deg;animation-duration:7.5s" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div><div class="xel gbars hm hero-gbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><img class="xel hm rkey hero-code" style="--kglow:rgba(255,30,157,.45);rotate:-7deg;animation-duration:8s" data-asset="assets/keys/key-code.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><div id="stars" aria-hidden="true"></div>
   <h1 id="headline">
-    <img class="xel rkey hero-key" style="--kglow:rgba(255,30,157,.50);rotate:6deg;animation-duration:9s" data-asset="assets/keys/key-smiley.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
-    <span class="row">Bold <span class="mag">design,</span></span>
-    <span class="row"><span class="outline">Sharp</span> <span class="serif">thinking</span><span class="lim">.</span></span>
+    <span class="row">Bold <span class="mag">design,</span><img class="xel rkey hero-key" style="--kglow:rgba(255,30,157,.50);rotate:6deg;animation-duration:9s" data-asset="assets/keys/key-smiley.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"></span>
+    <span class="row">Sharp thinking<span class="lim">.</span></span>
   </h1>
 
   <div class="hero-sub">
-    <p><b>Eden Moshe, Senior Graphic &amp; Brand Designer.</b> I build brands and visual languages, and design campaigns, editorial, packaging and digital experiences.</p>
+    <p>Senior Graphic &amp; Brand Designer.</p>
     <a class="cta" href="#work">See the work <span class="star"></span></a>
     <div class="sticker-cluster" aria-hidden="true"><div class="xel px404 cluster-404" style="rotate:-6deg" aria-hidden="true"><svg viewBox="0 0 23 11" class="pxsvg" aria-hidden="true"><g fill="#ff1e9d"><rect x="4" y="0" width="2" height="1"/><rect x="9" y="0" width="5" height="1"/><rect x="20" y="0" width="2" height="1"/><rect x="3" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="13" y="1" width="2" height="1"/><rect x="19" y="1" width="3" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="2" height="1"/><rect x="13" y="2" width="2" height="1"/><rect x="18" y="2" width="2" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="1" y="3" width="2" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="2" height="1"/><rect x="13" y="3" width="2" height="1"/><rect x="17" y="3" width="2" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="0" y="4" width="2" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="8" y="4" width="2" height="1"/><rect x="13" y="4" width="2" height="1"/><rect x="16" y="4" width="2" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="0" y="5" width="7" height="1"/><rect x="8" y="5" width="2" height="1"/><rect x="13" y="5" width="2" height="1"/><rect x="16" y="5" width="7" height="1"/><rect x="0" y="6" width="7" height="1"/><rect x="8" y="6" width="2" height="1"/><rect x="13" y="6" width="2" height="1"/><rect x="16" y="6" width="7" height="1"/><rect x="4" y="7" width="2" height="1"/><rect x="8" y="7" width="2" height="1"/><rect x="13" y="7" width="2" height="1"/><rect x="20" y="7" width="2" height="1"/><rect x="4" y="8" width="2" height="1"/><rect x="8" y="8" width="2" height="1"/><rect x="13" y="8" width="2" height="1"/><rect x="20" y="8" width="2" height="1"/><rect x="4" y="9" width="2" height="1"/><rect x="8" y="9" width="2" height="1"/><rect x="13" y="9" width="2" height="1"/><rect x="20" y="9" width="2" height="1"/><rect x="4" y="10" width="2" height="1"/><rect x="9" y="10" width="5" height="1"/><rect x="20" y="10" width="2" height="1"/></g></svg></div><div class="xel cluster-dino" style="rotate:-3deg;animation-duration:8s" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#ff1e9d"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><div class="xel cluster-file" style="rotate:8deg" aria-hidden="true"><svg viewBox="0 0 24 30" class="pxsvg file-svg" aria-hidden="true"><path d="M3 1h11l7 7v21H3z" fill="#2bff2b" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><path d="M14 1v7h7" fill="#12c90e" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><rect x="7" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="14" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="8" y="22" width="8" height="2.4" fill="#0a0a0a"/></svg></div></div>
   </div>
@@ -2866,7 +2930,7 @@ footer{overflow-x:clip;overflow-y:visible}
 </section>
 
 <footer id="contact">
-<div class="xel foot-dino" style="rotate:-4deg" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#ff1e9d"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><button class="xel foot-gauntlet" id="footGauntlet" type="button" aria-label="Golden infinity gauntlet with After Effects, Photoshop, InDesign and Premiere icons across the knuckles, Illustrator in the centre and Dreamweaver on the thumb. It snaps by itself and the footer vanishes, then returns. Press to snap now"><span class="g-stage" aria-hidden="true"><video class="g-video" id="gauntVideo" data-asset="assets/gauntlet-snap.webm" width="640" height="896" muted defaultmuted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="snap-flash" aria-hidden="true"></span><span class="snap-ring" aria-hidden="true"></span><span class="snap-ring r2" aria-hidden="true"></span></span></button><div class="xel kc-pair hm foot-ctrl" style="rotate:4deg" aria-hidden="true"><img class="kc-wide rkey" style="--kglow:rgba(255,122,198,.50);animation-duration:9s" data-asset="assets/keys/key-ctrl.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><img class=" rkey" style="--kglow:rgba(255,30,157,.50);animation-duration:8s;animation-delay:-2s" data-asset="assets/keys/key-z.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"></div><div class="xel errwin hm foot-err" style="rotate:-6deg" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div>
+<div class="xel foot-dino" style="rotate:-4deg" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#ff1e9d"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><button class="xel foot-gauntlet" id="footGauntlet" type="button" aria-label="Pink translucent gauntlet with After Effects, Photoshop, InDesign and Premiere keycaps across the knuckles, Illustrator in the centre and Dreamweaver on the thumb. It snaps by itself, the footer vanishes, then the Ctrl Z keys below press themselves and bring it back. Press to snap now"><span class="g-stage" aria-hidden="true"><video class="g-video" id="gauntVideo" data-asset="assets/gauntlet-pink.webm" width="640" height="896" muted defaultmuted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="snap-flash" aria-hidden="true"></span><span class="snap-ring" aria-hidden="true"></span><span class="snap-ring r2" aria-hidden="true"></span></span></button><div class="xel kc-pair foot-ctrl" style="rotate:4deg" aria-hidden="true"><img class="kc-wide rkey ctrl-key" style="--kglow:rgba(255,122,198,.50)" data-asset="assets/keys/key-ctrl.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><img class="rkey z-key" style="--kglow:rgba(255,30,157,.50)" data-asset="assets/keys/key-z.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><span class="undo-ring" aria-hidden="true"></span></div><div class="xel errwin hm foot-err" style="rotate:-6deg" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div>
   <h2 class="foot-title"><span class="ft-line ft-l1">Ready</span><span class="ft-line ft-l2">when you</span><span class="ft-line ft-l3">are<span class="star ft-star" aria-hidden="true"></span></span></h2>
   <div class="foot-cta">
     <a class="cta" href="https://www.instagram.com/edenmoshe_design" target="_blank" rel="noopener noreferrer" aria-label="Let's connect on Instagram">Let's connect <span class="star"></span></a>
@@ -3566,14 +3630,15 @@ if(tamaEl){
   });
 }
 
-/* ---- infinity gauntlet: Eden's snap GIF as transparent WebM.
-   It plays by itself while the footer is on screen: at the snap
-   (~1.45s, the flash in her animation) the whole footer dusts
-   away, and when the hand reopens (~2.7s) everything drifts back.
-   Then it rests open a few seconds and snaps again. Pressing it
-   snaps right away; pressing mid-vanish reopens the hand.
-   Thresholds are read off the video clock, so the footer always
-   moves with the glove. ---- */
+/* ---- pink snap gauntlet: Eden's EDEN-Pink-Snap GIF as transparent
+   WebM (3.09s). It plays by itself while the footer is on screen:
+   at the snap (~1.42s, read off the video clock) the whole footer
+   dusts away — title, button, bar, stickers, then the glove itself
+   — leaving only the CTRL+Z keys below on the black screen. The
+   keys glow, press themselves (CTRL holds, Z taps), and the undo
+   brings the whole footer back with the glove reset open. Then it
+   rests a few seconds and the sequence loops. Pressing the glove
+   snaps right away; pressing while vanished jumps to the undo. ---- */
 var gauntEl=document.getElementById('footGauntlet');
 if(gauntEl){
   var footEl=gauntEl.closest('footer');
@@ -3585,15 +3650,19 @@ if(gauntEl){
     if(vid.readyState===0)try{vid.load()}catch(e){} }
   var canWebm=!!(vid && vid.canPlayType &&
     vid.canPlayType('video/webm; codecs="vp9"'));
-  var fallbackStarted=false;
-  var SNAP_AT=1.45, RETURN_AT=2.7;
+  var SNAP_AT=1.42;          /* thumb meets finger, glow flashes */
+  var GLOVE_AWAY_MS=550;     /* snapped pose lingers, then dusts */
+  var PRESS_MS=1100;         /* black beat with only CTRL+Z, then it presses */
+  var RETURN_MS=500;         /* keys bottom out -> footer returns */
+  var REST_MS=3600;          /* open hand rests before the next snap */
   var phase='idle', timer=null, raf=null, inView=false;
+  var snappedDone=false, pressedDone=false, returnedDone=false;
+  var beatTimers=[];
   /* no poster image: nudge the video to its first frame so the open
      hand is what rests on screen between snaps */
   if(vid) vid.addEventListener('loadeddata',function(){
     if(phase==='idle'){ try{ vid.currentTime=0.01; }catch(e){} }
   });
-  var snappedDone=false, returnedDone=false, fallbackTimers=[];
   function dustBurst(){
     if(reduced)return;
     var fr=footEl.getBoundingClientRect(), gr=gauntEl.getBoundingClientRect(),
@@ -3610,77 +3679,89 @@ if(gauntEl){
     }
   }
   function later(ms,fn){ clearTimeout(timer); timer=setTimeout(fn,ms); }
+  function beat(ms,fn){ beatTimers.push(setTimeout(fn,ms)); }
+  function clearBeats(){ beatTimers.forEach(clearTimeout); beatTimers=[]; }
+  function resetGlove(){
+    try{ vid.pause(); vid.currentTime=0.01; }catch(e){}
+  }
   function doSnap(){
     if(snappedDone)return; snappedDone=true;
+    cancelAnimationFrame(raf); raf=null;
     gauntEl.classList.remove('ringing'); void gauntEl.offsetWidth;
     gauntEl.classList.add('ringing');
     footEl.classList.add('snapped-away');
     dustBurst();
+    beat(GLOVE_AWAY_MS,function(){
+      footEl.classList.add('glove-away');
+      dustBurst();
+    });
+    beat(PRESS_MS,doPress);
+  }
+  function doPress(){
+    if(pressedDone)return; pressedDone=true;
+    footEl.classList.remove('undo-press'); void footEl.offsetWidth;
+    footEl.classList.add('undo-press');
+    beat(RETURN_MS,doReturn);
   }
   function doReturn(){
     if(returnedDone)return; returnedDone=true;
     gauntEl.classList.remove('ringing');
-    footEl.classList.remove('snapped-away');
+    resetGlove(); /* footer returns with the hand open — animation reset */
+    footEl.classList.remove('snapped-away','glove-away');
     dustBurst();
-  }
-  function watch(){
-    if(phase!=='playing')return;
-    var t=vid.currentTime;
-    if(t>=SNAP_AT)doSnap();
-    if(t>=RETURN_AT)doReturn();
-    raf=requestAnimationFrame(watch);
+    beat(950,finish);
   }
   function finish(){
-    /* back to the open hand, rest, then snap again while in view */
-    cancelAnimationFrame(raf); raf=null;
-    fallbackTimers.forEach(clearTimeout); fallbackTimers=[];
-    doReturn();
+    /* settled back, keys released, rest, then snap again while in view */
+    clearBeats();
+    footEl.classList.remove('undo-press','snapped-away','glove-away');
+    gauntEl.classList.remove('ringing');
     phase='idle';
-    try{ vid.pause(); vid.currentTime=0; }catch(e){}
-    if(inView) later(3800,startSnap);
+    if(inView) later(REST_MS,startSnap);
   }
-  function fallback(){
-    if(fallbackStarted)return; fallbackStarted=true;
-    /* video could not play (old browser): keep the same beats
-       on timers so the footer still dusts away and returns */
-    fallbackTimers.push(setTimeout(doSnap,SNAP_AT*1000));
-    fallbackTimers.push(setTimeout(doReturn,RETURN_AT*1000));
-    fallbackTimers.push(setTimeout(finish,3150));
+  function watch(){
+    if(phase!=='playing' || snappedDone)return;
+    if(vid.currentTime>=SNAP_AT){ doSnap(); return; }
+    raf=requestAnimationFrame(watch);
   }
   function startSnap(){
     if(phase!=='idle')return;
-    phase='playing'; snappedDone=false; returnedDone=false;
-    fallbackStarted=false;
+    phase='playing'; snappedDone=false; pressedDone=false; returnedDone=false;
+    clearBeats();
     gauntEl.classList.remove('ringing');
-    if(!canWebm){ fallback(); return; }
-    var played=false;
+    footEl.classList.remove('undo-press','snapped-away','glove-away');
+    if(!canWebm){ beat(SNAP_AT*1000,doSnap); return; }
     try{
       vid.muted=true;
       if(vid.readyState>0)vid.currentTime=0;
       var pr=vid.play();
-      if(pr && pr.then) pr.then(function(){ played=true; raf=requestAnimationFrame(watch); })
-        .catch(function(){ if(phase==='playing')fallback(); });
-      else { played=true; raf=requestAnimationFrame(watch); }
-    }catch(e){ fallback(); }
+      if(pr && pr.then) pr.then(function(){ raf=requestAnimationFrame(watch); })
+        .catch(function(){ if(phase==='playing' && !snappedDone)doSnap(); });
+      else raf=requestAnimationFrame(watch);
+    }catch(e){ doSnap(); }
     /* safety: if playback stalls before the snap (refused, still
-       buffering, or the clock never advances), run the beats on
+       buffering, or the clock never advances), run the sequence on
        timers instead of stranding the footer half-vanished */
-    fallbackTimers.push(setTimeout(function(){
+    beat(1600,function(){
       if(phase==='playing' && !snappedDone &&
-         (vid.paused || vid.currentTime<0.15))fallback();
-    },1400));
+         (vid.paused || vid.currentTime<0.15))doSnap();
+    });
   }
   function stopLoop(){
     clearTimeout(timer); timer=null;
     cancelAnimationFrame(raf); raf=null;
-    fallbackTimers.forEach(clearTimeout); fallbackTimers=[];
+    clearBeats();
     /* never leave the footer vanished behind the visitor's back */
-    phase='idle'; snappedDone=false; returnedDone=false;
+    phase='idle'; snappedDone=false; pressedDone=false; returnedDone=false;
     gauntEl.classList.remove('ringing');
-    footEl.classList.remove('snapped-away');
-    try{ vid.pause(); vid.currentTime=0; }catch(e){}
+    footEl.classList.remove('undo-press','snapped-away','glove-away');
+    resetGlove();
   }
-  if(vid) vid.addEventListener('ended',function(){ if(phase==='playing')finish(); });
+  /* the video ending mid-sequence is fine: the beats own the timing
+     from the snap on, and doReturn resets the glove open */
+  if(vid) vid.addEventListener('ended',function(){
+    if(phase==='playing' && returnedDone)finish();
+  });
   /* Eden asked for the snap to happen by itself, so the gauntlet
      plays even when the OS asks for reduced motion (the dust burst
      still honours it). Low threshold: a sliver of glove on screen
@@ -3701,10 +3782,13 @@ if(gauntEl){
   gauntEl.addEventListener('click',function(){
     clearTimeout(timer);
     if(phase==='idle'){ inView=true; startSnap(); }
-    else if(snappedDone && !returnedDone){
-      /* press while vanished: jump to the hand reopening */
-      try{ vid.currentTime=RETURN_AT-.08; }catch(e){ doReturn(); }
+    else if(snappedDone && !pressedDone){
+      /* press while vanished: skip the wait, undo now */
+      clearBeats();
+      footEl.classList.add('glove-away');
+      doPress();
     }
+    else if(pressedDone && !returnedDone){ clearBeats(); doReturn(); }
   });
 }
 </script>
