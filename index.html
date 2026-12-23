@@ -2607,6 +2607,21 @@ footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-awa
   /* tamagotchi raised, clear of the strip above and the note below */
   .about-tama{top:-16px}
 }
+
+/* ===== v56 mobile only (<=760px; desktop untouched): smiley key nudged
+   right and up off the headline letters, and the lime strip +
+   tamagotchi raised further so neither sits on the About text.
+   The strip itself moves up (margin-top 24 -> 8) and leaves a taller
+   gap under it (margin-bottom 22 -> 66); the tamagotchi hangs from
+   just under the strip (top -16 -> -52), so its bottom clears the
+   sec-note line below by a wide margin at every phone width. ===== */
+@media(max-width:760px){
+  /* smiley: clear of the K of THINK and of the LETTER row beneath */
+  .hero-key{left:4.1em;top:-.08em}
+  /* lime strip raised, with room for the tamagotchi to hang in */
+  .marquee.lime{margin-top:8px;margin-bottom:66px}
+  .about-tama{top:-52px}
+}
 </style>
 </head>
 <body class="loading">
