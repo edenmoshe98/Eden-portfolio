@@ -272,8 +272,9 @@ body.in-work #dots{opacity:1;pointer-events:auto}
 @media(max-width:700px){.gallery figure.half{grid-column:1/13}}
 .gallery button{display:block;width:100%;padding:0;border:0;background:#111;border-radius:10px;overflow:hidden}
 .gallery button:focus-visible{outline:3px solid var(--magenta);outline-offset:4px}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
-.gallery button:hover img{transform:scale(1.04)}
+.gallery img,.gallery video{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.gallery video{display:block}
+.gallery button:hover img,.gallery button:hover video{transform:scale(1.04)}
 .gallery figcaption{display:flex;align-items:center;gap:9px;margin-top:10px;font-family:var(--mono);
   font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b6862}
 .gallery figcaption .star{width:11px;height:11px}
@@ -304,8 +305,9 @@ body.in-work #dots{opacity:1;pointer-events:auto}
 .lb-bar b{color:#fff;font-weight:600}
 .lb-bar .lb-count{color:var(--lime)}
 .lb-stage{flex:1;display:grid;place-items:center;min-height:0;padding:16px 0}
-.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;
+.lb-stage img,.lb-stage video{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;
   box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.lb-stage video{width:100%;aspect-ratio:16/9;background:#000}
 .lb-nav{display:flex;justify-content:center;gap:14px}
 .lb-nav button,.lb-close{width:54px;height:54px;border-radius:50%;border:2px solid var(--line);
   background:transparent;color:#fff;font-size:20px;display:grid;place-items:center;transition:.25s}
@@ -2541,7 +2543,7 @@ footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-awa
     <span><b class="lb-title"></b> &nbsp;<span class="lb-count"></span></span>
     <button class="lb-close" aria-label="Close viewer">✕</button>
   </div>
-  <div class="lb-stage"><img alt=""></div>
+  <div class="lb-stage"><img alt=""><video muted loop playsinline disablepictureinpicture hidden></video></div>
   <div class="lb-nav">
     <button class="lb-prev" aria-label="Previous image">←</button>
     <button class="lb-next" aria-label="Next image">→</button>
@@ -2553,10 +2555,10 @@ footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-awa
 <script>
 var PROJECTS=[
  {t:"LevelUp Fest",s:"90s gaming, live music & rave culture",tags:"Campaign · Festival · Motion",cat:"campaign",
-  slug:"levelup",n:12,webp:[1,10],cover:7,
+  slug:"levelup",n:13,webp:[],cover:8,videos:{3:"open",11:"brec"},
   d:"A festival identity with arcade blood: “Press start to party.” Chunky letterforms, pixel planets and rave posters for three days of 90s gaming, live music and nostalgia — louder."},
  {t:"Bluepalm Bay",s:"Beach resort",tags:"Branding · Hospitality · Motion",cat:"branding",
-  slug:"bluepalm",n:23,webp:[8,11,13],cover:1,
+  slug:"bluepalm",n:24,webp:[12],cover:1,videos:{9:"try",14:"letter4"},
   d:"A seaside resort & club brand — “Where luxury touches the tide.” Sun-striped photography, tall editorial type and a full system of menus, signage and social frames."},
  {t:"Naturélle",s:"Natural skincare brand",tags:"Branding · Packaging",cat:"branding",
   slug:"naturelle",n:21,webp:[],cover:1,
@@ -2579,6 +2581,7 @@ var PROJECTS=[
 ];
 function pad(x){return (x<10?'0':'')+x;}
 function imgSrc(p,i){return 'assets/work/'+p.slug+'-'+pad(i)+(p.webp.indexOf(i)>-1?'.webp':'.jpg');}
+function vidSrc(p,i){return (p.videos&&p.videos[i])?'assets/work/'+p.slug+'-'+p.videos[i]+'.webm':null;}
 function imgAspect(p,i){ /* the two wide banner boards */
   if(i===2&&(p.slug==='levelup'||p.slug==='bluepalm'))return '1440/375';
   return '16/9';
@@ -2714,8 +2717,10 @@ function fillCase(i){
       if(!wide&&k===p.n)wide=true; /* never leave a lone half */
       var fig=document.createElement('figure');
       fig.className=wide?'full':'half';
+      var vs=vidSrc(p,k);
       fig.innerHTML='<button aria-label="Enlarge '+p.t+' board '+k+' of '+p.n+'" style="aspect-ratio:'+imgAspect(p,k)+'">'+
-        '<img src="'+imgSrc(p,k)+'" alt="'+p.t+' — board '+k+' of '+p.n+'" loading="lazy" decoding="async"></button>';
+        (vs?'<video src="'+vs+'" poster="'+imgSrc(p,k)+'" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true"'+(reduced?'':' autoplay')+'></video>'
+           :'<img src="'+imgSrc(p,k)+'" alt="'+p.t+' — board '+k+' of '+p.n+'" loading="lazy" decoding="async">')+'</button>';
       fig.querySelector('button').addEventListener('click',function(){openLightbox(i,k);});
       gal.appendChild(fig);
     })(k);
@@ -2829,6 +2834,7 @@ function switchCase(el,dir){
   };
 }
 function closeCase(instant){
+  panel.querySelectorAll('video').forEach(function(v){v.pause();});
   if(!openEl&&!pop.classList.contains('show'))return;
   openEl=null; openIdx=-1; markOpen(null);
   pop.classList.remove('show');
@@ -2864,11 +2870,23 @@ document.querySelectorAll('.filters button').forEach(function(b){
 
 /* ---- lightbox ---- */
 var lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img'),
+    lbVid=lb.querySelector('video'),
     lbProj=0, lbPos=1, lbReturn=null;
 function showLb(){
-  var p=PROJECTS[lbProj];
-  lbImg.src=imgSrc(p,lbPos);
-  lbImg.alt=p.t+' — board '+lbPos+' of '+p.n;
+  var p=PROJECTS[lbProj], vs=vidSrc(p,lbPos);
+  lbVid.pause();
+  if(vs){
+    lbImg.hidden=true; lbVid.hidden=false;
+    lbVid.poster=imgSrc(p,lbPos);
+    if(lbVid.getAttribute('src')!==vs)lbVid.src=vs;
+    lbVid.setAttribute('aria-label',p.t+' — animated board '+lbPos+' of '+p.n);
+    if(!reduced)lbVid.play().catch(function(){});
+  }else{
+    lbVid.hidden=true; lbVid.removeAttribute('src'); lbVid.load();
+    lbImg.hidden=false;
+    lbImg.src=imgSrc(p,lbPos);
+    lbImg.alt=p.t+' — board '+lbPos+' of '+p.n;
+  }
   lb.querySelector('.lb-title').textContent=p.t;
   lb.querySelector('.lb-count').textContent=pad(lbPos)+' / '+pad(p.n);
 }
@@ -2879,6 +2897,7 @@ function openLightbox(i,k){
   lb.querySelector('.lb-close').focus();
 }
 function closeLightbox(){
+  lbVid.pause();
   lb.classList.remove('show'); document.body.style.overflow=document.body.classList.contains('pop-open')?'hidden':'';
   if(lbReturn)lbReturn.focus({preventScroll:true});
 }
