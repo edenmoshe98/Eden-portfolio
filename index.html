@@ -2582,6 +2582,31 @@ footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-awa
     text-align:center;gap:6px 20px}
   footer .foot-bar span{text-align:center}
 }
+
+/* ===== v55 mobile: smiley key beside THINK, strip + tamagotchi raised =====
+   The smiley now lives inside the headline, so it is anchored to the
+   "I think" row itself (em units scale with the headline) instead of a
+   percentage of the hero height — on a shorter phone screen it used to
+   drift down beside "letter"/"forms". Desktop keeps its old spot: the
+   em offsets below reproduce the previous hero-relative position. */
+@media(min-width:761px){
+  .hero-key{left:4.25em;right:auto;top:-.18em}
+}
+@media(min-width:761px) and (max-width:1023px){
+  .hero-key{left:4.3em;top:-.27em}
+}
+@media(max-width:760px){
+  /* smiley right after THINK, centred on that row */
+  .hero-key{left:3.85em;right:auto;top:.02em;width:.92em}
+  /* the 08 / Aa / HE-EN strip sits a touch higher */
+  .hero-meta{margin-top:16px}
+  /* marquee strips raised a bit; the lime strip leaves extra room
+     under it so the tamagotchi can rise into that gap */
+  .marquee{margin-top:24px}
+  .marquee.lime{margin-bottom:22px}
+  /* tamagotchi raised, clear of the strip above and the note below */
+  .about-tama{top:-16px}
+}
 </style>
 </head>
 <body class="loading">
@@ -2617,7 +2642,7 @@ footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-awa
 </nav>
 
 <header class="hero" id="top">
-  <img class="xel rkey hero-key" style="--kglow:rgba(255,30,157,.50);rotate:6deg;animation-duration:9s" data-asset="assets/keys/key-smiley.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><div class="xel errwin hm hero-err" style="rotate:-5deg;animation-duration:7.5s" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div><div class="xel gbars hm hero-gbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><img class="xel hm rkey hero-code" style="--kglow:rgba(255,30,157,.45);rotate:-7deg;animation-duration:8s" data-asset="assets/keys/key-code.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><div id="stars" aria-hidden="true"></div>
+  <div class="xel errwin hm hero-err" style="rotate:-5deg;animation-duration:7.5s" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div><div class="xel gbars hm hero-gbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><img class="xel hm rkey hero-code" style="--kglow:rgba(255,30,157,.45);rotate:-7deg;animation-duration:8s" data-asset="assets/keys/key-code.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><div id="stars" aria-hidden="true"></div>
   <div class="hero-top">
     <span class="ht-main"><b class="ht-dot">●</b> Eden Moshe — Senior Graphic &amp; Brand Designer</span>
     <span class="heb">עדן משה · מעצבת גרפית בכירה</span>
@@ -2625,6 +2650,7 @@ footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-awa
   </div>
 
   <h1 id="headline">
+    <img class="xel rkey hero-key" style="--kglow:rgba(255,30,157,.50);rotate:6deg;animation-duration:9s" data-asset="assets/keys/key-smiley.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
     <span class="row">I think</span>
     <span class="row"><span class="outline">in</span> <span class="mag">letter</span></span>
     <span class="row"><span class="serif">forms</span><span class="lim">.</span></span>
