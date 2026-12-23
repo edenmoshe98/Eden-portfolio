@@ -2622,6 +2622,15 @@ footer.snapped-away .foot-title,footer.snapped-away .foot-cta,footer.snapped-awa
   .marquee.lime{margin-top:8px;margin-bottom:66px}
   .about-tama{top:-52px}
 }
+
+/* ===== v57 uncut tamagotchi + footer dino (positions untouched):
+   the raised mobile tamagotchi hangs 52px above the About section's
+   top edge and the footer dino floats up to the footer's top edge,
+   but #about (overflow:clip) and footer (overflow:hidden) were
+   slicing both off. Clip only horizontally from now on — the
+   decorations can spill vertically over the black, nothing moves. ===== */
+#about{overflow-x:clip;overflow-y:visible}
+footer{overflow-x:clip;overflow-y:visible}
 </style>
 </head>
 <body class="loading">
