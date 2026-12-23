@@ -2720,6 +2720,20 @@ footer{overflow-x:clip;overflow-y:visible}
   .marquee{margin-top:18px}
   .marquee.lime{margin-top:8px}
 }
+
+/* ===== v71 a little air under the nav again (v70 tucked the hero
+   right up against it) + the Selected-work star centred on the text:
+   the star is now the drawn motif instead of a \u2726 text glyph (whose
+   fallback metrics shifted it off-centre from device to device),
+   sized to the cap height so its centre sits exactly on the middle
+   of "WORK" — top on the cap line, bottom on the baseline. ===== */
+.hero{padding-top:112px}
+#work .sec-head h2 .sel-star{width:.68em;height:.68em;margin-left:.22em;
+  vertical-align:.01em}
+@media(max-width:760px){
+  .hero{padding-top:78px}
+  .hero-top{margin-top:0}
+}
 </style>
 </head>
 <body class="loading">
@@ -2783,7 +2797,7 @@ footer{overflow-x:clip;overflow-y:visible}
 <img class="xel hm rkey work-star" style="--kglow:rgba(255,30,157,.50);rotate:-8deg;animation-duration:9.5s" data-asset="assets/keys/key-star.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
 <img class="xel rkey work-heart" style="--kglow:rgba(200,245,66,.50);rotate:7deg;animation-duration:9s" data-asset="assets/keys/key-heart.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><div class="xel hm work-dino" style="rotate:-4deg" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#ff1e9d"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><div class="xel errwin hm work-err" style="rotate:5deg" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div><div class="xel work-file" style="rotate:-8deg" aria-hidden="true"><svg viewBox="0 0 24 30" class="pxsvg file-svg" aria-hidden="true"><path d="M3 1h11l7 7v21H3z" fill="#2bff2b" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><path d="M14 1v7h7" fill="#12c90e" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><rect x="7" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="14" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="8" y="22" width="8" height="2.4" fill="#0a0a0a"/></svg></div>
   <div class="sec-head reveal">
-    <h2>Selected<br><span class="outline">work</span> <span class="mag">✦</span></h2>
+    <h2>Selected<br><span class="outline">work</span><span class="star sel-star" aria-hidden="true"></span></h2>
     <p class="sec-note"><span class="hint-pull"><b>Pull a tab up</b> — or just tap it — to open a project.</span><span class="hint-tap"><b>Tap a tab</b> to open a project.</span></p>
   </div>
 
