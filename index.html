@@ -2327,7 +2327,7 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
   .foot-apps{right:calc(50% - 610px)}
 }
 
-/* ===== v41 infinity gauntlet, true snap motion: three aligned
+/* ===== v42 infinity gauntlet, true snap motion: three aligned
    frames of the same gauntlet (Eden's reference) — open hand,
    fingers curling with the thumb coming in, then the snap pose
    itself: thumb pressed to the middle finger, index curled behind.
@@ -2337,12 +2337,12 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
    back to its normal shape, everything returns. Press = snap now. */
 .foot-gauntlet{pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;
   z-index:3;aspect-ratio:760/1376;
-  width:clamp(158px,15.5vw,244px);right:clamp(18px,4.5vw,84px);top:22px;
+  width:clamp(196px,19vw,292px);right:clamp(10px,3vw,64px);top:6px;
   animation:gauntfloat 6.5s ease-in-out infinite;
   filter:drop-shadow(0 26px 34px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(255,30,157,.18))}
 .foot-gauntlet img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
   display:block;transform-origin:50% 80%;opacity:0;
-  transition:opacity .17s ease,transform .3s cubic-bezier(.2,1.5,.4,1),filter .25s ease}
+  transition:opacity .13s ease,transform .3s cubic-bezier(.2,1.5,.4,1),filter .25s ease}
 .foot-gauntlet .g-open{opacity:1}
 .foot-gauntlet .g-mid{transform:rotate(-1.6deg) translateY(1.2%) scale(.992)}
 .foot-gauntlet .g-snap{transform:rotate(1.4deg) translateY(-.6%) scale(1.012)}
@@ -2350,7 +2350,9 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
 .foot-gauntlet.pose-snap .g-mid{opacity:0}
 .foot-gauntlet.pose-mid .g-mid{opacity:1;transform:rotate(0) translateY(0) scale(1)}
 .foot-gauntlet.pose-snap .g-snap{opacity:1;transform:rotate(0) translateY(0) scale(1);
-  filter:brightness(1.13) saturate(1.12)}
+  filter:brightness(1.13) saturate(1.12);transition:opacity .03s linear,filter .25s ease}
+.foot-gauntlet.pose-snap .g-mid{transition:opacity .03s linear}
+.foot-gauntlet.pose-mid,.foot-gauntlet.pose-snap{animation:none}
 /* anticipation: the whole hand pulls back and dips before closing */
 .foot-gauntlet.winding{animation:gauntwind .44s cubic-bezier(.3,1.3,.5,1)}
 @keyframes gauntwind{0%{transform:translateY(0) rotate(-2deg) scale(1)}
@@ -2366,22 +2368,22 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
    big enough to see and tap — it must never be hidden there */
 @media(max-width:760px){
   .foot-gauntlet{position:relative;right:auto;top:auto;display:block;
-    width:min(146px,40vw);margin:-62px auto 10px}}
+    width:min(182px,50vw);margin:-72px auto 12px}}
 .foot-gauntlet:hover img{filter:brightness(1.07)}
 .foot-gauntlet.pose-snap:hover .g-snap{filter:brightness(1.2) saturate(1.12)}
 .foot-gauntlet:focus-visible{outline:2.5px solid var(--lime);outline-offset:6px;border-radius:24px}
 @keyframes gauntfloat{0%,100%{transform:translateY(0) rotate(-2deg)}
   50%{transform:translateY(-16px) rotate(1.5deg)}}
 /* shockwave + flash exactly where thumb meets middle finger */
-.snap-ring{position:absolute;left:67%;top:15%;width:26%;aspect-ratio:1;z-index:2;
+.snap-ring{position:absolute;left:63%;top:13%;width:20%;aspect-ratio:1;z-index:2;
   border:3px solid var(--lime);border-radius:50%;opacity:0;pointer-events:none;
   transform:translate(-50%,-50%) scale(.3)}
 .snap-ring.r2{border-color:var(--magenta);animation-delay:.09s}
 .foot-gauntlet.ringing .snap-ring{animation:ringout .85s ease-out}
 .foot-gauntlet.ringing .snap-ring.r2{animation:ringout .85s ease-out .09s}
 @keyframes ringout{0%{opacity:.95;transform:translate(-50%,-50%) scale(.3)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(4.4)}}
-.snap-flash{position:absolute;left:67%;top:15%;width:34%;aspect-ratio:1;z-index:2;
+  100%{opacity:0;transform:translate(-50%,-50%) scale(3.2)}}
+.snap-flash{position:absolute;left:63%;top:13%;width:26%;aspect-ratio:1;z-index:2;
   border-radius:50%;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.4);
   background:radial-gradient(circle,#fff 0%,rgba(200,245,66,.85) 26%,rgba(255,30,157,.45) 55%,transparent 72%)}
 .foot-gauntlet.ringing .snap-flash{animation:snapflash .55s ease-out}
@@ -3243,13 +3245,13 @@ if(gauntEl){
     footEl.classList.add('snapped-away');
     dustBurst();
     setTimeout(function(){ gauntEl.classList.remove('kicking'); },560);
-    later(2100,reopen);
+    later(3200,reopen);
   }
   function closeFingers(){
     phase='closing';
     gauntEl.classList.remove('winding');
     gauntEl.classList.add('pose-mid');
-    later(270,snapNow);
+    later(680,snapNow);
   }
   function reopen(){
     /* reverse the motion: snap pose -> fingers uncurling -> open
@@ -3257,12 +3259,12 @@ if(gauntEl){
     phase='opening';
     gauntEl.classList.remove('pose-snap','ringing','kicking');
     gauntEl.classList.add('pose-mid');
-    later(330,function(){
+    later(520,function(){
       phase='idle';
       gauntEl.classList.remove('pose-mid');
       footEl.classList.remove('snapped-away');
       dustBurst();
-      if(inView && !reduced) later(3600,windUp);
+      if(inView && !reduced) later(4200,windUp);
     });
   }
   function windUp(){
@@ -3282,12 +3284,12 @@ if(gauntEl){
   if('IntersectionObserver' in window && !reduced){
     new IntersectionObserver(function(entries){
       inView=entries[0].isIntersecting;
-      if(inView){ if(phase==='idle') later(1500,windUp); }
+      if(inView){ if(phase==='idle') later(900,windUp); }
       else stopLoop();
-    },{threshold:.3}).observe(footEl);
+    },{threshold:.2}).observe(gauntEl);
     document.addEventListener('visibilitychange',function(){
       if(document.hidden) stopLoop();
-      else if(inView && phase==='idle') later(1500,windUp);
+      else if(inView && phase==='idle') later(900,windUp);
     });
   }
   gauntEl.addEventListener('click',function(){
