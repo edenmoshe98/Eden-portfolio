@@ -3393,7 +3393,10 @@ panel.innerHTML='<div class="case-inner">'+
   '<span class="ghost-idx" aria-hidden="true"></span>'+
   '<button class="case-close" aria-label="Close project">✕</button>'+
   '<div class="case-head"><p class="case-kicker rise-in"><span class="star"></span><span class="ck"></span></p>'+
-  '<h3 class="rise-in d1"></h3></div>'+
+  '<h3 class="rise-in d1"></h3>'+
+  '<dl class="case-meta rise-in d2"><div><dt>Category</dt><dd class="cm-cat"></dd></div>'+
+  '<div><dt>Focus</dt><dd class="cm-tags"></dd></div>'+
+  '<div><dt>Project</dt><dd class="cm-idx"></dd></div></dl></div>'+
   '<div class="gallery"></div>'+
   '<div class="case-foot"><button class="case-prev">← Prev</button>'+
   '<button class="case-next"><span><small>Next project</small><b></b></span><span class="arr">→</span></button></div>'+
@@ -3406,6 +3409,9 @@ function fillCase(i){
   panel.querySelector('.ck').textContent=p.tags;
   var words=p.t.split(' '), last=words.pop();
   panel.querySelector('.case-head h3').innerHTML=(words.length?words.join(' ')+' ':'')+'<em>'+last+'</em>';
+  panel.querySelector('.cm-cat').textContent=CAT[p.cat];
+  panel.querySelector('.cm-tags').textContent=p.tags;
+  panel.querySelector('.cm-idx').textContent=pad(i+1)+' / 08';
   panel.setAttribute('aria-label',p.t+' — full project');
   var gal=panel.querySelector('.gallery'); gal.innerHTML='';
   for(var k=1;k<=p.n;k++){
