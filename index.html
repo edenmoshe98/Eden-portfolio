@@ -3161,7 +3161,7 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
 .chapters .chapter.front .folder-body::before{display:block;content:"";position:absolute;
   top:auto;left:8%;right:8%;bottom:60px;width:auto;height:1px;opacity:1;
   background:rgba(247,245,239,.28)}
-.chapters .chapter.front .folder-body::after{display:block;content:"SELECTED WORK / 08 FILES";
+.chapters .chapter.front .folder-body::after{display:block;content:"SELECTED WORK / 07 FILES";
   position:absolute;top:auto;left:0;right:0;bottom:28px;width:auto;height:auto;
   text-align:center;white-space:nowrap;
   font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;color:var(--grey)}
@@ -3194,12 +3194,12 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
 
 /* the widening pile: inset shrinks folder by folder */
 .chapters .chapter .folder{
-  left:calc((var(--n,8) - 1 - var(--k,0)) * var(--wstep));
-  right:calc((var(--n,8) - 1 - var(--k,0)) * var(--wstep));
+  left:calc((var(--n,7) - 1 - var(--k,0)) * var(--wstep));
+  right:calc((var(--n,7) - 1 - var(--k,0)) * var(--wstep));
   transition:left .55s cubic-bezier(.22,1,.36,1),right .55s cubic-bezier(.22,1,.36,1)}
 .chapters .chapter .chapter-btn{
-  left:calc((var(--n,8) - 1 - var(--k,0)) * var(--wstep));
-  right:calc((var(--n,8) - 1 - var(--k,0)) * var(--wstep));
+  left:calc((var(--n,7) - 1 - var(--k,0)) * var(--wstep));
+  right:calc((var(--n,7) - 1 - var(--k,0)) * var(--wstep));
   width:auto}
 .chapters .chapter.front .chapter-btn{height:calc(var(--pitch) + var(--front))}
 
@@ -3250,7 +3250,7 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   height:calc(var(--pitch) + var(--front) - var(--tabh));border-radius:3px}
 .chapters .chapter.front .folder-body::before{display:none;content:none}
 .chapters .chapter.front .folder-body::after{
-  content:"SELECTED WORK / 08 FILES";
+  content:"SELECTED WORK / 07 FILES";
   top:54%;bottom:auto;transform:translateY(-50%);
   font-family:var(--font);font-size:11px;font-weight:600;
   letter-spacing:.24em;color:var(--grey)}
@@ -3716,7 +3716,6 @@ footer{padding-top:clamp(64px,7.5vw,100px)}
     <button data-f="campaign">Campaign</button>
     <button data-f="print">Editorial</button>
     <button data-f="digital">Digital</button>
-    <button data-f="social">Social</button>
   </div>
 
   <div class="chapters" id="chapters"></div>
@@ -3823,10 +3822,7 @@ var PROJECTS=[
   d:"The same exhibition, re-thought as an interactive phone experience — an additional layer to join during the visit, in the same fractured letterform language."},
  {t:"Caring Online",s:"App for calm & help",tags:"Digital · App / UI",cat:"digital",
   slug:"caring",n:3,webp:[],cover:1,
-  d:"An app for calm and help with real people. A friendly robot mascot, orbiting partner search and a gentle interface designed like a deep breath."},
- {t:"Carmmunity",s:"Social media for car lovers",tags:"Social · Content · App",cat:"social",
-  slug:"carmmunity",n:6,webp:[],cover:1,
-  d:"A social-media system for car lovers — dark dashboards, electric-blue lines and templates that stay recognizable at scroll speed."}
+  d:"An app for calm and help with real people. A friendly robot mascot, orbiting partner search and a gentle interface designed like a deep breath."}
 ];
 function pad(x){return (x<10?'0':'')+x;}
 function imgSrc(p,i){var k='assets/work/'+p.slug+'-'+pad(i)+(p.webp.indexOf(i)>-1?'.webp':'.jpg');return (window.ASSETS&&ASSETS[k])||k;}
@@ -3835,7 +3831,7 @@ function imgAspect(p,i){ /* the two wide banner boards */
   if(i===2&&(p.slug==='levelup'||p.slug==='bluepalm'))return '1440/375';
   return '16/9';
 }
-var CAT={branding:'Branding',campaign:'Campaign',print:'Editorial / Print',digital:'Digital',social:'Social'};
+var CAT={branding:'Branding',campaign:'Campaign',print:'Editorial / Print',digital:'Digital'};
 var chaptersEl=document.getElementById('chapters');
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)chaptersEl.classList.add('anim');
 var dotsEl=document.getElementById('dots');
@@ -3950,7 +3946,7 @@ function fillCase(i){
   panel.querySelector('.ck').textContent=p.tags;
   var words=p.t.split(' '), last=words.pop();
   panel.querySelector('.case-head h3').innerHTML=(words.length?words.join(' ')+' ':'')+'<em>'+last+'</em>';
-  panel.querySelector('.cm-idx').textContent=pad(i+1)+' / 08';
+  panel.querySelector('.cm-idx').textContent=pad(i+1)+' / '+pad(PROJECTS.length);
   panel.setAttribute('aria-label',p.t+' — full project');
   var gal=panel.querySelector('.gallery'); gal.innerHTML='';
   for(var k=1;k<=p.n;k++){
@@ -3993,7 +3989,7 @@ function showPop(el){
   var i=parseInt(el.dataset.i,10), p=PROJECTS[i];
   popSheet.style.setProperty('--popc',FOLDERCOLORS[i][0]);
   popSheet.style.setProperty('--popt',FOLDERCOLORS[i][1]);
-  popSheet.querySelector('.pb-num').textContent=pad(i+1)+' / 08';
+  popSheet.querySelector('.pb-num').textContent=pad(i+1)+' / '+pad(PROJECTS.length);
   popSheet.querySelector('.pb-title').textContent=p.t;
   pop.setAttribute('aria-label',p.t+' — full project');
   pop.classList.add('show');
