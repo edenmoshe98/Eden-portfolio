@@ -3594,6 +3594,25 @@ footer{padding-top:clamp(64px,7.5vw,100px)}
   #work{padding-inline:calc((100vw - 1560px)/2)}
   #work .sec-head,#work .filters{padding-inline:0}
 }
+
+/* ===== v96 Eden: on mobile the small project name in each tab is
+   centred and aligned — number + name sit as one unit dead centre
+   of the trapezoid, on one shared baseline. Equal top/bottom
+   padding (the old 1px/3px pushed the label up), identical
+   line-height for number and name so neither rides higher, and
+   the right padding gives back the title's trailing letter-spacing
+   so the ink itself, not just its text box, is centred. Desktop
+   untouched. ===== */
+@media(max-width:760px){
+  #work .chapters .chapter[class] .folder-tab{
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    padding:0 calc(28px - .03em) 0 28px;gap:7px}
+  #work .chapters .chapter .folder-tab .ft-num,
+  #work .chapters .chapter .folder-tab .ft-title{
+    display:block;flex:none;margin:0;padding:0;
+    line-height:1;text-align:center;vertical-align:middle}
+}
 </style>
 </head>
 <body class="loading">
