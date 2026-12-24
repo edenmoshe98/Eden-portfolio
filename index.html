@@ -3231,6 +3231,39 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   #work{padding-inline:0}
   #work .sec-head,#work .filters{padding-inline:calc((100vw - 1560px)/2)}
 }
+
+/* ===== v91 Eden: folder lines exactly like her close-up reference —
+   only horizontal lines run across, the trapezoid tab rises from its
+   folder's top line, and the folder sides are not seen at all (no
+   vertical edges, no stepped widths, no stray lines/shadows behind).
+   The tabs that were solid white are solid colour instead. On desktop
+   the pile is not stretched edge to edge: it returns to its original
+   width with the filter rail back on the left. ===== */
+.chapters .chapter .folder{left:0;right:0}
+.chapters .chapter .folder-body{border-left:0;border-right:0;
+  border-radius:0;box-shadow:none;background:#070707}
+.chapters .chapter.front .folder-body{border-radius:0}
+.chapters .chapter:hover .folder-body,
+.chapters .chapter.open .folder-body,
+.chapters .chapter.opening .folder-body{box-shadow:none}
+.chapter.c0 .folder-tab::before,.chapter.c7 .folder-tab::before{
+  background:var(--fc)}
+.chapter.c0 .folder-tab,.chapter.c7 .folder-tab{color:#fff!important}
+.chapter.c0 .folder-tab .ft-num,.chapter.c7 .folder-tab .ft-num{color:#fff}
+@media(min-width:1024px){
+  #work{display:grid;grid-template-columns:216px minmax(0,1fr);
+    column-gap:clamp(44px,4vw,68px);align-items:start;
+    padding-inline:clamp(36px,5vw,76px)}
+  #work .sec-head{grid-column:1/-1;grid-row:1;padding-inline:0}
+  #work .filters{grid-column:1;grid-row:2;flex-direction:column;
+    align-items:flex-start;gap:11px;margin-bottom:0;padding-inline:0}
+  #work .chapters{grid-column:2;grid-row:2;width:min(860px,100%);
+    margin-inline:auto}
+}
+@media(min-width:1728px){
+  #work{padding-inline:calc((100vw - 1560px)/2)}
+  #work .sec-head,#work .filters{padding-inline:0}
+}
 </style>
 </head>
 <body class="loading">
