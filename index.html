@@ -2986,6 +2986,19 @@ h1 .hero-key{position:absolute;display:block;left:auto;right:.5em;
 .foot-title .ft-l1{z-index:2}
 .foot-title .ft-l2{z-index:3;margin-top:-.2em}
 .foot-title .ft-l3{z-index:1;margin-top:-.04em}
+
+/* ===== v78 hero rhythm: sans / serif / sans / serif =====
+   "design," rises a little so its ascenders paint over the foot of
+   BOLD. SHARP goes back to solid regular white (no outline), and
+   "thinking" takes the same Playfair italic magenta as "design," —
+   white Archivo and magenta serif alternating down the stack. */
+h1 .row.r1{position:relative;z-index:1}
+h1 .row.r2{position:relative;z-index:2;margin-top:-.17em}
+h1 .serif{font-family:var(--serif);font-style:italic;font-weight:700;
+  text-transform:none;letter-spacing:-.01em;font-size:1.12em;color:var(--magenta)}
+@media(max-width:760px){
+  h1 .row.r2{margin-top:-.15em}
+}
 </style>
 </head>
 <body class="loading">
@@ -3025,7 +3038,7 @@ h1 .hero-key{position:absolute;display:block;left:auto;right:.5em;
   <h1 id="headline">
     <span class="row r1">Bold</span>
     <span class="row r2"><span class="mag">design,</span><img class="xel rkey hero-key" style="--kglow:rgba(255,30,157,.50);rotate:6deg;animation-duration:9s" data-asset="assets/keys/key-smiley.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"></span>
-    <span class="row r3"><span class="outline">Sharp</span></span>
+    <span class="row r3">Sharp</span>
     <span class="row r4"><span class="serif">thinking</span><span class="lim">.</span></span>
   </h1>
 
