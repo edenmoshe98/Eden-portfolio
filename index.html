@@ -251,8 +251,6 @@ body.in-work #dots{opacity:1;pointer-events:auto}
 .case-head h3{font-size:clamp(42px,6.4vw,92px);font-weight:900;font-style:italic;text-transform:uppercase;
   line-height:.92;letter-spacing:-.03em;margin-top:16px}
 .case-head h3 em{color:var(--magenta)}
-.case-sub{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(19px,2.4vw,26px);margin-top:12px}
-.case-desc{font-size:17px;line-height:1.6;color:#33322e;margin-top:18px;max-width:620px}
 .case-meta{margin-top:28px;border-top:2px solid #0a0a0a;max-width:620px}
 .case-meta div{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid rgba(10,10,10,.18);
   font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
@@ -2071,8 +2069,7 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
   .pop-sheet{width:min(1260px,94vw)}
   .case-inner{padding:clamp(40px,4vw,64px)}
   .case-head h3{font-size:clamp(56px,5.4vw,96px)}
-  .case-desc{font-size:18px;max-width:680px}
-  .gallery{gap:28px}
+    .gallery{gap:28px}
   #dots{right:20px}
   #cursorStar{width:26px;height:26px}
 }
@@ -3113,93 +3110,163 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
     drop-shadow(0 0 22px rgba(223,49,162,.45))}
 @media(max-width:760px){#toTop{width:62px;height:62px}}
 
-/* ===== v85 folders like the brown reference, outline like the cream one:
-   each folder is one full-width sheet whose tab rises out of its own top
-   edge — rounded tab shoulders sloping down to the sheet, label sitting
-   inside the tab — drawn as a thin white outline on black, small
-   letterspaced caps labels, a little colour kept in some tabs.
-   The pixel meta table under a project title steps down a size. ===== */
-.case-meta{margin-top:20px;max-width:560px}
-.case-meta div{font-size:12.5px;padding:9px 2px}
-.chapters{--pitch:54px;--tabh:38px;padding-top:22px}
-.chapters .chapter .folder-tab{height:46px;padding:0 30px 11px 22px;gap:12px;
-  clip-path:none;border-radius:16px 20px 0 0}
-.chapters .chapter .folder-tab::before{inset:1.5px 1.5px 0;clip-path:none;
-  border-radius:15px 19px 0 0}
-/* the sloping shoulder from the tab down to the sheet's top edge */
-.chapters .chapter .folder-tab::after{content:"";position:absolute;
-  right:-25px;bottom:10px;width:25px;height:20px;z-index:0;pointer-events:none;
-  background:linear-gradient(to top right,#070707 0 47%,
-    rgba(247,245,239,.94) 48% 53%,transparent 54%)}
-.chapters .chapter:hover .folder-tab::after,
-.chapters .chapter.open .folder-tab::after,
-.chapters .chapter.opening .folder-tab::after,
-.chapters .chapter.pulling .folder-tab::after{
-  background:linear-gradient(to top right,var(--fc) 0 47%,
-    rgba(247,245,239,.94) 48% 53%,transparent 54%)}
-.folder-tab .ft-num{font-size:12px;letter-spacing:.1em;opacity:.75}
-.folder-tab .ft-title{font-size:13px;font-weight:600;letter-spacing:.14em;
-  text-transform:uppercase}
-.chapters .chapter .folder-body{top:36px;border-radius:18px 18px 0 0}
-.chapters .chapter.front .folder-body{border-radius:18px}
-@media(max-width:760px){
-  .chapters{--pitch:50px;--tabh:36px;padding-top:18px}
-  .chapters .chapter .folder-tab{height:43px;padding:0 24px 10px 18px;gap:10px;
-    border-radius:14px 17px 0 0}
-  .chapters .chapter .folder-tab::before{border-radius:13px 16px 0 0}
-  .chapters .chapter .folder-tab::after{right:-21px;bottom:9px;width:21px;height:17px}
-  .folder-tab .ft-title{font-size:12px;letter-spacing:.11em}
-  .folder-tab .ft-num{font-size:11.5px}
-  .chapters .chapter .folder-body{top:34px;border-radius:15px 15px 0 0}
-  .chapters .chapter.front .folder-body{border-radius:15px}
-  .case-meta div{font-size:12px;padding:8px 2px}}
+/* ===== v88 folders like Eden's right reference (a pile of proper
+   folder fronts: wide tab integral with the top edge, sloped shoulder,
+   tabs alternating far left / far right, a tall front band showing on
+   each folder and a big front face on the bottom one) drawn in the
+   outline style of her left reference (thin line only, no filled tabs,
+   small label in the tab, small centred line on the front face).
+   Meta text a little smaller too. ===== */
+/* smaller meta text */
+.case-meta div{font-size:14px;padding:9px 2px}
+.case-kicker{font-size:14px}
+.gallery figcaption{font-size:13.5px}
+@media(min-width:761px){.hero-meta .lab{font-size:15px}}
 
-/* ===== v86 folders outline exactly like Eden's cream reference:
-   a centred pyramid stack of square sheets, each lower sheet a step
-   wider, drawn in a thin white outline on black; the tab is a shallow
-   trapezoid notch rising from the sheet's own top line (straight top,
-   slanted sides, no rounded shoulders), small letterspaced caps label
-   inside it, a few tabs solid-filled; the front folder is a taller
-   plain box. ===== */
-.chapters{--pitch:58px;padding-bottom:112px}
-#work .chapters{padding-bottom:112px}
-.chapters .chapter .folder{left:calc((7 - var(--i,7)) * 9px);
-  right:calc((7 - var(--i,7)) * 9px)}
-.chapters .chapter .folder-tab{height:31px;padding:0 27px 13px 27px;gap:10px;
-  border-radius:0;
-  clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 100%,0 100%)}
-.chapters .chapter .folder-tab::before{inset:1px 1px 0;border-radius:0;
-  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 100%,0 100%)}
-.chapters .chapter .folder-tab::after{display:none;content:none}
-.chapter.c0 .folder-tab::before,.chapter.c7 .folder-tab::before{background:var(--white)}
-.chapter.c3 .folder-tab::before{background:var(--magenta)}
-.chapter.c6 .folder-tab::before{background:var(--lime)}
-.chapters .chapter:hover .folder-tab::before,
-.chapters .chapter.open .folder-tab::before,
-.chapters .chapter.opening .folder-tab::before,
-.chapters .chapter.pulling .folder-tab::before,
-.chapters .chapter:focus-within .folder-tab::before{background:var(--fc)}
-.folder-tab .ft-num{font-size:10.5px;letter-spacing:.14em;opacity:.7}
-.folder-tab .ft-title{font-size:11.5px;font-weight:600;letter-spacing:.17em;
-  text-transform:uppercase}
-.chapters .chapter .folder-body{top:16px;border-width:1px;
-  border-color:rgba(247,245,239,.9);border-radius:2px}
-.chapters .chapter.front .folder-body{height:calc(var(--pitch) + 88px);
-  border-radius:2px}
+/* taller pile: each folder shows its tab + a real band of front */
+.chapters{--pitch:88px;--tabh:42px;padding-bottom:156px}
+@media(min-width:1024px){.chapters{--pitch:92px}}
+.chapters .chapter .folder-tab{width:42%;max-width:none;height:calc(var(--tabh) + 3px);
+  background:rgba(247,245,239,.88)!important;color:var(--white)!important;
+  padding:1px 24px 9px;gap:12px}
+.chapters .chapter[class] .folder-tab::before{background:#070707}
+.chapters .chapter.c0 .folder-tab,.chapters .chapter.c6 .folder-tab,
+.chapters .chapter.c7 .folder-tab{color:var(--white)!important}
+.folder-tab .ft-num,.folder-tab .ft-title{font-size:14.5px;font-weight:600}
+/* left tab: square outer edge, sloped shoulder on the inside */
+.chapters .chapter.tab-l .folder-tab{justify-content:flex-start;
+  clip-path:polygon(0 12px,5px 4px,13px 0,calc(100% - 44px) 0,calc(100% - 20px) 7px,100% 100%,0 100%)}
+.chapters .chapter.tab-l .folder-tab::before{
+  clip-path:polygon(0 11px,4px 3px,12px 0,calc(100% - 43px) 0,calc(100% - 19px) 6px,100% 100%,0 100%)}
+/* right tab: mirrored, label pushed to the outer edge */
+.chapters .chapter.tab-r .folder-tab{justify-content:flex-end;
+  clip-path:polygon(44px 0,calc(100% - 13px) 0,calc(100% - 5px) 4px,100% 12px,100% 100%,0 100%,20px 7px)}
+.chapters .chapter.tab-r .folder-tab::before{
+  clip-path:polygon(43px 0,calc(100% - 12px) 0,calc(100% - 4px) 3px,100% 11px,100% 100%,0 100%,19px 6px)}
+/* pulling / opening still fills the tab with the project colour */
+.chapters .chapter:hover .folder-tab,.chapters .chapter.open .folder-tab,
+.chapters .chapter.opening .folder-tab,.chapters .chapter:focus-within .folder-tab,
+.chapters .chapter.pulling .folder-tab{color:var(--ft)!important}
+.chapters .chapter:hover .folder-tab::before,.chapters .chapter.open .folder-tab::before,
+.chapters .chapter.opening .folder-tab::before,.chapters .chapter:focus-within .folder-tab::before,
+.chapters .chapter.pulling .folder-tab::before{background:var(--fc)}
+/* front face: thin outline, corner rounded only on the shoulder side */
+.chapters .chapter .folder-body{border:1.25px solid rgba(247,245,239,.88);background:#070707}
+.chapters .chapter.tab-l .folder-body{border-radius:0 16px 16px 16px}
+.chapters .chapter.tab-r .folder-body{border-radius:16px 0 16px 16px}
+.chapters .chapter:hover .folder-body,.chapters .chapter:focus-within .folder-body{border-color:#fff}
+.chapters .chapter.open .folder-body,.chapters .chapter.opening .folder-body{border-color:var(--fc)}
+/* bottom folder: big front face with a hairline + small centred label */
+.chapters .chapter.front .folder-body{height:calc(var(--pitch) + 148px - var(--tabh))}
+.chapters .chapter.front .folder-body::before{display:block;content:"";position:absolute;
+  top:auto;left:8%;right:8%;bottom:60px;width:auto;height:1px;opacity:1;
+  background:rgba(247,245,239,.28)}
+.chapters .chapter.front .folder-body::after{display:block;content:"SELECTED WORK / 08 FILES";
+  position:absolute;top:auto;left:0;right:0;bottom:28px;width:auto;height:auto;
+  text-align:center;white-space:nowrap;
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;color:var(--grey)}
 @media(max-width:760px){
-  .chapters{--pitch:52px;padding-bottom:94px}
-  #work .chapters{padding-bottom:94px}
-  .chapters .chapter .folder{left:calc((7 - var(--i,7)) * 3.5px);
-    right:calc((7 - var(--i,7)) * 3.5px)}
-  .chapters .chapter .folder-tab{height:29px;padding:0 21px 12px 21px;gap:8px;
-    clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%)}
-  .chapters .chapter .folder-tab::before{
-    clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 100%,0 100%)}
-  .folder-tab .ft-title{font-size:10.5px;letter-spacing:.13em}
-  .folder-tab .ft-num{font-size:10px}
-  .chapters .chapter .folder-body{top:14px;border-radius:2px}
-  .chapters .chapter.front .folder-body{height:calc(var(--pitch) + 74px);
-    border-radius:2px}}
+  .chapters{--pitch:74px;--tabh:38px;padding-bottom:128px}
+  .chapters .chapter .folder-tab{width:58%;padding:1px 18px 8px;gap:9px}
+  .folder-tab .ft-num,.folder-tab .ft-title{font-size:13px}
+  .chapters .chapter.front .folder-body{height:calc(var(--pitch) + 118px - var(--tabh))}
+  .chapters .chapter.front .folder-body::before{bottom:52px}
+  .chapters .chapter.front .folder-body::after{bottom:24px;font-size:11.5px}
+}
+
+/* ===== v89 folders redrawn on Eden's outline reference exactly:
+   a pile that widens step by step toward the bottom (top folder
+   narrowest, each folder below a little wider, stepped sides),
+   every folder a thin outline with near-square corners, and a
+   SMALL sloped tab rising from its top edge — never at the far
+   edges, its centre wandering left/right of middle like the
+   reference — carrying a tiny uppercase label. Every third tab
+   is solid filled (the reference's black divider tabs, inverted
+   for the dark site: solid white, black label). The bottom
+   folder is one big clean front face with a small centred line,
+   like the reference's bottom box. Project colour still fills
+   the tab only while pulling / opening. ===== */
+#work .chapters{--pitch:58px;--tabh:30px;--wstep:1.9%;--front:152px;
+  padding-bottom:172px}
+@media(min-width:1024px){#work .chapters{--pitch:60px}}
+@media(min-width:761px) and (max-width:1023px){
+  #work .chapters{--pitch:54px;--tabh:29px;--wstep:1.8%}}
+
+/* the widening pile: inset shrinks folder by folder */
+.chapters .chapter .folder{
+  left:calc((var(--n,8) - 1 - var(--k,0)) * var(--wstep));
+  right:calc((var(--n,8) - 1 - var(--k,0)) * var(--wstep));
+  transition:left .55s cubic-bezier(.22,1,.36,1),right .55s cubic-bezier(.22,1,.36,1)}
+.chapters .chapter .chapter-btn{
+  left:calc((var(--n,8) - 1 - var(--k,0)) * var(--wstep));
+  right:calc((var(--n,8) - 1 - var(--k,0)) * var(--wstep));
+  width:auto}
+.chapters .chapter.front .chapter-btn{height:calc(var(--pitch) + var(--front))}
+
+/* small sloped tab on the top edge, label hugged, centre wandering */
+.chapters .chapter[class] .folder-tab{
+  left:var(--tabc,50%);translate:-50% 0;
+  width:max-content;max-width:calc(100% - 20px);
+  height:calc(var(--tabh) + 2px);
+  padding:0 28px 2px;gap:10px;justify-content:center;
+  background:rgba(247,245,239,.92)!important;color:var(--white)!important;
+  clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 100%,0 100%);
+  transition:transform .55s cubic-bezier(.22,1,.36,1),color .38s ease,
+    left .55s cubic-bezier(.22,1,.36,1)}
+.chapters .chapter[class] .folder-tab::before{
+  inset:1.25px 1.25px 0;background:#070707;
+  clip-path:polygon(19px 0,calc(100% - 19px) 0,100% 100%,0 100%)}
+.chapters .chapter .folder-tab .ft-num,
+.chapters .chapter .folder-tab .ft-title{
+  font-family:var(--font);font-size:12.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:inherit!important}
+.chapters .chapter .folder-tab .ft-title{margin-left:0;text-align:center}
+/* solid divider tabs, every third, like the black tabs in the reference */
+.chapters .chapter.tab-fill .folder-tab{color:#0a0a0a!important}
+.chapters .chapter.tab-fill .folder-tab::before{background:var(--white)}
+/* pulling / opening fills the tab with the project colour */
+.chapters .chapter[class]:hover .folder-tab,
+.chapters .chapter[class].open .folder-tab,
+.chapters .chapter[class].opening .folder-tab,
+.chapters .chapter[class]:focus-within .folder-tab,
+.chapters .chapter[class].pulling .folder-tab{color:var(--ft)!important}
+.chapters .chapter[class]:hover .folder-tab::before,
+.chapters .chapter[class].open .folder-tab::before,
+.chapters .chapter[class].opening .folder-tab::before,
+.chapters .chapter[class]:focus-within .folder-tab::before,
+.chapters .chapter[class].pulling .folder-tab::before{background:var(--fc)}
+
+/* folder front: thin outline, near-square corners, plain black */
+.chapters .chapter[class] .folder-body{
+  top:var(--tabh);height:calc(var(--pitch)*2 + 16px);
+  border:1.25px solid rgba(247,245,239,.92);border-radius:3px;
+  background:#070707}
+.chapters .chapter[class]:hover .folder-body,
+.chapters .chapter[class]:focus-within .folder-body{border-color:#fff}
+.chapters .chapter[class].open .folder-body,
+.chapters .chapter[class].opening .folder-body{border-color:var(--fc)}
+/* bottom folder: the big front face, one small centred line, no hairline */
+.chapters .chapter.front .folder-body{
+  height:calc(var(--pitch) + var(--front) - var(--tabh));border-radius:3px}
+.chapters .chapter.front .folder-body::before{display:none;content:none}
+.chapters .chapter.front .folder-body::after{
+  content:"SELECTED WORK / 08 FILES";
+  top:54%;bottom:auto;transform:translateY(-50%);
+  font-family:var(--font);font-size:11px;font-weight:600;
+  letter-spacing:.24em;color:var(--grey)}
+
+@media(max-width:760px){
+  #work .chapters{--pitch:52px;--tabh:28px;--wstep:1.7%;--front:124px;
+    padding-bottom:144px}
+  .chapters .chapter[class] .folder-tab{padding:0 22px 2px;gap:8px;
+    clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 100%,0 100%)}
+  .chapters .chapter[class] .folder-tab::before{
+    clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 100%,0 100%)}
+  .chapters .chapter .folder-tab .ft-num,
+  .chapters .chapter .folder-tab .ft-title{font-size:11px;letter-spacing:.05em}
+  .chapters .chapter.front .folder-body::after{font-size:10.5px}
+}
+
 /* ===== v90 Eden: no text and no dots on the last (front) folder —
    its face is completely clean — and the folders run edge to edge:
    the pile spans the full width of the screen at every size, with
@@ -3232,105 +3299,197 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   #work .sec-head,#work .filters{padding-inline:calc((100vw - 1560px)/2)}
 }
 
-/* ===== v91 Eden: folder lines exactly like her close-up reference —
-   only horizontal lines run across, the trapezoid tab rises from its
-   folder's top line, and the folder sides are not seen at all (no
-   vertical edges, no stepped widths, no stray lines/shadows behind).
-   The tabs that were solid white are solid colour instead. On desktop
-   the pile is not stretched edge to edge: it returns to its original
-   width with the filter rail back on the left. ===== */
-.chapters .chapter .folder{left:0;right:0}
-.chapters .chapter .folder-body{border-left:0;border-right:0;
-  border-radius:0;box-shadow:none;background:#070707}
-.chapters .chapter.front .folder-body{border-radius:0}
-.chapters .chapter:hover .folder-body,
-.chapters .chapter.open .folder-body,
-.chapters .chapter.opening .folder-body{box-shadow:none}
-.chapter.c0 .folder-tab::before,.chapter.c7 .folder-tab::before{
-  background:var(--fc)}
-.chapter.c0 .folder-tab,.chapter.c7 .folder-tab{color:#fff!important}
-.chapter.c0 .folder-tab .ft-num,.chapter.c7 .folder-tab .ft-num{color:#fff}
+/* ===== v91 folders exactly on Eden's close-up reference: the pile is
+   cropped by the frame — no folder sides at all, only horizontal
+   lines running edge to edge, each line rising into a shallow sloped
+   tab bump carrying its label. The solid divider tabs are filled
+   with the project colour instead of white. The strange diagonal
+   lines behind the folders are gone. Desktop goes back to how it
+   was before the stretch: a contained column with the filters as a
+   left rail; only mobile runs edge to edge. ===== */
+
+/* no diagonal lines behind the folders */
+#work{background:none}
+
+/* project colours: no white tab fill anywhere */
+.chapters .chapter.c0{--fc:#df31a2;--ft:#fff}
+.chapters .chapter.c5{--ft:#fff}
+
+/* taller, calmer pile like the reference crop */
+#work .chapters{--pitch:72px;--tabh:34px;--front:140px;
+  padding-bottom:calc(var(--front) + 24px)}
+
+/* folders fill their column completely — no stepped inset, no sides */
+.chapters .chapter[class] .folder{left:0;right:0}
+.chapters .chapter[class] .chapter-btn{left:0;right:0;width:auto}
+
+/* shallow sloped tab bump, integral with the horizontal line */
+.chapters .chapter[class] .folder-tab{
+  height:calc(var(--tabh) + 2px);padding:1px 42px 4px;
+  clip-path:polygon(34px 0,calc(100% - 34px) 0,100% 100%,0 100%)}
+.chapters .chapter[class] .folder-tab::before{
+  inset:1.5px 1.5px 0;background:#060606;
+  clip-path:polygon(32.5px 0,calc(100% - 32.5px) 0,100% 100%,0 100%)}
+
+/* solid divider tabs: project colour, no white rim */
+.chapters .chapter[class].tab-fill .folder-tab{
+  background:var(--fc)!important;color:var(--ft)!important}
+.chapters .chapter[class].tab-fill .folder-tab::before{background:var(--fc)}
+
+/* folder face: one horizontal line only — no sides, no corners */
+.chapters .chapter[class] .folder-body{
+  left:0;right:0;background:transparent;border:0;border-radius:0;
+  border-top:1.5px solid rgba(247,245,239,.92);box-shadow:none}
+.chapters .chapter[class]:hover .folder-body,
+.chapters .chapter[class]:focus-within .folder-body{border-color:#fff}
+.chapters .chapter[class].open .folder-body,
+.chapters .chapter[class].opening .folder-body{border-color:var(--fc)}
+/* last folder: big clean face closed by one bottom line, no text */
+.chapters .chapter[class].front .folder-body{
+  height:calc(var(--pitch) + var(--front) - var(--tabh));
+  border-bottom:1.5px solid rgba(247,245,239,.92)}
+
+/* desktop: not stretched — contained column, filters back on the left */
+@media(min-width:761px){
+  #work{padding-inline:clamp(36px,5vw,76px)}
+  #work .sec-head,#work .filters{padding-inline:0}
+  #work .chapters{width:min(1020px,100%);margin-inline:auto}
+}
+@media(min-width:761px) and (max-width:1023px){
+  #work{padding-inline:36px}
+  #work .chapters{width:min(860px,100%);--pitch:68px;--tabh:32px;--front:132px}
+}
 @media(min-width:1024px){
   #work{display:grid;grid-template-columns:216px minmax(0,1fr);
-    column-gap:clamp(44px,4vw,68px);align-items:start;
-    padding-inline:clamp(36px,5vw,76px)}
-  #work .sec-head{grid-column:1/-1;grid-row:1;padding-inline:0}
+    column-gap:clamp(44px,4vw,68px);align-items:start}
+  #work .sec-head{grid-column:1/-1;grid-row:1}
   #work .filters{grid-column:1;grid-row:2;flex-direction:column;
-    align-items:flex-start;gap:11px;margin-bottom:0;padding-inline:0}
-  #work .chapters{grid-column:2;grid-row:2;width:min(860px,100%);
-    margin-inline:auto}
+    align-items:flex-start;margin-bottom:0}
+  #work .chapters{grid-column:2;grid-row:2;width:100%;margin:0;--pitch:74px}
+  #work>.work-heart{display:block;width:112px;left:5.5%;right:auto;
+    top:auto;bottom:198px}
+  #work>.work-dino{display:block;width:86px;left:12.5%;top:auto;bottom:88px}
 }
 @media(min-width:1728px){
   #work{padding-inline:calc((100vw - 1560px)/2)}
   #work .sec-head,#work .filters{padding-inline:0}
 }
 
-/* ===== v92 typing subtitle, tighter About, desktop folders restored =====
-   "Senior Graphic & Brand Designer." types itself in the pixel font
-   once the loader lifts, caret blinking at the end. The sentence
-   under About me is gone and the section pulls up; the big About
-   paragraph steps down so it stops competing with the headline.
-   On desktop the folders go back to how they were at the start:
-   black sheets with a thin white outline, slanted trapezoid tabs
-   hugging their label, a little colour in some tabs, filter rail
-   on the left. Mobile keeps the horizontal-line folders. ===== */
-.hero-sub p{min-height:1.25em}
-.hero-sub p.typing::after{content:"_";color:var(--lime);
-  animation:typeblink 1s steps(1) infinite}
-@keyframes typeblink{0%,100%{opacity:1}50%{opacity:0}}
-#about{padding-top:clamp(52px,6vw,84px)}
-#about .sec-head{margin-bottom:26px}
-.about-big{font-size:clamp(24px,2.7vw,37px);line-height:1.22}
+/* mobile: edge to edge, lines cropped by the screen */
 @media(max-width:760px){
-  #about{padding-top:48px}
-  #about .sec-head{margin-bottom:20px}
-  .about-big{font-size:22px}}
-@media(min-width:761px){
-  #work .chapters{--pitch:56px;--tabh:46px;padding:10px 0 68px}
-  .chapters .chapter .folder{left:0;right:0}
-  .chapters .chapter .folder-tab{width:max-content;
-    max-width:calc(100% - var(--tabx,0%));height:var(--tabh);
-    padding:2px 24px 8px;gap:14px;border-radius:0;
-    clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 100%,0 100%);
-    justify-content:center}
-  .chapters .chapter .folder-tab::before{inset:1.5px 1.5px 0;
-    border-radius:0;background:#070707;
-    clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 100%,0 100%)}
-  .chapters .chapter .folder-tab::after{display:none;content:none}
-  .chapters .chapter .folder-tab{color:var(--white)!important}
-  .chapters .chapter.c0 .folder-tab,.chapters .chapter.c7 .folder-tab,
-  .chapters .chapter.c6 .folder-tab{color:#0a0a0a!important}
-  .chapters .chapter.c0 .folder-tab::before,
-  .chapters .chapter.c7 .folder-tab::before{background:var(--white)}
-  .chapters .chapter.c3 .folder-tab::before{background:var(--magenta)}
-  .chapters .chapter.c6 .folder-tab::before{background:var(--lime)}
-  .chapters .chapter:hover .folder-tab,.chapters .chapter.open .folder-tab,
-  .chapters .chapter.opening .folder-tab,
-  .chapters .chapter.pulling .folder-tab,
-  .chapters .chapter:focus-within .folder-tab{color:var(--ft)!important}
-  .chapters .chapter:hover .folder-tab::before,
-  .chapters .chapter.open .folder-tab::before,
-  .chapters .chapter.opening .folder-tab::before,
-  .chapters .chapter.pulling .folder-tab::before,
-  .chapters .chapter:focus-within .folder-tab::before{background:var(--fc)}
-  .folder-tab .ft-num{font-size:15px;letter-spacing:0;opacity:1}
-  .folder-tab .ft-title{font-size:15.5px;font-weight:600;letter-spacing:0;
-    text-transform:none;text-align:center}
-  .chapters .chapter .folder-body{top:var(--tabh);
-    height:calc(var(--pitch)*2 + 12px);background:#070707;
-    border:1.5px solid rgba(247,245,239,.94);
-    border-radius:12px 12px 0 0;box-shadow:none}
-  .chapters .chapter.front .folder-body{
-    height:calc(var(--pitch) + 74px - var(--tabh));border-radius:12px}
-  .chapters .chapter:hover .folder-body,
-  .chapters .chapter:focus-within .folder-body{border-color:#fff;box-shadow:none}
-  .chapters .chapter.open .folder-body,
-  .chapters .chapter.opening .folder-body{border-color:var(--fc);box-shadow:none}
+  #work{padding-inline:0}
+  #work .sec-head,#work .filters{padding-inline:16px}
+  #work .chapters{width:100%;margin-inline:0;
+    --pitch:62px;--tabh:30px;--front:116px}
+  .chapters .chapter[class] .folder-tab{padding:1px 32px 3px;
+    clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 100%,0 100%)}
+  .chapters .chapter[class] .folder-tab::before{
+    clip-path:polygon(24.5px 0,calc(100% - 24.5px) 0,100% 100%,0 100%)}
+}
+
+/* ===== v92 Eden: the role line types itself in, the sentence under
+   About me is gone, and everything below it rises — tighter About
+   spacing and a shorter run into the footer, so no big empty gap. ===== */
+/* typing line: full-width slot reserved so the CTA never shifts */
+.hero .hero-sub p.type-line{width:min(600px,100%);max-width:600px;
+  min-height:1.45em;white-space:nowrap}
+.type-caret{display:inline-block;width:.52em;height:.92em;margin-left:.14em;
+  vertical-align:-.12em;background:var(--lime);
+  animation:typeblink 1.05s steps(1,end) infinite}
+@keyframes typeblink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media(max-width:760px){
+  .hero .hero-sub p.type-line{width:100%;max-width:100%;
+    font-size:min(15.5px,4.35vw)}
+}
+@media(prefers-reduced-motion:reduce){
+  .type-caret{animation:none;opacity:0}
+}
+/* About: note deleted, section pulled up, gaps tightened */
+#about{padding-top:clamp(46px,6vw,88px);padding-bottom:clamp(46px,6vw,84px)}
+#about .sec-head{margin-bottom:clamp(20px,3vw,34px)}
+#about .about-p{margin-top:16px}
+#about .tools{margin-top:26px}
+footer{padding-top:clamp(64px,7.5vw,100px)}
+/* the "I'm a graphic…" statement steps down so ABOUT ME leads */
+#about .about-big{font-size:clamp(28px,2.35vw,36px);line-height:1.28}
+@media(min-width:1024px) and (max-width:1279px){
+  #about .about-big{font-size:clamp(26px,2.6vw,32px)}
 }
 @media(min-width:761px) and (max-width:1023px){
-  #work .chapters{--pitch:52px;--tabh:44px}}
+  #about .about-big{font-size:clamp(23px,3.1vw,28px)}
+}
+#toTop[hidden]{display:none}
+@media(max-width:760px){
+  #about{padding-top:42px;padding-bottom:46px}
+  #about .sec-head{margin-bottom:18px}
+  #about .about-p{margin-top:14px}
+  #about .tools{margin-top:22px}
+  #about .about-big{font-size:21px;line-height:1.32}
+  footer{padding-top:62px}
+}
+
+/* ===== v93 Eden: desktop folders go back to how they were at the
+   start, before the outline pile — full folder fronts with a thin
+   white outline and rounded corners, trapezoid tabs hugging their
+   label at wandering positions, a few tabs solid white / magenta /
+   lime, the rest black. Mobile keeps the new edge-to-edge lines. ===== */
+@media(min-width:761px){
+  #work .chapters{--pitch:54px;--tabh:45px;padding:22px 0 68px}
+  .chapters .chapter.c0{--fc:#f7f5ef;--ft:#0a0a0a}
+  .chapters .chapter.c5{--ft:#0a0a0a}
+  #work .chapters .chapter[class] .folder-tab{
+    height:var(--tabh);padding:2px 24px 8px;gap:14px;
+    background:rgba(247,245,239,.94)!important;color:var(--white)!important;
+    clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 100%,0 100%)}
+  #work .chapters .chapter[class] .folder-tab::before{
+    inset:1.5px 1.5px 0;background:#070707;
+    clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 100%,0 100%)}
+  #work .chapters .chapter .folder-tab .ft-num,
+  #work .chapters .chapter .folder-tab .ft-title{
+    font-size:17px;letter-spacing:0;text-transform:none}
+  /* the solid tabs of the original: white, magenta, lime, white */
+  #work .chapters .chapter[class].c0 .folder-tab,
+  #work .chapters .chapter[class].c7 .folder-tab{color:#0a0a0a!important}
+  #work .chapters .chapter[class].c0 .folder-tab::before,
+  #work .chapters .chapter[class].c7 .folder-tab::before{background:var(--white)}
+  #work .chapters .chapter[class].c3 .folder-tab::before{background:var(--magenta)}
+  #work .chapters .chapter[class].c6 .folder-tab{color:#0a0a0a!important}
+  #work .chapters .chapter[class].c6 .folder-tab::before{background:var(--lime)}
+  /* pulling / opening fills the tab with the project colour */
+  #work .chapters .chapter[class]:hover .folder-tab,
+  #work .chapters .chapter[class].open .folder-tab,
+  #work .chapters .chapter[class].opening .folder-tab,
+  #work .chapters .chapter[class]:focus-within .folder-tab,
+  #work .chapters .chapter[class].pulling .folder-tab{color:var(--ft)!important}
+  #work .chapters .chapter[class]:hover .folder-tab::before,
+  #work .chapters .chapter[class].open .folder-tab::before,
+  #work .chapters .chapter[class].opening .folder-tab::before,
+  #work .chapters .chapter[class]:focus-within .folder-tab::before,
+  #work .chapters .chapter[class].pulling .folder-tab::before{background:var(--fc)}
+  /* folder front: full outline, rounded corners, plain black */
+  #work .chapters .chapter[class] .folder-body{
+    top:var(--tabh);height:calc(var(--pitch)*2 + 12px);
+    background:#070707;border:1.5px solid rgba(247,245,239,.94);
+    border-radius:12px 12px 0 0}
+  #work .chapters .chapter[class]:hover .folder-body,
+  #work .chapters .chapter[class]:focus-within .folder-body{border-color:#fff}
+  #work .chapters .chapter[class].open .folder-body,
+  #work .chapters .chapter[class].opening .folder-body{border-color:var(--fc)}
+  #work .chapters .chapter[class].front .folder-body{
+    height:calc(var(--pitch) + 72px - var(--tabh));border-radius:12px;
+    border-bottom:1.5px solid rgba(247,245,239,.94)}
+}
+@media(min-width:761px) and (max-width:1023px){
+  #work .chapters{--pitch:52px;--tabh:44px}
+  #work .chapters .chapter .folder-tab .ft-num,
+  #work .chapters .chapter .folder-tab .ft-title{font-size:16px}
+}
 @media(min-width:1024px){
-  #work .chapters{width:100%;margin:0}}
+  #work .chapters{--pitch:56px;--tabh:46px;padding-top:10px}
+  #work .chapters .chapter[class].front .folder-body{
+    height:calc(var(--pitch) + 74px - var(--tabh))}
+}
+
 /* ===== v94 Eden: mobile project-tab titles a little smaller, so no
    word is cut off — smaller type and tracking, tighter tab sides
    (slope narrowed to match), desktop untouched. ===== */
@@ -3343,6 +3502,97 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   #work .chapters .chapter .folder-tab .ft-num,
   #work .chapters .chapter .folder-tab .ft-title{
     font-size:9.5px;letter-spacing:.03em}
+}
+
+/* ===== v95 Eden: desktop folders get the MOBILE look — horizontal
+   lines only, no folder sides, shallow sloped tab bumps, solid
+   divider tabs in the project colour — but contained with margins,
+   never edge to edge, and the filters stay on the left. This
+   supersedes the v93 desktop revert to the old full-outline fronts;
+   mobile (<=760px) is untouched and still runs edge to edge. ===== */
+@media(min-width:761px){
+  /* contained column with real side margins */
+  #work{padding-inline:clamp(36px,5vw,76px)}
+  #work .sec-head,#work .filters{padding-inline:0}
+  #work .chapters{width:min(1020px,100%);margin-inline:auto;
+    --pitch:72px;--tabh:34px;--front:140px;
+    padding:10px 0 calc(var(--front) + 24px)}
+  /* project colours back to the mobile ones (no white tab fill) */
+  .chapters .chapter.c0{--fc:#df31a2;--ft:#fff}
+  .chapters .chapter.c5{--ft:#fff}
+  /* folders fill their contained column — lines stop at its edges */
+  #work .chapters .chapter[class] .folder{left:0;right:0}
+  #work .chapters .chapter[class] .chapter-btn{left:0;right:0;width:auto}
+  /* shallow sloped tab bump, integral with the horizontal line */
+  #work .chapters .chapter[class] .folder-tab{
+    height:calc(var(--tabh) + 2px);padding:1px 42px 4px;gap:10px;
+    background:rgba(247,245,239,.92)!important;color:var(--white)!important;
+    clip-path:polygon(34px 0,calc(100% - 34px) 0,100% 100%,0 100%)}
+  #work .chapters .chapter[class] .folder-tab::before{
+    inset:1.5px 1.5px 0;background:#060606;
+    clip-path:polygon(32.5px 0,calc(100% - 32.5px) 0,100% 100%,0 100%)}
+  #work .chapters .chapter .folder-tab .ft-num,
+  #work .chapters .chapter .folder-tab .ft-title{
+    font-size:12.5px;letter-spacing:.09em;text-transform:uppercase}
+  /* undo the v93 solid white/magenta/lime tabs (higher-specificity
+     selectors there): every non-divider tab is black like mobile */
+  #work .chapters .chapter[class].c0 .folder-tab,
+  #work .chapters .chapter[class].c3 .folder-tab,
+  #work .chapters .chapter[class].c6 .folder-tab,
+  #work .chapters .chapter[class].c7 .folder-tab{color:var(--white)!important}
+  #work .chapters .chapter[class].c0 .folder-tab::before,
+  #work .chapters .chapter[class].c3 .folder-tab::before,
+  #work .chapters .chapter[class].c6 .folder-tab::before,
+  #work .chapters .chapter[class].c7 .folder-tab::before{background:#060606}
+  /* solid divider tabs: project colour, no white rim */
+  #work .chapters .chapter[class].tab-fill .folder-tab{
+    background:var(--fc)!important;color:var(--ft)!important}
+  #work .chapters .chapter[class].tab-fill .folder-tab::before{background:var(--fc)}
+  /* pulling / opening fills the tab with the project colour */
+  #work .chapters .chapter[class]:hover .folder-tab,
+  #work .chapters .chapter[class].open .folder-tab,
+  #work .chapters .chapter[class].opening .folder-tab,
+  #work .chapters .chapter[class]:focus-within .folder-tab,
+  #work .chapters .chapter[class].pulling .folder-tab{color:var(--ft)!important}
+  #work .chapters .chapter[class]:hover .folder-tab::before,
+  #work .chapters .chapter[class].open .folder-tab::before,
+  #work .chapters .chapter[class].opening .folder-tab::before,
+  #work .chapters .chapter[class]:focus-within .folder-tab::before,
+  #work .chapters .chapter[class].pulling .folder-tab::before{background:var(--fc)}
+  /* folder face: one horizontal line only — no sides, no corners */
+  #work .chapters .chapter[class] .folder-body{
+    top:var(--tabh);left:0;right:0;height:calc(var(--pitch)*2 + 16px);
+    background:transparent;border:0;border-radius:0;
+    border-top:1.5px solid rgba(247,245,239,.92);box-shadow:none}
+  #work .chapters .chapter[class]:hover .folder-body,
+  #work .chapters .chapter[class]:focus-within .folder-body{border-color:#fff}
+  #work .chapters .chapter[class].open .folder-body,
+  #work .chapters .chapter[class].opening .folder-body{border-color:var(--fc)}
+  /* last folder: big clean face closed by one bottom line, no text */
+  #work .chapters .chapter[class].front .folder-body{
+    height:calc(var(--pitch) + var(--front) - var(--tabh));
+    border-left:0;border-right:0;border-radius:0;
+    border-bottom:1.5px solid rgba(247,245,239,.92)}
+}
+@media(min-width:761px) and (max-width:1023px){
+  #work{padding-inline:36px}
+  #work .chapters{width:min(860px,100%);--pitch:68px;--tabh:32px;--front:132px}
+}
+@media(min-width:1024px){
+  /* filters as a left rail, folders in the column beside them */
+  #work{display:grid;grid-template-columns:216px minmax(0,1fr);
+    column-gap:clamp(44px,4vw,68px);align-items:start}
+  #work .sec-head{grid-column:1/-1;grid-row:1}
+  #work .filters{grid-column:1;grid-row:2;flex-direction:column;
+    align-items:flex-start;margin-bottom:0}
+  #work .chapters{grid-column:2;grid-row:2;justify-self:start;
+    width:min(1040px,100%);margin:0;--pitch:74px}
+  #work .chapters .chapter .folder-tab .ft-num,
+  #work .chapters .chapter .folder-tab .ft-title{font-size:13px}
+}
+@media(min-width:1728px){
+  #work{padding-inline:calc((100vw - 1560px)/2)}
+  #work .sec-head,#work .filters{padding-inline:0}
 }
 </style>
 </head>
@@ -3388,7 +3638,7 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   </h1>
 
   <div class="hero-sub">
-    <p>Senior Graphic &amp; Brand Designer.</p>
+    <p class="type-line" aria-label="Senior Graphic &amp; Brand Designer."><span class="type-text" id="typeText" aria-hidden="true">Senior Graphic &amp; Brand Designer.</span><span class="type-caret" aria-hidden="true"></span></p>
     <a class="cta" href="#work">See the work <span class="star"></span></a>
     <div class="sticker-cluster" aria-hidden="true"><div class="xel px404 cluster-404" style="rotate:-6deg" aria-hidden="true"><svg viewBox="0 0 23 11" class="pxsvg" aria-hidden="true"><g fill="#df31a2"><rect x="4" y="0" width="2" height="1"/><rect x="9" y="0" width="5" height="1"/><rect x="20" y="0" width="2" height="1"/><rect x="3" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="13" y="1" width="2" height="1"/><rect x="19" y="1" width="3" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="2" height="1"/><rect x="13" y="2" width="2" height="1"/><rect x="18" y="2" width="2" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="1" y="3" width="2" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="2" height="1"/><rect x="13" y="3" width="2" height="1"/><rect x="17" y="3" width="2" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="0" y="4" width="2" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="8" y="4" width="2" height="1"/><rect x="13" y="4" width="2" height="1"/><rect x="16" y="4" width="2" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="0" y="5" width="7" height="1"/><rect x="8" y="5" width="2" height="1"/><rect x="13" y="5" width="2" height="1"/><rect x="16" y="5" width="7" height="1"/><rect x="0" y="6" width="7" height="1"/><rect x="8" y="6" width="2" height="1"/><rect x="13" y="6" width="2" height="1"/><rect x="16" y="6" width="7" height="1"/><rect x="4" y="7" width="2" height="1"/><rect x="8" y="7" width="2" height="1"/><rect x="13" y="7" width="2" height="1"/><rect x="20" y="7" width="2" height="1"/><rect x="4" y="8" width="2" height="1"/><rect x="8" y="8" width="2" height="1"/><rect x="13" y="8" width="2" height="1"/><rect x="20" y="8" width="2" height="1"/><rect x="4" y="9" width="2" height="1"/><rect x="8" y="9" width="2" height="1"/><rect x="13" y="9" width="2" height="1"/><rect x="20" y="9" width="2" height="1"/><rect x="4" y="10" width="2" height="1"/><rect x="9" y="10" width="5" height="1"/><rect x="20" y="10" width="2" height="1"/></g></svg></div><div class="xel cluster-dino" style="rotate:-3deg;animation-duration:8s" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#df31a2"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><div class="xel cluster-file" style="rotate:8deg" aria-hidden="true"><svg viewBox="0 0 24 30" class="pxsvg file-svg" aria-hidden="true"><path d="M3 1h11l7 7v21H3z" fill="#2bff2b" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><path d="M14 1v7h7" fill="#12c90e" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><rect x="7" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="14" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="8" y="22" width="8" height="2.4" fill="#0a0a0a"/></svg></div></div>
   </div>
@@ -3453,7 +3703,7 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   </div>
 </footer>
 
-<button id="toTop" type="button" aria-label="Back to top"><img class="tt-key" data-asset="assets/keys/key-arrow.webp" alt="" aria-hidden="true" draggable="false" decoding="async"></button>
+<button id="toTop" type="button" aria-label="Back to top" hidden><img class="tt-key" data-asset="assets/keys/key-arrow.webp" alt="" aria-hidden="true" draggable="false" decoding="async"></button>
 
 <div id="projectPop" role="dialog" aria-modal="true" aria-label="Project"><div class="pop-sheet" id="popSheet"><div class="pop-bar"><span class="pb-num"></span><span class="pb-title"></span><button class="pop-close" aria-label="Close project">✕</button></div><div id="popBody"></div></div></div>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Project image viewer">
@@ -3602,16 +3852,22 @@ PROJECTS.forEach(function(p,i){
 });
 function restack(){
   var vis=allChapters().filter(function(x){return !x.classList.contains('hide');});
-  var pat=window.innerWidth<760?[1,22,10,4,22,10,22,6]:[2,54,28,9,54,28,54,14];
+  /* tab centres wander left/right of middle like the outline
+     reference; the two long Destruction & Repair tabs sit nearer
+     the centre so their labels stay inside the folder */
+  var pat=[36,64,32,62,45,56,34,63];
   vis.forEach(function(el,k){
     el.style.zIndex=k+1;
     el.style.setProperty('--i',k);
+    el.style.setProperty('--k',k);
+    el.style.setProperty('--n',vis.length);
+    el.classList.toggle('tab-fill',k%3===0);
     el.classList.toggle('lead',k===0);
     el.classList.toggle('stacked',k>0);
     el.classList.toggle('back',k===0);
     el.classList.toggle('deep',k===1);
     el.classList.toggle('front',k===vis.length-1);
-    el.style.setProperty('--tabx',pat[k%pat.length]+'%');
+    el.style.setProperty('--tabc',pat[k%pat.length]+'%');
   });
 }
 window.addEventListener('resize',restack);
@@ -4332,7 +4588,17 @@ if(gauntEl){
   function update(){
     ticking=false;
     var y=window.scrollY||document.documentElement.scrollTop;
-    btn.classList.toggle('show',y>Math.max(560,window.innerHeight*.75));
+    var show=y>Math.max(560,window.innerHeight*.75);
+    if(show){
+      if(btn.hidden){ btn.hidden=false;
+        requestAnimationFrame(function(){ btn.classList.add('show'); }); }
+      else btn.classList.add('show');
+    }else if(!btn.hidden){
+      btn.classList.remove('show');
+      setTimeout(function(){
+        if(!btn.classList.contains('show'))btn.hidden=true;
+      },470);
+    }
   }
   window.addEventListener('scroll',function(){
     if(!ticking){ ticking=true; requestAnimationFrame(update); }
@@ -4358,30 +4624,34 @@ if(gauntEl){
   });
 })();
 </script>
-
 <script>
-/* ---- v92: hero subtitle types itself once the loader lifts ---- */
+/* ---- v92 role line typing: types in once the loader lifts, with a
+   blinking lime block caret that stays after the full stop.
+   Reduced motion (or no JS) keeps the full line as written. ---- */
 (function(){
-  var el=document.querySelector('.hero-sub p'); if(!el)return;
+  var el=document.getElementById('typeText'); if(!el)return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var full=el.textContent; el.textContent=''; el.classList.add('typing');
-  el.setAttribute('aria-label',full);
-  var started=false;
-  function type(){
-    if(started)return; started=true;
-    var i=0;
-    (function step(){
-      el.textContent=full.slice(0,++i);
-      if(i<full.length)setTimeout(step,46);
-    })();
+  var full='Senior Graphic & Brand Designer.', i=0, started=false;
+  el.textContent='';
+  function tick(){
+    i++;
+    el.textContent=full.slice(0,i);
+    if(i<full.length){
+      var ch=full.charAt(i-1);
+      setTimeout(tick, ch===' ' ? 110 : 52+((i*37)%34));
+    }
   }
-  if(document.body.classList.contains('loaded'))type();
+  function start(){
+    if(started)return; started=true;
+    setTimeout(tick,420);
+  }
+  if(document.body.classList.contains('loaded')){ start(); }
   else{
     var mo=new MutationObserver(function(){
-      if(document.body.classList.contains('loaded')){mo.disconnect();type();}
+      if(document.body.classList.contains('loaded')){ mo.disconnect(); start(); }
     });
     mo.observe(document.body,{attributes:true,attributeFilter:['class']});
-    setTimeout(function(){mo.disconnect();type();},6000);
+    setTimeout(function(){ mo.disconnect(); start(); },4500);
   }
 })();
 </script>
