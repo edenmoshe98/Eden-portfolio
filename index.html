@@ -3656,7 +3656,7 @@ footer{padding-top:clamp(64px,7.5vw,100px)}
 #type{position:relative;overflow:clip}
 #type .sec-head,#type .font-list{position:relative;z-index:2}
 #type .sec-head h2 .exe{font-family:var(--pixel);font-weight:400;text-transform:none;
-  letter-spacing:0;color:var(--lime);font-size:.52em;vertical-align:.32em}
+  letter-spacing:0;color:var(--lime);font-size:.52em;vertical-align:baseline}
 .font-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,38px);list-style:none}
 @media(max-width:860px){.font-list{grid-template-columns:minmax(0,1fr)}}
 .font-card{position:relative;border-radius:8px 26px 26px 26px;overflow:hidden;background:#141414;
@@ -3712,6 +3712,61 @@ footer{padding-top:clamp(64px,7.5vw,100px)}
 .font-specimen{position:relative;width:100%;height:auto;border-radius:6px}
 .font-alpha-img{position:relative;width:100%;height:auto;margin-top:14px;border-radius:6px;opacity:.92}
 @media(max-width:760px){.navlinks{gap:11px;font-size:14px;letter-spacing:.02em}.logo .eden-logo{height:31px}}
+
+/* ===== hamburger menu: sections live behind one button so the top
+   bar never collides with the hero art ===== */
+nav{overflow:visible}
+.nav-menu{position:relative;flex:none}
+.burger{display:flex;align-items:center;gap:12px;background:rgba(10,10,10,.72);color:var(--white);
+  border:1.5px solid rgba(247,245,239,.35);border-radius:999px;padding:12px 18px 12px 20px;
+  font-family:var(--pixel);font-size:15px;letter-spacing:.08em;text-transform:uppercase;line-height:1;
+  transition:border-color .25s,background .25s,transform .25s}
+.burger:hover{border-color:var(--lime);transform:rotate(-1deg)}
+.burger:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.burger-lines{display:flex;flex-direction:column;gap:5px;width:22px;flex:none}
+.burger-lines i{display:block;height:3px;width:100%;background:var(--white);
+  transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s,width .25s,background .25s}
+.burger-lines i:nth-child(2){background:var(--lime);width:68%;margin-left:auto}
+.burger[aria-expanded="true"]{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.burger[aria-expanded="true"] .burger-lines i{background:#fff;width:100%}
+.burger[aria-expanded="true"] .burger-lines i:first-child{transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] .burger-lines i:nth-child(2){opacity:0;transform:scaleX(0)}
+.burger[aria-expanded="true"] .burger-lines i:last-child{transform:translateY(-8px) rotate(-45deg)}
+nav .navlinks{position:absolute;top:calc(100% + 14px);right:0;z-index:60;
+  display:flex;flex-direction:column;gap:2px;align-items:stretch;
+  min-width:min(302px,calc(100vw - 32px));padding:10px;
+  background:rgba(10,10,10,.97);border:1.5px solid rgba(247,245,239,.28);
+  border-radius:8px 22px 22px 22px;
+  box-shadow:8px 8px 0 rgba(223,49,162,.85),0 34px 70px rgba(0,0,0,.6);
+  font-family:var(--pixel);font-size:19px;letter-spacing:.05em;text-transform:uppercase;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(-10px) rotate(-1deg);transform-origin:top right;
+  transition:opacity .28s ease,transform .38s cubic-bezier(.2,1.4,.4,1),visibility 0s linear .38s}
+nav .navlinks[hidden]{display:none}
+nav .navlinks.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;
+  transition:opacity .28s ease,transform .38s cubic-bezier(.2,1.4,.4,1),visibility 0s}
+.nav-panel-head{display:flex;align-items:center;gap:8px;padding:4px 10px 12px;margin-bottom:6px;
+  border-bottom:1px solid var(--line);font-size:12.5px;letter-spacing:.08em;color:var(--grey)}
+.nav-panel-head i{width:11px;height:11px;border-radius:50%;flex:none}
+.nav-panel-head .d1{background:var(--magenta)}.nav-panel-head .d2{background:var(--lime)}
+.nav-panel-head .d3{background:var(--white)}
+.nav-panel-head .path{margin-left:6px}
+nav .navlinks a{display:flex;align-items:baseline;gap:15px;padding:14px 16px;border-radius:14px;
+  transition:background .22s,color .22s,transform .22s}
+nav .navlinks a::after{display:none}
+nav .navlinks a .n{font-size:13px;color:var(--magenta);transition:color .22s}
+nav .navlinks a:nth-of-type(even) .n{color:var(--lime)}
+nav .navlinks a:hover,nav .navlinks a:focus-visible{background:var(--lime);color:#000;
+  transform:translateX(-4px);outline:none}
+nav .navlinks a:nth-of-type(even):hover,nav .navlinks a:nth-of-type(even):focus-visible{
+  background:var(--magenta);color:#fff}
+nav .navlinks a:hover .n,nav .navlinks a:focus-visible .n{color:#000}
+nav .navlinks a:nth-of-type(even):hover .n,nav .navlinks a:nth-of-type(even):focus-visible .n{color:#fff}
+@media(max-width:760px){
+  .burger{padding:10px 15px 10px 17px;font-size:14px;gap:10px}
+  nav .navlinks{min-width:min(282px,calc(100vw - 32px));font-size:18px}
+  nav .navlinks a{padding:13px 14px}
+}
 </style>
 </head>
 <body class="loading">
@@ -3741,8 +3796,15 @@ footer{padding-top:clamp(64px,7.5vw,100px)}
 
 <nav>
   <a class="logo" href="#top" aria-label="EDEN — home"><span class="eden-logo" aria-hidden="true"><i class="el el-e"></i><i class="el el-d"></i><i class="el el-star"></i><i class="el el-e2"></i><i class="el el-n"></i></span></a>
-  <div class="navlinks">
-    <a href="#work">Work</a><a href="#type">Type.exe</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <div class="nav-menu">
+    <button class="burger" id="burgerBtn" type="button" aria-expanded="false" aria-controls="navMenu">Menu<span class="burger-lines" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <div class="navlinks" id="navMenu" hidden>
+      <span class="nav-panel-head" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><span class="path">~/sections</span></span>
+      <a href="#work"><span class="n">01</span>Work</a>
+      <a href="#type"><span class="n">02</span>Type.exe</a>
+      <a href="#about"><span class="n">03</span>About</a>
+      <a href="#contact"><span class="n">04</span>Contact</a>
+    </div>
   </div>
 </nav>
 
@@ -4800,6 +4862,39 @@ if(gauntEl){
     mo.observe(document.body,{attributes:true,attributeFilter:['class']});
     setTimeout(function(){ mo.disconnect(); start(); },4500);
   }
+})();
+</script>
+<script>
+/* ---- hamburger menu: opens the sections panel, closes on a pick,
+   an outside tap, or Escape ---- */
+(function(){
+  var btn=document.getElementById('burgerBtn'), menu=document.getElementById('navMenu');
+  if(!btn||!menu)return;
+  var open=false, closeTimer=0;
+  function setOpen(next){
+    open=next;
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open){
+      clearTimeout(closeTimer);
+      menu.hidden=false;
+      void menu.offsetWidth; /* let the closed state paint so it animates in */
+      menu.classList.add('open');
+    }else{
+      menu.classList.remove('open');
+      closeTimer=setTimeout(function(){ if(!open) menu.hidden=true; },390);
+    }
+  }
+  function isOpen(){ return open; }
+  btn.addEventListener('click',function(){ setOpen(!isOpen()); });
+  menu.addEventListener('click',function(e){
+    if(e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('pointerdown',function(e){
+    if(isOpen() && !e.target.closest('.nav-menu')) setOpen(false);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && isOpen()){ setOpen(false); btn.focus(); }
+  });
 })();
 </script>
 </body>
