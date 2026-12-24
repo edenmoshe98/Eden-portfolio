@@ -3153,6 +3153,53 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   .chapters .chapter .folder-body{top:34px;border-radius:15px 15px 0 0}
   .chapters .chapter.front .folder-body{border-radius:15px}
   .case-meta div{font-size:12px;padding:8px 2px}}
+
+/* ===== v86 folders outline exactly like Eden's cream reference:
+   a centred pyramid stack of square sheets, each lower sheet a step
+   wider, drawn in a thin white outline on black; the tab is a shallow
+   trapezoid notch rising from the sheet's own top line (straight top,
+   slanted sides, no rounded shoulders), small letterspaced caps label
+   inside it, a few tabs solid-filled; the front folder is a taller
+   plain box. ===== */
+.chapters{--pitch:58px;padding-bottom:112px}
+#work .chapters{padding-bottom:112px}
+.chapters .chapter .folder{left:calc((7 - var(--i,7)) * 9px);
+  right:calc((7 - var(--i,7)) * 9px)}
+.chapters .chapter .folder-tab{height:31px;padding:0 27px 13px 27px;gap:10px;
+  border-radius:0;
+  clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 100%,0 100%)}
+.chapters .chapter .folder-tab::before{inset:1px 1px 0;border-radius:0;
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 100%,0 100%)}
+.chapters .chapter .folder-tab::after{display:none;content:none}
+.chapter.c0 .folder-tab::before,.chapter.c7 .folder-tab::before{background:var(--white)}
+.chapter.c3 .folder-tab::before{background:var(--magenta)}
+.chapter.c6 .folder-tab::before{background:var(--lime)}
+.chapters .chapter:hover .folder-tab::before,
+.chapters .chapter.open .folder-tab::before,
+.chapters .chapter.opening .folder-tab::before,
+.chapters .chapter.pulling .folder-tab::before,
+.chapters .chapter:focus-within .folder-tab::before{background:var(--fc)}
+.folder-tab .ft-num{font-size:10.5px;letter-spacing:.14em;opacity:.7}
+.folder-tab .ft-title{font-size:11.5px;font-weight:600;letter-spacing:.17em;
+  text-transform:uppercase}
+.chapters .chapter .folder-body{top:16px;border-width:1px;
+  border-color:rgba(247,245,239,.9);border-radius:2px}
+.chapters .chapter.front .folder-body{height:calc(var(--pitch) + 88px);
+  border-radius:2px}
+@media(max-width:760px){
+  .chapters{--pitch:52px;padding-bottom:94px}
+  #work .chapters{padding-bottom:94px}
+  .chapters .chapter .folder{left:calc((7 - var(--i,7)) * 3.5px);
+    right:calc((7 - var(--i,7)) * 3.5px)}
+  .chapters .chapter .folder-tab{height:29px;padding:0 21px 12px 21px;gap:8px;
+    clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%)}
+  .chapters .chapter .folder-tab::before{
+    clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 100%,0 100%)}
+  .folder-tab .ft-title{font-size:10.5px;letter-spacing:.13em}
+  .folder-tab .ft-num{font-size:10px}
+  .chapters .chapter .folder-body{top:14px;border-radius:2px}
+  .chapters .chapter.front .folder-body{height:calc(var(--pitch) + 74px);
+    border-radius:2px}}
 </style>
 </head>
 <body class="loading">
