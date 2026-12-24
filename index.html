@@ -16,7 +16,7 @@
   font-weight:100 900;font-style:normal;font-display:swap}
 :root{
   --black:#060606; --ink:#0d0d0d; --white:#f7f5ef;
-  --magenta:#ff1e9d; --magenta-soft:#ff7ac6;
+  --magenta:#df31a2; --magenta-soft:#df31a2; /* v79: the one brand pink, sampled from Eden's logo (#df31a2) — every pink/magenta on the site is this colour or a tint/shade of it */
   --lime:#c8f542; --lime-deep:#9ed61e;
   --grey:#9a978f; --line:rgba(247,245,239,.16);
   --font:"Archivo",sans-serif; --mono:"Minecraft","VT323","Silkscreen",monospace;
@@ -55,7 +55,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;j
 @media(max-width:640px){.logo .eden-logo{height:38px}}
 
 /* ---------- animated logo (crisp rebuild of her GIF: magenta/lime swap + pulsing star) ---------- */
-.eden-logo{--logo-mag:#e631a5;--logo-lime:#c5f752;position:relative;display:block;aspect-ratio:1226/533}
+.eden-logo{--logo-mag:#df31a2;--logo-lime:#c5f752;position:relative;display:block;aspect-ratio:1226/533}
 .eden-logo .el{position:absolute;background:#fff;
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-size:100% 100%;mask-size:100% 100%}
@@ -86,7 +86,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;j
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
   padding:110px clamp(16px,4vw,44px) 0;overflow:hidden;
   background:
-    radial-gradient(ellipse 60% 45% at 82% 18%,rgba(255,30,157,.20),transparent 65%),
+    radial-gradient(ellipse 60% 45% at 82% 18%,rgba(223,49,162,.20),transparent 65%),
     radial-gradient(ellipse 55% 40% at 8% 88%,rgba(200,245,66,.13),transparent 65%),
     var(--black)}
 .hero::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
@@ -94,8 +94,8 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;j
 .hero-shapes{position:absolute;right:0;top:8%;width:min(46vw,580px);height:64%;pointer-events:none}
 .hero-shapes .hs{position:absolute;display:block}
 .hero-shapes .hs-d{right:4%;top:16%;font-size:clamp(130px,19vw,270px);font-weight:900;line-height:1;
-  color:transparent;-webkit-text-stroke:2px rgba(255,30,157,.42);
-  text-shadow:7px 7px 0 rgba(200,245,66,.16),14px 14px 0 rgba(255,30,157,.10);
+  color:transparent;-webkit-text-stroke:2px rgba(223,49,162,.42);
+  text-shadow:7px 7px 0 rgba(200,245,66,.16),14px 14px 0 rgba(223,49,162,.10);
   transform:scaleX(1.65) rotate(-7deg);animation:hsd 9s ease-in-out infinite}
 @keyframes hsd{0%,100%{transform:scaleX(1.65) rotate(-7deg) translateY(0)}50%{transform:scaleX(1.65) rotate(-4deg) translateY(-16px)}}
 .hero-shapes .hs-star1{right:38%;top:2%;width:44px;height:44px;background:var(--lime);
@@ -132,7 +132,7 @@ h1 .ltr:hover{transform:scaleX(1.45) skewX(-8deg);color:var(--lime)}
 .pearl.p2{width:34px;height:34px;left:44vw;top:17vh;animation-delay:-3s}
 .chrome{position:absolute;right:4vw;bottom:15vh;width:clamp(90px,13vw,180px);height:clamp(90px,13vw,180px);
   border-radius:46% 54% 62% 38%/52% 44% 56% 48%;pointer-events:none;opacity:.9;
-  background:linear-gradient(135deg,#fff,#9d9db4 22%,#3a3a4a 42%,#e8e8f2 58%,#ff7ac6 78%,#c8f542);
+  background:linear-gradient(135deg,#fff,#9d9db4 22%,#3a3a4a 42%,#e8e8f2 58%,#df31a2 78%,#c8f542);
   background-size:220% 220%;animation:pearlshine 9s ease-in-out infinite,floaty 11s ease-in-out infinite}
 @media(max-width:760px){.chrome{display:none}.pearl.p1{right:8vw;bottom:30vh;width:48px;height:48px}.hero-star{top:15vh;right:8vw}}
 .hero-sub{position:relative;margin-top:4vh;display:flex;gap:clamp(18px,5vw,70px);flex-wrap:wrap;align-items:flex-end}
@@ -332,7 +332,7 @@ body.in-work #dots{opacity:1;pointer-events:auto}
 
 /* ---------- footer ---------- */
 footer{padding:clamp(70px,10vw,130px) clamp(16px,4vw,44px) 44px;position:relative;overflow:hidden;
-  background:radial-gradient(ellipse 60% 55% at 50% 115%,rgba(255,30,157,.28),transparent 65%)}
+  background:radial-gradient(ellipse 60% 55% at 50% 115%,rgba(223,49,162,.28),transparent 65%)}
 footer h2{font-size:clamp(52px,11.5vw,168px);font-weight:900;text-transform:uppercase;line-height:.87;letter-spacing:-.035em;text-align:center}
 footer h2 .outline{color:transparent;-webkit-text-stroke:2.5px var(--white)}
 footer h2 .mag{color:var(--magenta);font-style:italic}
@@ -357,7 +357,7 @@ footer h2 .serif{font-family:var(--serif);font-style:italic;font-weight:700;text
   width:min(430px,88vw);aspect-ratio:1;pointer-events:none;perspective:700px}
 #loader .ld-shape{position:absolute;display:block}
 #loader .s-star-mag{right:1%;top:5%;width:clamp(36px,9vw,54px);height:clamp(36px,9vw,54px);
-  filter:drop-shadow(4px 4px 0 #7a0050) drop-shadow(8px 8px 0 rgba(0,0,0,.5));animation:shapefloat 5s ease-in-out infinite}
+  filter:drop-shadow(4px 4px 0 #7a1b59) drop-shadow(8px 8px 0 rgba(0,0,0,.5));animation:shapefloat 5s ease-in-out infinite}
 #loader .s-star-lime{left:0;bottom:16%;width:clamp(26px,7vw,38px);height:clamp(26px,7vw,38px);
   filter:drop-shadow(3px 3px 0 #5d7a08) drop-shadow(6px 6px 0 rgba(0,0,0,.5));animation:shapefloat 6s ease-in-out -2s infinite}
 #loader .s-tile-e{left:3%;top:8%;width:clamp(40px,11vw,54px);height:clamp(40px,11vw,54px);
@@ -367,11 +367,11 @@ footer h2 .serif{font-family:var(--serif);font-style:italic;font-weight:700;text
   box-shadow:5px 5px 0 var(--magenta),10px 10px 0 rgba(200,245,66,.55);animation:shapeflip 7s ease-in-out infinite}
 #loader .s-d{right:5%;bottom:2%;font-size:clamp(38px,10vw,56px);font-weight:900;line-height:1;
   color:transparent;-webkit-text-stroke:2px var(--lime);
-  text-shadow:5px 5px 0 rgba(255,30,157,.55);transform:scaleX(1.6) rotate(-6deg);
+  text-shadow:5px 5px 0 rgba(223,49,162,.55);transform:scaleX(1.6) rotate(-6deg);
   animation:hsd 7s ease-in-out -1s infinite}
 #loader .s-chrome{left:15%;bottom:3%;width:clamp(26px,7vw,36px);height:clamp(26px,7vw,36px);
   border-radius:46% 54% 62% 38%/52% 44% 56% 48%;
-  background:linear-gradient(135deg,#fff,#9d9db4 24%,#3a3a4a 44%,#e8e8f2 60%,#ff7ac6 80%,#c8f542);
+  background:linear-gradient(135deg,#fff,#9d9db4 24%,#3a3a4a 44%,#e8e8f2 60%,#df31a2 80%,#c8f542);
   background-size:220% 220%;box-shadow:0 14px 28px rgba(0,0,0,.5);
   animation:pearlshine 7s ease-in-out infinite,shapefloat 6s ease-in-out -3s infinite}
 #loader .s-aa{left:44%;top:-1%;padding:5px 9px;font-weight:900;font-size:15px;color:#000;
@@ -396,7 +396,7 @@ body.loaded .hero .hero-sub{transition-delay:.26s}
 body.loaded .hero .hero-meta{transition-delay:.4s}
 /* ---------- Y2K chrome sparkles (magenta / lime / silver) ---------- */
 .yel{position:absolute;pointer-events:none;z-index:0;overflow:visible;display:block;
-  filter:drop-shadow(0 16px 24px rgba(255,30,157,.30));
+  filter:drop-shadow(0 16px 24px rgba(223,49,162,.30));
   animation:yfloat 8s ease-in-out infinite}
 .yel.glow-lime{filter:drop-shadow(0 16px 24px rgba(200,245,66,.26))}
 .yel.tw{animation-name:ytwinkle}
@@ -413,7 +413,7 @@ footer h2,footer .foot-cta,footer .foot-bar{position:relative;z-index:2}
 #loader .ld-shapes{width:min(880px,96vw);height:min(620px,74svh);aspect-ratio:auto;translate:-50% -50%}
 .hero-star{background:none;clip-path:none;width:clamp(82px,10.5vw,126px);height:auto;aspect-ratio:1;
   right:30.5%;top:12.5vh;animation:yfloat 7s ease-in-out infinite;
-  filter:drop-shadow(0 16px 26px rgba(255,30,157,.38));transition:transform .3s}
+  filter:drop-shadow(0 16px 26px rgba(223,49,162,.38));transition:transform .3s}
 .hero-star svg{width:100%;height:100%;display:block;overflow:visible}
 .hero-star:hover{transform:scale(1.12) rotate(8deg)}
 #cursorStar{background:linear-gradient(135deg,#fff,var(--magenta) 48%,var(--lime))}
@@ -518,13 +518,13 @@ footer h2,footer .foot-cta,footer .foot-bar{position:relative;z-index:2}
 }
 
 /* ---------- puffy holographic chrome elements (rendered, screen-blended on black) ---------- */
-img.yel{filter:drop-shadow(0 14px 22px rgba(255,30,157,.28));height:auto;user-select:none;-webkit-user-drag:none;
+img.yel{filter:drop-shadow(0 14px 22px rgba(223,49,162,.28));height:auto;user-select:none;-webkit-user-drag:none;
   animation:yfloat 8s ease-in-out infinite,yshine 5s ease-in-out infinite}
 img.yel.tw{animation-name:ytwinkle,yshine}
 img.yel.drift{animation-name:ydrift,yshine}
 img.yel.flip{scale:-1 1}
-@keyframes yshine{0%,100%{filter:brightness(.94) saturate(1) drop-shadow(0 12px 20px rgba(255,30,157,.24))}50%{filter:brightness(1.16) saturate(1.14) drop-shadow(0 16px 28px rgba(200,245,66,.26))}}
-.hero-star img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(255,30,157,.35));animation:yshine 4.4s ease-in-out infinite}
+@keyframes yshine{0%,100%{filter:brightness(.94) saturate(1) drop-shadow(0 12px 20px rgba(223,49,162,.24))}50%{filter:brightness(1.16) saturate(1.14) drop-shadow(0 16px 28px rgba(200,245,66,.26))}}
+.hero-star img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(223,49,162,.35));animation:yshine 4.4s ease-in-out infinite}
 .hero-star{filter:none}
 /* loader: tight cluster hugging the logo, staggered spring entrance + float + shine */
 #loader .ld-shapes{width:min(430px,86vw);height:min(330px,48svh)}
@@ -549,23 +549,23 @@ img.yel.flip{scale:-1 1}
 .dino-svg{filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 14px 18px rgba(0,0,0,.55))}
 /* 3D keycap */
 .keycap{aspect-ratio:1;border-radius:23%;display:grid;place-items:center;
-  background:linear-gradient(150deg,#f6ecf2 0%,#d8c3d2 38%,#a68ba0 72%,#7d687a 100%);
+  background:linear-gradient(150deg,#f6ecf2 0%,#fbe5f3 38%,#a68b9d 72%,#7d6876 100%);
   box-shadow:0 20px 34px rgba(0,0,0,.6),inset 0 3px 4px rgba(255,255,255,.95),
-    inset 0 -9px 14px rgba(40,10,32,.45),inset 7px 0 12px rgba(255,255,255,.35),
-    inset -9px 0 14px rgba(255,30,157,.38);
+    inset 0 -9px 14px rgba(40,9,29,.45),inset 7px 0 12px rgba(255,255,255,.35),
+    inset -9px 0 14px rgba(223,49,162,.38);
   animation:xfloat 8s ease-in-out infinite,keypress 3.4s ease-in-out infinite}
 .keycap::before{content:"";position:absolute;inset:9.5%;border-radius:19%;
   background:radial-gradient(125% 125% at 30% 18%,#333338 0%,#101012 52%,#030303 100%);
   box-shadow:inset 0 4px 9px rgba(255,255,255,.28),inset 0 -12px 20px rgba(0,0,0,.9),
-    inset 6px 0 12px rgba(255,255,255,.07),inset -7px 0 12px rgba(255,30,157,.30),
+    inset 6px 0 12px rgba(255,255,255,.07),inset -7px 0 12px rgba(223,49,162,.30),
     0 2px 0 rgba(255,255,255,.55)}
-.keycap.white::before{background:radial-gradient(125% 125% at 30% 16%,#ffffff 0%,#fdf3f8 55%,#ecd9e6 100%);
-  box-shadow:inset 0 4px 9px rgba(255,255,255,1),inset 0 -12px 20px rgba(214,160,196,.55),
-    inset -7px 0 12px rgba(255,30,157,.28),0 2px 0 rgba(255,255,255,.6)}
+.keycap.white::before{background:radial-gradient(125% 125% at 30% 16%,#ffffff 0%,#fdf3f8 55%,#fceaf5 100%);
+  box-shadow:inset 0 4px 9px rgba(255,255,255,1),inset 0 -12px 20px rgba(245,188,225,.55),
+    inset -7px 0 12px rgba(223,49,162,.28),0 2px 0 rgba(255,255,255,.6)}
 .keycap>*{position:relative;z-index:1}
 .keycap .pxsvg{width:52%}
 .kc-glyph{font-family:var(--pixel);font-weight:700;color:#fff;font-size:clamp(20px,3.4vw,34px);
-  letter-spacing:.02em;text-shadow:3px 3px 0 rgba(255,30,157,.75)}
+  letter-spacing:.02em;text-shadow:3px 3px 0 rgba(223,49,162,.75)}
 @keyframes keypress{0%,100%{scale:1}46%{scale:1}54%{scale:.955}62%{scale:1.015}70%{scale:1}}
 .kc-load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9%}
 .spin-bars{position:relative;width:52%;aspect-ratio:1;animation:spinsteps .95s steps(8) infinite}
@@ -574,10 +574,10 @@ img.yel.flip{scale:-1 1}
 .spin-bars i:nth-child(2){background:var(--lime)}
 @keyframes spinsteps{to{transform:rotate(360deg)}}
 .kc-load-t{font-family:var(--pixel);font-weight:700;color:#fff;letter-spacing:.14em;
-  font-size:clamp(11px,1.7vw,17px);text-shadow:2px 2px 0 rgba(255,30,157,.8)}
+  font-size:clamp(11px,1.7vw,17px);text-shadow:2px 2px 0 rgba(223,49,162,.8)}
 /* ERROR window */
 .errwin{width:172px;background:#f4f1ea;color:#0a0a0a;border:2px solid #0a0a0a;
-  box-shadow:7px 7px 0 rgba(255,30,157,.85),14px 14px 0 rgba(0,0,0,.45);
+  box-shadow:7px 7px 0 rgba(223,49,162,.85),14px 14px 0 rgba(0,0,0,.45);
   animation:xfloat 7s ease-in-out infinite,errglitch 5.2s steps(1) infinite}
 .err-bar{display:flex;align-items:center;justify-content:space-between;background:var(--magenta);color:#fff;
   font-family:var(--pixel);font-weight:700;font-size:13px;letter-spacing:.12em;padding:5px 6px 5px 10px}
@@ -624,8 +624,8 @@ img.yel.flip{scale:-1 1}
 .chapter.opening .folder-flap{transform:rotateX(28deg) translateY(18px)}
 .chapter.open .folder-flap{transform:rotateX(17deg) translateY(9px)}
 .chapter.opening .folder-tab,.chapter.open .folder-tab{transform:translateY(-9px) rotate(-2.5deg)}
-.chapter.opening .folder-body,.chapter.open .folder-body{border-color:rgba(255,30,157,.8);
-  box-shadow:0 44px 90px rgba(0,0,0,.65),0 0 0 2px rgba(255,30,157,.35),0 24px 60px rgba(255,30,157,.28)}
+.chapter.opening .folder-body,.chapter.open .folder-body{border-color:rgba(223,49,162,.8);
+  box-shadow:0 44px 90px rgba(0,0,0,.65),0 0 0 2px rgba(223,49,162,.35),0 24px 60px rgba(223,49,162,.28)}
 .chapter.opening .paper.p-back,.chapter.open .paper.p-back{transform:rotate(-13deg) translate(-72px,-34px)}
 .chapter.opening .paper.p-mid,.chapter.open .paper.p-mid{transform:rotate(12deg) translate(72px,-28px)}
 .chapter.opening .paper.p-front,.chapter.open .paper.p-front{transform:rotate(-2deg) translateY(-58px) scale(1.06)}
@@ -640,7 +640,7 @@ img.yel.flip{scale:-1 1}
   70%{opacity:1;scale:1;translate:-50% -8px;rotate:-2deg}
   100%{opacity:0;scale:.92;translate:-50% -30px;rotate:-4deg}}
 .fly-clone{position:fixed;z-index:85;border-radius:8px;object-fit:cover;pointer-events:none;
-  box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 3px #fff,10px 10px 0 rgba(255,30,157,.8)}
+  box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 3px #fff,10px 10px 0 rgba(223,49,162,.8)}
 .gburst{position:fixed;z-index:86;pointer-events:none;height:9px}
 @media(max-width:860px){
   .chapter.opening .paper.p-back,.chapter.open .paper.p-back{transform:rotate(-9deg) translate(-34px,-22px)}
@@ -650,29 +650,29 @@ img.yel.flip{scale:-1 1}
 
 /* ---------- elements closer to the references: thick-bevel glossy keycaps, sticker pixel art ---------- */
 .keycap{border-radius:24%;
-  background:linear-gradient(148deg,#f7ecf4 0%,#e3cddc 26%,#b394ac 58%,#7d6479 88%,#66506a 100%);
+  background:linear-gradient(148deg,#f7ecf4 0%,#fbe5f3 26%,#b394a8 58%,#7d6474 88%,#6a5061 100%);
   box-shadow:0 26px 38px rgba(0,0,0,.68),inset 0 3px 5px rgba(255,255,255,.95),
-    inset 0 -16px 22px rgba(46,8,36,.55),inset 14px 0 20px rgba(255,255,255,.38),
-    inset -16px 0 22px rgba(255,30,157,.48)}
+    inset 0 -16px 22px rgba(46,10,33,.55),inset 14px 0 20px rgba(255,255,255,.38),
+    inset -16px 0 22px rgba(223,49,162,.48)}
 .keycap::before{inset:12% 12% 13.5%;border-radius:17%;
   background:radial-gradient(125% 115% at 32% 12%,#3d3d44 0%,#141416 48%,#030303 100%);
   box-shadow:inset 0 3px 7px rgba(255,255,255,.34),inset 0 -14px 22px rgba(0,0,0,.92),
-    inset 7px 0 13px rgba(255,255,255,.08),inset -9px 0 15px rgba(255,30,157,.38),
+    inset 7px 0 13px rgba(255,255,255,.08),inset -9px 0 15px rgba(223,49,162,.38),
     0 3px 0 rgba(255,255,255,.5)}
 .keycap::after{content:"";position:absolute;inset:12% 12% 13.5%;border-radius:17%;z-index:3;pointer-events:none;
   background:linear-gradient(118deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.05) 34%,transparent 52%)}
-.keycap.white{background:linear-gradient(148deg,#ffffff 0%,#fdeef6 30%,#f3cfe2 62%,#dd9fc2 100%);
+.keycap.white{background:linear-gradient(148deg,#ffffff 0%,#fceff8 30%,#f9d8ed 62%,#f3b5de 100%);
   box-shadow:0 26px 38px rgba(0,0,0,.62),inset 0 3px 5px #fff,
-    inset 0 -16px 22px rgba(199,80,150,.45),inset 14px 0 20px rgba(255,255,255,.7),
-    inset -16px 0 22px rgba(255,30,157,.42)}
-.keycap.white::before{background:radial-gradient(125% 115% at 32% 12%,#ffffff 0%,#fff7fb 52%,#f2d9e8 100%);
-  box-shadow:inset 0 3px 7px #fff,inset 0 -14px 22px rgba(222,150,195,.55),
-    inset -9px 0 15px rgba(255,30,157,.30),0 3px 0 rgba(255,255,255,.65)}
+    inset 0 -16px 22px rgba(199,44,144,.45),inset 14px 0 20px rgba(255,255,255,.7),
+    inset -16px 0 22px rgba(223,49,162,.42)}
+.keycap.white::before{background:radial-gradient(125% 115% at 32% 12%,#ffffff 0%,#fff7fb 52%,#fbe4f3 100%);
+  box-shadow:inset 0 3px 7px #fff,inset 0 -14px 22px rgba(242,169,216,.55),
+    inset -9px 0 15px rgba(223,49,162,.30),0 3px 0 rgba(255,255,255,.65)}
 .keycap .pxsvg{width:54%}
-.kc-glyph-svg{width:66%!important;filter:drop-shadow(2.5px 2.5px 0 rgba(255,30,157,.55))}
+.kc-glyph-svg{width:66%!important;filter:drop-shadow(2.5px 2.5px 0 rgba(223,49,162,.55))}
 .kc-load{gap:7%}
 .spin-bars{width:56%}
-.spin-bars i{width:15.5%;height:31%;background:#ff2ea6;box-shadow:0 0 10px rgba(255,46,166,.55)}
+.spin-bars i{width:15.5%;height:31%;background:#df31a2;box-shadow:0 0 10px rgba(223,49,162,.55)}
 .spin-bars i:nth-child(2){background:var(--lime);box-shadow:0 0 10px rgba(200,245,66,.6)}
 .kc-load-t{font-family:var(--font);font-weight:900;letter-spacing:.045em;
   font-size:clamp(12px,1.9vw,18px);text-shadow:none}
@@ -683,10 +683,10 @@ img.yel.flip{scale:-1 1}
 .file-svg{filter:drop-shadow(0 16px 20px rgba(0,0,0,.6))}
 .errwin{width:178px;border:2px solid #0a0a0a;background:#f6f3ec;
   box-shadow:0 24px 40px rgba(0,0,0,.62)}
-.err-bar{background:linear-gradient(180deg,#ff3cab,#ff1e9d);font-family:var(--font);font-weight:800;
+.err-bar{background:linear-gradient(180deg,#df31a2,#df31a2);font-family:var(--font);font-weight:800;
   font-size:13.5px;letter-spacing:.09em;padding:6px 6px 6px 11px}
 .err-x{width:21px;height:21px;font-size:12.5px}
-.err-ico{width:32px;height:32px;font-size:16px;background:#ff2ea6}
+.err-ico{width:32px;height:32px;font-size:16px;background:#df31a2}
 .err-body p{font-size:11.5px}
 .err-ok{border-width:1.5px;padding:3px 24px}
 .px404{text-shadow:none;filter:drop-shadow(0 14px 16px rgba(0,0,0,.6))}
@@ -729,7 +729,7 @@ img.yel.flip{scale:-1 1}
 .ld-enter.pressed{animation:none}
 .ld-enter.pressed .enter-key{transform:translateY(9px) scale(.962);
   box-shadow:0 8px 16px rgba(0,0,0,.7),inset 0 2px 4px rgba(255,255,255,.8),
-    inset 0 -7px 12px rgba(46,8,36,.6),inset -10px 0 14px rgba(255,30,157,.55)}
+    inset 0 -7px 12px rgba(46,10,33,.6),inset -10px 0 14px rgba(223,49,162,.55)}
 .ld-enter.pressed .enter-t{color:var(--lime)}
 .ld-ring{position:absolute;left:50%;top:50%;width:172px;height:94px;border-radius:20px;
   translate:-50% -50%;border:2px solid var(--lime);opacity:0;pointer-events:none}
@@ -745,40 +745,40 @@ img.yel.flip{scale:-1 1}
 
 /* ===== v11: glossy thick-bevel keycaps like the references ===== */
 .keycap{border-radius:23%;
-  background:linear-gradient(155deg,#f3e2ee 0%,#d9bcd2 34%,#a97f9f 68%,#7c5a76 100%);
-  box-shadow:0 22px 30px rgba(0,0,0,.62),10px 16px 0 rgba(255,30,157,.42),
-    inset 0 3px 4px rgba(255,255,255,.95),inset 0 -18px 24px rgba(46,8,36,.55),
-    inset 16px 0 22px rgba(255,255,255,.42),inset -18px 0 24px rgba(255,30,157,.5)}
+  background:linear-gradient(155deg,#fcedf7 0%,#fadcef 34%,#a97f9a 68%,#7c5a70 100%);
+  box-shadow:0 22px 30px rgba(0,0,0,.62),10px 16px 0 rgba(223,49,162,.42),
+    inset 0 3px 4px rgba(255,255,255,.95),inset 0 -18px 24px rgba(46,10,33,.55),
+    inset 16px 0 22px rgba(255,255,255,.42),inset -18px 0 24px rgba(223,49,162,.5)}
 .keycap::before{inset:11% 11% 13%;border-radius:18%;
   background:radial-gradient(130% 118% at 32% 10%,#45454e 0%,#17171a 48%,#030303 100%);
   box-shadow:inset 0 3px 7px rgba(255,255,255,.4),inset 0 -16px 24px rgba(0,0,0,.92),
-    inset 8px 0 14px rgba(255,255,255,.09),inset -10px 0 16px rgba(255,30,157,.42),
+    inset 8px 0 14px rgba(255,255,255,.09),inset -10px 0 16px rgba(223,49,162,.42),
     0 3px 0 rgba(255,255,255,.55)}
 .keycap::after{inset:11% 11% 13%;border-radius:18%;
   background:linear-gradient(118deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 36%,transparent 54%)}
-.keycap.mag{background:linear-gradient(155deg,#ff8fd0 0%,#ff3cab 34%,#e6008a 68%,#a80063 100%);
-  box-shadow:0 24px 34px rgba(0,0,0,.62),10px 16px 0 rgba(122,0,80,.85),
-    inset 0 3px 5px rgba(255,255,255,.85),inset 0 -20px 26px rgba(90,0,55,.6),
-    inset 16px 0 22px rgba(255,255,255,.4),inset -18px 0 24px rgba(120,0,72,.55)}
-.keycap.mag::before{background:radial-gradient(130% 118% at 32% 10%,#ff77c4 0%,#ff2ea6 52%,#f4008c 100%);
-  box-shadow:inset 0 3px 7px rgba(255,255,255,.75),inset 0 -16px 24px rgba(160,0,95,.55),
-    inset -10px 0 16px rgba(140,0,82,.45),0 3px 0 rgba(255,190,228,.8)}
-.keycap.white{background:linear-gradient(155deg,#ffffff 0%,#ffe3f2 34%,#f6b9da 68%,#e58abd 100%);
-  box-shadow:0 22px 30px rgba(0,0,0,.58),10px 16px 0 rgba(255,122,198,.55),
-    inset 0 3px 4px #fff,inset 0 -18px 24px rgba(199,80,150,.5),
-    inset 16px 0 22px rgba(255,255,255,.75),inset -18px 0 24px rgba(255,30,157,.42)}
-.keycap.white::before{background:radial-gradient(130% 118% at 32% 10%,#ffffff 0%,#fff7fb 54%,#f3dbe9 100%);
-  box-shadow:inset 0 3px 7px #fff,inset 0 -16px 24px rgba(222,150,195,.55),
-    inset -10px 0 16px rgba(255,30,157,.3),0 3px 0 rgba(255,255,255,.7)}
+.keycap.mag{background:linear-gradient(155deg,#ed8bcb 0%,#df31a2 34%,#df31a2 68%,#a8257a 100%);
+  box-shadow:0 24px 34px rgba(0,0,0,.62),10px 16px 0 rgba(122,27,89,.85),
+    inset 0 3px 5px rgba(255,255,255,.85),inset 0 -20px 26px rgba(90,20,65,.6),
+    inset 16px 0 22px rgba(255,255,255,.4),inset -18px 0 24px rgba(120,26,87,.55)}
+.keycap.mag::before{background:radial-gradient(130% 118% at 32% 10%,#df31a2 0%,#df31a2 52%,#df31a2 100%);
+  box-shadow:inset 0 3px 7px rgba(255,255,255,.75),inset 0 -16px 24px rgba(160,35,116,.55),
+    inset -10px 0 16px rgba(140,31,102,.45),0 3px 0 rgba(245,188,225,.8)}
+.keycap.white{background:linear-gradient(155deg,#ffffff 0%,#fae2f2 34%,#f5bee1 68%,#ef96d0 100%);
+  box-shadow:0 22px 30px rgba(0,0,0,.58),10px 16px 0 rgba(223,49,162,.55),
+    inset 0 3px 4px #fff,inset 0 -18px 24px rgba(199,44,144,.5),
+    inset 16px 0 22px rgba(255,255,255,.75),inset -18px 0 24px rgba(223,49,162,.42)}
+.keycap.white::before{background:radial-gradient(130% 118% at 32% 10%,#ffffff 0%,#fff7fb 54%,#fbe5f3 100%);
+  box-shadow:inset 0 3px 7px #fff,inset 0 -16px 24px rgba(242,169,216,.55),
+    inset -10px 0 16px rgba(223,49,162,.3),0 3px 0 rgba(255,255,255,.7)}
 .keycap.black{background:linear-gradient(155deg,#4a4a52 0%,#26262c 40%,#101014 72%,#000 100%);
-  box-shadow:0 22px 30px rgba(0,0,0,.66),10px 16px 0 rgba(255,30,157,.5),
+  box-shadow:0 22px 30px rgba(0,0,0,.66),10px 16px 0 rgba(223,49,162,.5),
     inset 0 3px 4px rgba(255,255,255,.55),inset 0 -18px 24px rgba(0,0,0,.85),
-    inset -18px 0 24px rgba(255,30,157,.55)}
+    inset -18px 0 24px rgba(223,49,162,.55)}
 .keycap.black::before{background:radial-gradient(130% 118% at 32% 10%,#33333b 0%,#0c0c0f 55%,#000 100%)}
 .keycap.lime{background:linear-gradient(155deg,#eaffb0 0%,#c8f542 40%,#9ed61e 72%,#6f9c0c 100%);
   box-shadow:0 22px 30px rgba(0,0,0,.58),10px 16px 0 rgba(95,122,8,.8),
     inset 0 3px 4px rgba(255,255,255,.85),inset 0 -18px 24px rgba(70,95,0,.55),
-    inset -18px 0 24px rgba(255,30,157,.35)}
+    inset -18px 0 24px rgba(223,49,162,.35)}
 .keycap.lime::before{background:radial-gradient(130% 118% at 32% 10%,#e2ff8a 0%,#c8f542 55%,#a8dc24 100%)}
 .keycap .pxsvg{width:58%}
 .kc-word{font-weight:900;letter-spacing:.01em;color:#0a0a0a;line-height:1;text-align:center}
@@ -797,11 +797,11 @@ img.yel.flip{scale:-1 1}
   -webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,#000 30%,transparent 78%);
   mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,#000 30%,transparent 78%)}
 #loader .ld-rays{position:absolute;left:50%;top:52%;width:165vmax;height:165vmax;translate:-50% -50%;
-  pointer-events:none;opacity:.92;filter:blur(1.5px) saturate(1.15);
+  pointer-events:none;opacity:.92;filter:blur(1.5px);
   background:conic-gradient(from -12deg,
-    #c8f542 0deg 15deg,transparent 15deg 54deg,#ff9ed2 54deg 70deg,transparent 70deg 120deg,
-    #c8f542 120deg 134deg,transparent 134deg 182deg,#ff7ac6 182deg 198deg,transparent 198deg 250deg,
-    #c8f542 250deg 264deg,transparent 264deg 312deg,#ff1e9d 312deg 328deg,transparent 328deg 360deg);
+    #c8f542 0deg 15deg,transparent 15deg 54deg,#df31a2 54deg 70deg,transparent 70deg 120deg,
+    #c8f542 120deg 134deg,transparent 134deg 182deg,#df31a2 182deg 198deg,transparent 198deg 250deg,
+    #c8f542 250deg 264deg,transparent 264deg 312deg,#df31a2 312deg 328deg,transparent 328deg 360deg);
   -webkit-mask-image:radial-gradient(circle,#000 0 46%,transparent 72%);
   mask-image:radial-gradient(circle,#000 0 46%,transparent 72%);
   animation:rayspin 46s linear infinite}
@@ -833,7 +833,7 @@ img.yel.flip{scale:-1 1}
 #loader .sk-face{position:absolute;border-radius:17%}
 #loader .sk-top{inset:0;transform:translateZ(42px);display:grid;place-items:center;
   background:radial-gradient(125% 118% at 32% 12%,#ffffff 0%,#f4f1f6 55%,#d9d3e2 100%);
-  box-shadow:inset 0 3px 8px #fff,inset 0 -18px 26px rgba(150,130,170,.5),inset -14px 0 22px rgba(255,30,157,.35)}
+  box-shadow:inset 0 3px 8px #fff,inset 0 -18px 26px rgba(150,130,170,.5),inset -14px 0 22px rgba(223,49,162,.35)}
 #loader .sk-top::after{content:"";position:absolute;inset:0;border-radius:17%;
   background:linear-gradient(118deg,rgba(255,255,255,.5),transparent 46%)}
 #loader .sk-top b{font-size:clamp(34px,8vw,50px);font-weight:900;letter-spacing:-.02em;color:#141414;transform:rotate(4deg)}
@@ -869,14 +869,14 @@ img.yel.flip{scale:-1 1}
 
 /* ===== v11 work: stacked folder cabinet + popup ===== */
 .chapters{display:block;perspective:none;padding-top:6px}
-.chapter{--fc:#ff1e9d;--ft:#fff;--fh:clamp(400px,54vw,486px);
+.chapter{--fc:#df31a2;--ft:#fff;--fh:clamp(400px,54vw,486px);
   height:var(--fh);min-height:0;margin-top:0;transform-style:flat;
   transition:transform .55s cubic-bezier(.2,1.35,.35,1)}
 .chapter.stacked{margin-top:calc(-1 * var(--fh) + 68px)}
-.chapter.c0{--fc:#ff1e9d;--ft:#fff}.chapter.c1{--fc:#c8f542;--ft:#0a0a0a}
+.chapter.c0{--fc:#df31a2;--ft:#fff}.chapter.c1{--fc:#c8f542;--ft:#0a0a0a}
 .chapter.c2{--fc:#f7f5ef;--ft:#0a0a0a}.chapter.c3{--fc:#17171c;--ft:#f7f5ef}
-.chapter.c4{--fc:#ff7ac6;--ft:#0a0a0a}.chapter.c5{--fc:#9ed61e;--ft:#0a0a0a}
-.chapter.c6{--fc:#f7f5ef;--ft:#0a0a0a}.chapter.c7{--fc:#ff1e9d;--ft:#fff}
+.chapter.c4{--fc:#df31a2;--ft:#0a0a0a}.chapter.c5{--fc:#9ed61e;--ft:#0a0a0a}
+.chapter.c6{--fc:#f7f5ef;--ft:#0a0a0a}.chapter.c7{--fc:#df31a2;--ft:#fff}
 .chapters.anim .chapter{transform:translateY(40px)}
 .chapters.anim .chapter.in{transform:none;transition:transform .7s cubic-bezier(.16,1,.3,1)}
 .chapters.anim .chapter.in:hover{transform:translateY(-12px)}
@@ -947,7 +947,7 @@ img.yel.flip{scale:-1 1}
 @keyframes popin{0%{opacity:0;transform:translateY(70px) scale(.9) rotate(-1.6deg)}
   100%{opacity:1;transform:none}}
 .pop-bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:12px;
-  padding:13px 16px;border-bottom:3px solid #000;background:var(--popc,#ff1e9d);color:var(--popt,#fff)}
+  padding:13px 16px;border-bottom:3px solid #000;background:var(--popc,#df31a2);color:var(--popt,#fff)}
 .pop-bar .pb-num{font-family:var(--pixel);font-weight:700;font-size:13px;background:#0a0a0a;color:var(--lime);padding:4px 8px}
 .pop-bar .pb-title{font-weight:900;font-size:clamp(16px,2.6vw,23px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pop-bar .pb-file{font-family:var(--mono);font-size:11px;letter-spacing:.12em;opacity:.8}
@@ -980,12 +980,12 @@ body.pop-open{overflow:hidden}
 #loader .sk-top{transform:translateZ(30px);border-radius:16%;
   background:linear-gradient(150deg,#ffffff 0%,#f3eef5 45%,#cfc6da 100%);
   box-shadow:inset 0 2px 5px #fff,inset 0 -14px 20px rgba(140,120,165,.55),
-    inset -10px 0 16px rgba(255,30,157,.28),inset 10px 0 16px rgba(255,255,255,.8)}
+    inset -10px 0 16px rgba(223,49,162,.28),inset 10px 0 16px rgba(255,255,255,.8)}
 #loader .sk-top::before{content:"";position:absolute;inset:8.5%;border-radius:14%;
   background:radial-gradient(120% 115% at 34% 14%,#ffffff 0%,#faf6fb 55%,#e7ddee 100%);
   border:1.5px solid rgba(20,16,30,.14);
   box-shadow:inset 0 3px 6px #fff,inset 0 -10px 16px rgba(170,150,190,.45),
-    inset -6px 0 10px rgba(255,30,157,.16),0 2px 0 rgba(255,255,255,.75)}
+    inset -6px 0 10px rgba(223,49,162,.16),0 2px 0 rgba(255,255,255,.75)}
 #loader .sk-top::after{inset:8.5%;border-radius:14%;
   background:linear-gradient(118deg,rgba(255,255,255,.55),transparent 44%)}
 #loader .sk-top b{position:relative;z-index:2;font-size:clamp(23px,6vw,31px);font-weight:800;letter-spacing:-.015em;transform:rotate(2deg)}
@@ -1025,10 +1025,10 @@ body.pop-open{overflow:hidden}
 #loader .ld-loadlabel .ld-pct{color:var(--lime);font-size:13px}
 #loader.waiting .ld-loadlabel .ld-stage{animation:ldhint 1.1s ease-in-out infinite}
 #loader .ld-segbar{display:flex;gap:3px;height:14px;padding:3px;border:2px solid rgba(247,245,239,.92);
-  background:rgba(6,6,6,.72);box-shadow:5px 5px 0 rgba(255,30,157,.75)}
+  background:rgba(6,6,6,.72);box-shadow:5px 5px 0 rgba(223,49,162,.75)}
 #loader .ld-segbar i{flex:1;background:rgba(247,245,239,.13);transition:background .12s ease}
 #loader .ld-segbar i.on:nth-child(odd){background:var(--lime);box-shadow:0 0 8px rgba(200,245,66,.65)}
-#loader .ld-segbar i.on:nth-child(even){background:var(--magenta);box-shadow:0 0 8px rgba(255,30,157,.65)}
+#loader .ld-segbar i.on:nth-child(even){background:var(--magenta);box-shadow:0 0 8px rgba(223,49,162,.65)}
 #loader .ld-go{position:absolute;right:-16px;top:-40px;z-index:5;background:var(--lime);color:#0a0a0a;
   border:2px solid #0a0a0a;box-shadow:4px 4px 0 var(--magenta);padding:6px 11px;
   font-family:var(--pixel);font-weight:700;font-size:13px;letter-spacing:.05em;white-space:nowrap;
@@ -1105,16 +1105,16 @@ body.pop-open{overflow:hidden}
    square key, thick rounded bevel, recessed dished plate, black pixel smiley +
    Start, pixel hand pressing the top edge, magenta glow. One press, rays burst. */
 #loader .ld-scene{width:min(178px,50vw);aspect-ratio:930/1225}
-#loader .ld-scene-img{filter:drop-shadow(0 18px 26px rgba(0,0,0,.65)) drop-shadow(0 0 34px rgba(255,30,157,.45));
+#loader .ld-scene-img{filter:drop-shadow(0 18px 26px rgba(0,0,0,.65)) drop-shadow(0 0 34px rgba(223,49,162,.45));
   transition:transform .18s ease,filter .3s ease}
 #loader.pressed .ld-scene-img{transform:translateY(8px) scale(.975);
-  filter:drop-shadow(0 10px 18px rgba(0,0,0,.65)) drop-shadow(0 0 58px rgba(255,30,157,.8))}
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.65)) drop-shadow(0 0 58px rgba(223,49,162,.8))}
 @media(max-width:640px){#loader .ld-scene{width:min(156px,47vw)}}
 
 /* v21 loader: no Start word — each press swaps the keycap for another reference
    key in a different colour (magenta smiley, black </>, lime play, white cursor,
    magenta pixel star, black wifi, white wand, lime CREATE), then the site opens. */
-#loader{--glow:rgba(255,30,157,.5);cursor:pointer}
+#loader{--glow:rgba(223,49,162,.5);cursor:pointer}
 #loader .ld-scene{width:min(252px,74vw);height:244px;aspect-ratio:auto}
 #loader .ld-key-btn{position:absolute;inset:0;width:100%;background:none;border:0;padding:0;cursor:pointer}
 #loader .ld-key-btn:focus-visible{outline:3px solid var(--lime);outline-offset:6px;border-radius:24px}
@@ -1208,7 +1208,7 @@ img.rkey{height:auto;user-select:none;-webkit-user-drag:none;
 #loader .ld-keystack{transition:width .38s cubic-bezier(.2,1.5,.35,1),height .38s cubic-bezier(.2,1.5,.35,1),bottom .38s cubic-bezier(.2,1.5,.35,1),translate .13s ease}
 #loader .ld-keystack.wide{bottom:24px}
 #loader.wide-key .ld-hand2{top:28px}
-img.rkey{filter:saturate(1.12) contrast(1.04) drop-shadow(0 20px 24px rgba(0,0,0,.65)) drop-shadow(0 0 28px var(--kglow,rgba(255,30,157,.45)))}
+img.rkey{filter:saturate(1.12) contrast(1.04) drop-shadow(0 20px 24px rgba(0,0,0,.65)) drop-shadow(0 0 28px var(--kglow,rgba(223,49,162,.45)))}
 @media(max-width:640px){
   #loader .ld-keystack.wide{bottom:23px}
   #loader.wide-key .ld-hand2{top:23px}
@@ -1247,7 +1247,7 @@ img.rkey{filter:saturate(1.12) contrast(1.04) drop-shadow(0 20px 24px rgba(0,0,0
   drop-shadow(0 -3px 0 #fff) drop-shadow(2px 2px 0 #fff) drop-shadow(-2px 2px 0 #fff)
   drop-shadow(2px -2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(0 16px 18px rgba(0,0,0,.6))}
 .px404 svg{width:100%}
-.errwin{box-shadow:6px 6px 0 rgba(255,30,157,.9),12px 12px 0 rgba(0,0,0,.5)}
+.errwin{box-shadow:6px 6px 0 rgba(223,49,162,.9),12px 12px 0 rgba(0,0,0,.5)}
 .file-svg{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff)
   drop-shadow(0 -2px 0 #fff) drop-shadow(0 14px 16px rgba(0,0,0,.6))}
 
@@ -1284,7 +1284,7 @@ img.rkey{filter:saturate(1.12) contrast(1.04) drop-shadow(0 20px 24px rgba(0,0,0
   linear-gradient(112deg,transparent 0 78%,rgba(247,245,239,.20) 78% calc(78% + 1.5px),transparent calc(78% + 1.5px)),
   linear-gradient(64deg,transparent 0 12%,rgba(247,245,239,.14) 12% calc(12% + 1.5px),transparent calc(12% + 1.5px))}
 .chapter{--fa:var(--fc)}
-.chapter.c2{--fa:#ff1e9d}.chapter.c3{--fc:#101014;--fa:#c8f542}.chapter.c6{--fa:#ff1e9d}
+.chapter.c2{--fa:#df31a2}.chapter.c3{--fc:#101014;--fa:#c8f542}.chapter.c6{--fa:#df31a2}
 .folder-tab{width:min(380px,52%);height:58px;padding:10px 20px 16px 16px;
   border:1.5px solid rgba(247,245,239,.92);border-bottom:0;border-radius:16px 16px 0 0;
   box-shadow:none;gap:12px}
@@ -1300,7 +1300,7 @@ img.rkey{filter:saturate(1.12) contrast(1.04) drop-shadow(0 20px 24px rgba(0,0,0
 .chapter.c3 .folder-body::before{background-image:radial-gradient(rgba(247,245,239,.9) 1.3px,transparent 1.7px)}
 .chapter:hover .folder-body{border-color:#fff;box-shadow:0 40px 76px rgba(0,0,0,.66),0 0 0 1px rgba(247,245,239,.35)}
 .chapter.opening .folder-body,.chapter.open .folder-body{border-color:var(--fa);
-  box-shadow:0 40px 76px rgba(0,0,0,.66),0 22px 54px rgba(255,30,157,.22)}
+  box-shadow:0 40px 76px rgba(0,0,0,.66),0 22px 54px rgba(223,49,162,.22)}
 .folder-cover{border:1.5px solid rgba(247,245,239,.92);box-shadow:11px 11px 0 var(--fc)}
 .chapter.c3 .folder-cover{box-shadow:11px 11px 0 var(--lime)}
 .folder-text h3{color:var(--fa)}
@@ -1746,7 +1746,7 @@ footer{padding-top:118px}
 .about-wand,.about-gbars{display:none}
 .about-tama{position:absolute;z-index:1;width:162px;right:33%;top:42px;pointer-events:none;
   transform-origin:50% 0;animation:tamaswing 5.5s ease-in-out infinite;
-  filter:drop-shadow(0 22px 28px rgba(255,30,157,.35))}
+  filter:drop-shadow(0 22px 28px rgba(223,49,162,.35))}
 .about-tama svg{width:100%;height:auto;display:block;overflow:visible}
 @keyframes tamaswing{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
 
@@ -1816,12 +1816,12 @@ footer h2.foot-title{text-align:left;font-family:var(--pixel);font-weight:700;
 
 /* one flat folder per project: only its tab shows */
 .chapters .chapter{position:relative;height:var(--pitch);margin:0!important;z-index:auto!important;
-  --fc:#ff1e9d;--ft:#fff}
+  --fc:#df31a2;--ft:#fff}
 .chapters .chapter:hover{z-index:auto!important}
 .chapter.c0{--fc:#f7f5ef;--ft:#0a0a0a}.chapter.c1{--fc:#c8f542;--ft:#0a0a0a}
-.chapter.c2{--fc:#ff1e9d;--ft:#fff}.chapter.c3{--fc:#ff1e9d;--ft:#fff}
-.chapter.c4{--fc:#c8f542;--ft:#0a0a0a}.chapter.c5{--fc:#ff7ac6;--ft:#0a0a0a}
-.chapter.c6{--fc:#c8f542;--ft:#0a0a0a}.chapter.c7{--fc:#ff1e9d;--ft:#fff}
+.chapter.c2{--fc:#df31a2;--ft:#fff}.chapter.c3{--fc:#df31a2;--ft:#fff}
+.chapter.c4{--fc:#c8f542;--ft:#0a0a0a}.chapter.c5{--fc:#df31a2;--ft:#0a0a0a}
+.chapter.c6{--fc:#c8f542;--ft:#0a0a0a}.chapter.c7{--fc:#df31a2;--ft:#fff}
 .chapters.anim .chapter{transform:translateY(22px)}
 .chapters.anim .chapter.in{transform:none;transition:transform .65s cubic-bezier(.22,1,.36,1)}
 .chapters.anim .chapter.in:hover,.chapters .chapter:focus-within,
@@ -1952,7 +1952,7 @@ footer h2.foot-title{text-align:center;font-family:var(--font);font-weight:900;
   transition:height .55s cubic-bezier(.22,1,.36,1),border-color .38s ease}
 
 /* popup sheet: colour morphs to the next tab, sheet flips sideways */
-@property --popc{syntax:'<color>';inherits:true;initial-value:#ff1e9d}
+@property --popc{syntax:'<color>';inherits:true;initial-value:#df31a2}
 @property --popt{syntax:'<color>';inherits:true;initial-value:#ffffff}
 .pop-sheet{will-change:transform,opacity;
   transition:--popc .55s ease,--popt .55s ease}
@@ -2167,11 +2167,11 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
     font-weight:800;font-size:23px;letter-spacing:-.02em;
     border:1.5px solid rgba(247,245,239,.20);
     box-shadow:inset 0 3px 5px rgba(255,255,255,.35),inset 0 -8px 12px rgba(0,0,0,.55),
-      0 16px 24px rgba(0,0,0,.55),0 0 26px var(--aglow,rgba(255,30,157,.35));
+      0 16px 24px rgba(0,0,0,.55),0 0 26px var(--aglow,rgba(223,49,162,.35));
     animation:appkey 3.8s ease-in-out infinite;animation-delay:var(--d,0s)}
   .ak-ps{background:linear-gradient(150deg,#0d3055,#001e36 70%);color:#31a8ff;--aglow:rgba(49,168,255,.42)}
   .ak-ai{background:linear-gradient(150deg,#4a2403,#330000 70%);color:#ff9a00;--aglow:rgba(255,154,0,.40)}
-  .ak-id{background:linear-gradient(150deg,#5c0730,#49021f 70%);color:#ff3366;--aglow:rgba(255,51,102,.42)}
+  .ak-id{background:linear-gradient(150deg,#5c1443,#491035 70%);color:#df31a2;--aglow:rgba(223,49,162,.42)}
   .ak-ae{background:linear-gradient(150deg,#14146e,#00005b 70%);color:#9999ff;--aglow:rgba(153,153,255,.42)}
   .ak-fg{background:linear-gradient(150deg,#2b2b2b,#141414 70%);color:var(--lime);--aglow:rgba(200,245,66,.38)}
   @keyframes appkey{0%,100%{transform:translateY(0) rotate(var(--r,0deg)) scale(1)}
@@ -2214,9 +2214,9 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
    steps right up close to the title with a little walk. ===== */
 /* tamagotchi button reset + creature (hidden until hatched) */
 .about-tama{background:none;border:0;padding:0;text-align:left;
-  --cfill:#c8f542;--ccheek:#ff1e9d}
-.about-tama[data-variant="2"]{--cfill:#ff7ac6;--ccheek:#c8f542}
-.about-tama[data-variant="3"]{--cfill:#f7f5ef;--ccheek:#ff1e9d}
+  --cfill:#c8f542;--ccheek:#df31a2}
+.about-tama[data-variant="2"]{--cfill:#df31a2;--ccheek:#c8f542}
+.about-tama[data-variant="3"]{--cfill:#f7f5ef;--ccheek:#df31a2}
 .about-tama .cr-fill{fill:var(--cfill)}
 .about-tama .cr-cheek{fill:var(--ccheek)}
 .about-tama .acc{display:none}
@@ -2262,7 +2262,7 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
     pointer-events:auto;cursor:pointer}
   .about-tama img{transition:transform .18s ease,filter .25s ease}
   .about-tama:hover{animation-play-state:paused}
-  .about-tama:hover img{filter:brightness(1.06) drop-shadow(0 0 22px rgba(255,122,198,.55))}
+  .about-tama:hover img{filter:brightness(1.06) drop-shadow(0 0 22px rgba(223,49,162,.55))}
   .about-tama:active img{transform:scale(.965)}
   .about-tama:focus-visible{outline:2.5px solid var(--lime);outline-offset:6px;border-radius:24px}
   .tama-hint{display:block;position:absolute;left:1%;bottom:7.5%;z-index:2;
@@ -2339,7 +2339,7 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
   z-index:3;aspect-ratio:760/1064;
   width:clamp(230px,22vw,340px);right:clamp(10px,3vw,64px);top:6px;
   animation:gauntfloat 7s ease-in-out infinite;
-  filter:drop-shadow(0 26px 34px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(255,30,157,.18))}
+  filter:drop-shadow(0 26px 34px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(223,49,162,.18))}
 .g-stage{position:absolute;inset:0;display:block}
 .foot-gauntlet .g-video{position:absolute;inset:0;
   width:100%;height:100%;object-fit:contain;display:block;
@@ -2364,7 +2364,7 @@ body.loaded .hero .hero-meta{transition-delay:.24s}
   100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
 .snap-flash{position:absolute;left:36%;top:19%;width:20%;aspect-ratio:1;z-index:2;
   border-radius:50%;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.4);
-  background:radial-gradient(circle,rgba(255,255,238,.95) 0%,rgba(200,245,66,.8) 30%,rgba(255,30,157,.4) 58%,transparent 70%)}
+  background:radial-gradient(circle,rgba(255,255,238,.95) 0%,rgba(200,245,66,.8) 30%,rgba(223,49,162,.4) 58%,transparent 70%)}
 .foot-gauntlet.ringing .snap-flash{animation:snapflash .45s ease-out}
 @keyframes snapflash{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}
   100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
@@ -2388,7 +2388,7 @@ footer.glove-away .foot-gauntlet{opacity:0;filter:blur(6px) grayscale(.4);pointe
 .foot-ctrl{z-index:5;transition:filter .5s ease}
 .foot-ctrl .ctrl-key{animation-duration:9s}
 .foot-ctrl .z-key{animation-duration:8s;animation-delay:-2s}
-footer.snapped-away .foot-ctrl{filter:drop-shadow(0 0 22px rgba(255,30,157,.75)) drop-shadow(0 0 44px rgba(200,245,66,.35))}
+footer.snapped-away .foot-ctrl{filter:drop-shadow(0 0 22px rgba(223,49,162,.75)) drop-shadow(0 0 44px rgba(200,245,66,.35))}
 /* …then presses itself: CTRL goes down and holds, Z taps on top */
 footer.undo-press .foot-ctrl img{animation:undopress .62s cubic-bezier(.3,.7,.4,1) both}
 footer.undo-press .foot-ctrl .z-key{animation-delay:.14s}
@@ -2583,7 +2583,7 @@ footer.undo-press .undo-ring{animation:ringout .7s ease-out .16s}
   .about-tama{width:112px;right:3%;top:0;pointer-events:auto;cursor:pointer}
   .about-tama img{transition:transform .18s ease,filter .25s ease}
   .about-tama:active img{transform:scale(.965);
-    filter:brightness(1.06) drop-shadow(0 0 18px rgba(255,122,198,.55))}
+    filter:brightness(1.06) drop-shadow(0 0 18px rgba(223,49,162,.55))}
   .about-tama:focus-visible{outline:2.5px solid var(--lime);
     outline-offset:6px;border-radius:24px}
   .tama-creature{display:block}
@@ -2999,6 +2999,18 @@ h1 .serif{font-family:var(--serif);font-style:italic;font-weight:700;
 @media(max-width:760px){
   h1 .row.r2{margin-top:-.15em}
 }
+
+/* ===== v79 one brand pink everywhere =====
+   CSS pink is #df31a2 (hue 321) or a tint/shade of it. The rendered pink
+   keycaps (smiley, loader star, Z) sample at hue ~331, brighter and a
+   touch less saturated, so they get a measured colour correction:
+   hue-rotate(-10deg) saturate(1.05) brightness(.9) lands their median
+   pink on the brand colour while keeping the gloss. Colour filters run
+   before the drop-shadows so the glow stays exact brand pink. */
+#loader .ld-key-img.brand-pink{filter:hue-rotate(-10deg) saturate(1.05) brightness(.9)
+  drop-shadow(0 20px 24px rgba(0,0,0,.65)) drop-shadow(0 0 32px var(--glow))}
+img.rkey.brand-pink{filter:hue-rotate(-10deg) saturate(1.05) brightness(.9) contrast(1.02)
+  drop-shadow(0 20px 24px rgba(0,0,0,.65)) drop-shadow(0 0 28px var(--kglow,rgba(223,49,162,.45)))}
 </style>
 </head>
 <body class="loading">
@@ -3014,7 +3026,7 @@ h1 .serif{font-family:var(--serif);font-style:italic;font-weight:700;
     <span class="star ld-spark s1"></span><span class="star ld-spark s2"></span>
     <span class="star ld-spark s3"></span><span class="star ld-spark s4"></span>
     <div class="ld-shadow"></div>
-    <button class="ld-key-btn" id="ldKeyBtn" type="button" aria-label="Loading — activate to speed up"><img class="ld-hand2" data-asset="assets/pixel-hand.webp" fetchpriority="high" alt="" aria-hidden="true" draggable="false"><span class="ld-keystack" id="ldKeyStack"><img class="ld-key-img on" data-asset="assets/keys/key-smiley.webp" fetchpriority="high" alt="" aria-hidden="true" draggable="false" decoding="async"><img class="ld-key-img" data-asset="assets/keys/key-code.webp" fetchpriority="high" alt="" aria-hidden="true" draggable="false" decoding="async"><img class="ld-key-img" data-asset="assets/keys/key-star.webp" alt="" aria-hidden="true" draggable="false" decoding="async"><img class="ld-key-img" data-asset="assets/keys/key-heart.webp" alt="" aria-hidden="true" draggable="false" decoding="async"><img class="ld-key-img" data-asset="assets/keys/key-create.webp" alt="" aria-hidden="true" draggable="false" decoding="async"></span></button>
+    <button class="ld-key-btn" id="ldKeyBtn" type="button" aria-label="Loading — activate to speed up"><img class="ld-hand2" data-asset="assets/pixel-hand.webp" fetchpriority="high" alt="" aria-hidden="true" draggable="false"><span class="ld-keystack" id="ldKeyStack"><img class="ld-key-img on brand-pink" data-asset="assets/keys/key-smiley.webp" fetchpriority="high" alt="" aria-hidden="true" draggable="false" decoding="async"><img class="ld-key-img" data-asset="assets/keys/key-code.webp" fetchpriority="high" alt="" aria-hidden="true" draggable="false" decoding="async"><img class="ld-key-img brand-pink" data-asset="assets/keys/key-star.webp" alt="" aria-hidden="true" draggable="false" decoding="async"><img class="ld-key-img" data-asset="assets/keys/key-heart.webp" alt="" aria-hidden="true" draggable="false" decoding="async"><img class="ld-key-img" data-asset="assets/keys/key-create.webp" alt="" aria-hidden="true" draggable="false" decoding="async"></span></button>
   </div>
   <button class="ld-skip" id="ldSkip" type="button">Skip →</button>
   <div class="ld-loadwrap" aria-hidden="true">
@@ -3034,10 +3046,10 @@ h1 .serif{font-family:var(--serif);font-style:italic;font-weight:700;
 </nav>
 
 <header class="hero" id="top">
-  <div class="xel errwin hm hero-err" style="rotate:-5deg;animation-duration:7.5s" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div><div class="xel gbars hm hero-gbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><img class="xel hm rkey hero-code" style="--kglow:rgba(255,30,157,.45);rotate:-7deg;animation-duration:8s" data-asset="assets/keys/key-code.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><div id="stars" aria-hidden="true"></div>
+  <div class="xel errwin hm hero-err" style="rotate:-5deg;animation-duration:7.5s" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div><div class="xel gbars hm hero-gbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><img class="xel hm rkey hero-code" style="--kglow:rgba(223,49,162,.45);rotate:-7deg;animation-duration:8s" data-asset="assets/keys/key-code.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><div id="stars" aria-hidden="true"></div>
   <h1 id="headline">
     <span class="row r1">Bold</span>
-    <span class="row r2"><span class="mag">design,</span><img class="xel rkey hero-key" style="--kglow:rgba(255,30,157,.50);rotate:6deg;animation-duration:9s" data-asset="assets/keys/key-smiley.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"></span>
+    <span class="row r2"><span class="mag">design,</span><img class="xel rkey hero-key brand-pink" style="--kglow:rgba(223,49,162,.50);rotate:6deg;animation-duration:9s" data-asset="assets/keys/key-smiley.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"></span>
     <span class="row r3">Sharp</span>
     <span class="row r4"><span class="serif">thinking</span><span class="lim">.</span></span>
   </h1>
@@ -3045,7 +3057,7 @@ h1 .serif{font-family:var(--serif);font-style:italic;font-weight:700;
   <div class="hero-sub">
     <p>Senior Graphic &amp; Brand Designer.</p>
     <a class="cta" href="#work">See the work <span class="star"></span></a>
-    <div class="sticker-cluster" aria-hidden="true"><div class="xel px404 cluster-404" style="rotate:-6deg" aria-hidden="true"><svg viewBox="0 0 23 11" class="pxsvg" aria-hidden="true"><g fill="#ff1e9d"><rect x="4" y="0" width="2" height="1"/><rect x="9" y="0" width="5" height="1"/><rect x="20" y="0" width="2" height="1"/><rect x="3" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="13" y="1" width="2" height="1"/><rect x="19" y="1" width="3" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="2" height="1"/><rect x="13" y="2" width="2" height="1"/><rect x="18" y="2" width="2" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="1" y="3" width="2" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="2" height="1"/><rect x="13" y="3" width="2" height="1"/><rect x="17" y="3" width="2" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="0" y="4" width="2" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="8" y="4" width="2" height="1"/><rect x="13" y="4" width="2" height="1"/><rect x="16" y="4" width="2" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="0" y="5" width="7" height="1"/><rect x="8" y="5" width="2" height="1"/><rect x="13" y="5" width="2" height="1"/><rect x="16" y="5" width="7" height="1"/><rect x="0" y="6" width="7" height="1"/><rect x="8" y="6" width="2" height="1"/><rect x="13" y="6" width="2" height="1"/><rect x="16" y="6" width="7" height="1"/><rect x="4" y="7" width="2" height="1"/><rect x="8" y="7" width="2" height="1"/><rect x="13" y="7" width="2" height="1"/><rect x="20" y="7" width="2" height="1"/><rect x="4" y="8" width="2" height="1"/><rect x="8" y="8" width="2" height="1"/><rect x="13" y="8" width="2" height="1"/><rect x="20" y="8" width="2" height="1"/><rect x="4" y="9" width="2" height="1"/><rect x="8" y="9" width="2" height="1"/><rect x="13" y="9" width="2" height="1"/><rect x="20" y="9" width="2" height="1"/><rect x="4" y="10" width="2" height="1"/><rect x="9" y="10" width="5" height="1"/><rect x="20" y="10" width="2" height="1"/></g></svg></div><div class="xel cluster-dino" style="rotate:-3deg;animation-duration:8s" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#ff1e9d"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><div class="xel cluster-file" style="rotate:8deg" aria-hidden="true"><svg viewBox="0 0 24 30" class="pxsvg file-svg" aria-hidden="true"><path d="M3 1h11l7 7v21H3z" fill="#2bff2b" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><path d="M14 1v7h7" fill="#12c90e" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><rect x="7" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="14" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="8" y="22" width="8" height="2.4" fill="#0a0a0a"/></svg></div></div>
+    <div class="sticker-cluster" aria-hidden="true"><div class="xel px404 cluster-404" style="rotate:-6deg" aria-hidden="true"><svg viewBox="0 0 23 11" class="pxsvg" aria-hidden="true"><g fill="#df31a2"><rect x="4" y="0" width="2" height="1"/><rect x="9" y="0" width="5" height="1"/><rect x="20" y="0" width="2" height="1"/><rect x="3" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="13" y="1" width="2" height="1"/><rect x="19" y="1" width="3" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="2" height="1"/><rect x="13" y="2" width="2" height="1"/><rect x="18" y="2" width="2" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="1" y="3" width="2" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="2" height="1"/><rect x="13" y="3" width="2" height="1"/><rect x="17" y="3" width="2" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="0" y="4" width="2" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="8" y="4" width="2" height="1"/><rect x="13" y="4" width="2" height="1"/><rect x="16" y="4" width="2" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="0" y="5" width="7" height="1"/><rect x="8" y="5" width="2" height="1"/><rect x="13" y="5" width="2" height="1"/><rect x="16" y="5" width="7" height="1"/><rect x="0" y="6" width="7" height="1"/><rect x="8" y="6" width="2" height="1"/><rect x="13" y="6" width="2" height="1"/><rect x="16" y="6" width="7" height="1"/><rect x="4" y="7" width="2" height="1"/><rect x="8" y="7" width="2" height="1"/><rect x="13" y="7" width="2" height="1"/><rect x="20" y="7" width="2" height="1"/><rect x="4" y="8" width="2" height="1"/><rect x="8" y="8" width="2" height="1"/><rect x="13" y="8" width="2" height="1"/><rect x="20" y="8" width="2" height="1"/><rect x="4" y="9" width="2" height="1"/><rect x="8" y="9" width="2" height="1"/><rect x="13" y="9" width="2" height="1"/><rect x="20" y="9" width="2" height="1"/><rect x="4" y="10" width="2" height="1"/><rect x="9" y="10" width="5" height="1"/><rect x="20" y="10" width="2" height="1"/></g></svg></div><div class="xel cluster-dino" style="rotate:-3deg;animation-duration:8s" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#df31a2"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><div class="xel cluster-file" style="rotate:8deg" aria-hidden="true"><svg viewBox="0 0 24 30" class="pxsvg file-svg" aria-hidden="true"><path d="M3 1h11l7 7v21H3z" fill="#2bff2b" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><path d="M14 1v7h7" fill="#12c90e" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><rect x="7" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="14" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="8" y="22" width="8" height="2.4" fill="#0a0a0a"/></svg></div></div>
   </div>
 
 </header>
@@ -3053,8 +3065,8 @@ h1 .serif{font-family:var(--serif);font-style:italic;font-weight:700;
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq1"></div></div>
 
 <section id="work">
-<img class="xel hm rkey work-star" style="--kglow:rgba(255,30,157,.50);rotate:-8deg;animation-duration:9.5s" data-asset="assets/keys/key-star.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
-<img class="xel rkey work-heart" style="--kglow:rgba(200,245,66,.50);rotate:7deg;animation-duration:9s" data-asset="assets/keys/key-heart.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><div class="xel hm work-dino" style="rotate:-4deg" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#ff1e9d"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><div class="xel errwin hm work-err" style="rotate:5deg" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div><div class="xel work-file" style="rotate:-8deg" aria-hidden="true"><svg viewBox="0 0 24 30" class="pxsvg file-svg" aria-hidden="true"><path d="M3 1h11l7 7v21H3z" fill="#2bff2b" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><path d="M14 1v7h7" fill="#12c90e" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><rect x="7" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="14" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="8" y="22" width="8" height="2.4" fill="#0a0a0a"/></svg></div>
+<img class="xel hm rkey work-star brand-pink" style="--kglow:rgba(223,49,162,.50);rotate:-8deg;animation-duration:9.5s" data-asset="assets/keys/key-star.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
+<img class="xel rkey work-heart" style="--kglow:rgba(200,245,66,.50);rotate:7deg;animation-duration:9s" data-asset="assets/keys/key-heart.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><div class="xel hm work-dino" style="rotate:-4deg" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#df31a2"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><div class="xel errwin hm work-err" style="rotate:5deg" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div><div class="xel work-file" style="rotate:-8deg" aria-hidden="true"><svg viewBox="0 0 24 30" class="pxsvg file-svg" aria-hidden="true"><path d="M3 1h11l7 7v21H3z" fill="#2bff2b" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><path d="M14 1v7h7" fill="#12c90e" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="miter"/><rect x="7" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="14" y="13" width="3" height="4" fill="#0a0a0a"/><rect x="8" y="22" width="8" height="2.4" fill="#0a0a0a"/></svg></div>
   <div class="sec-head reveal">
     <h2>Selected<br><span class="outline">work</span><span class="star sel-star" aria-hidden="true"></span></h2>
     <p class="sec-note"><span class="hint-pull"><b>Pull a tab up</b> — or just tap it — to open a project.</span><span class="hint-tap"><b>Tap a tab</b> to open a project.</span></p>
@@ -3079,7 +3091,7 @@ h1 .serif{font-family:var(--serif);font-style:italic;font-weight:700;
 
 
 <section id="about">
-<img class="xel hm rkey about-wand" style="--kglow:rgba(255,122,198,.55);rotate:8deg;animation-duration:8.5s" data-asset="assets/keys/key-wand.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
+<img class="xel hm rkey about-wand" style="--kglow:rgba(223,49,162,.55);rotate:8deg;animation-duration:8.5s" data-asset="assets/keys/key-wand.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
 <button class="about-tama" id="aboutTama" type="button" data-variant="1" aria-pressed="false" aria-label="Tamagotchi — press to hatch a little creature"><img data-asset="assets/tamagotchi.webp" alt="" draggable="false"><span class="tama-creature" aria-hidden="true"><svg viewBox="0 0 16 14" class="pxsvg" aria-hidden="true"><g class="acc acc-cat cr-fill"><rect x="2" y="0" width="2" height="3"/><rect x="12" y="0" width="2" height="3"/><rect class="cr-cheek" x="2" y="1" width="1" height="1"/><rect class="cr-cheek" x="13" y="1" width="1" height="1"/></g><g class="acc acc-ant"><rect class="cr-cheek" x="7" y="0" width="2" height="1"/><rect class="cr-cheek" x="6" y="1" width="4" height="1"/><rect x="7" y="2" width="2" height="1" fill="#f7f5ef"/></g><g class="acc acc-horn cr-cheek"><rect x="0" y="0" width="2" height="1"/><rect x="1" y="1" width="2" height="2"/><rect x="14" y="0" width="2" height="1"/><rect x="13" y="1" width="2" height="2"/></g><g class="cr-fill"><rect x="3" y="3" width="10" height="1"/><rect x="2" y="4" width="12" height="1"/><rect x="1" y="5" width="14" height="5"/><rect x="2" y="10" width="12" height="1"/><rect x="3" y="11" width="10" height="1"/><rect x="3" y="12" width="3" height="2"/><rect x="10" y="12" width="3" height="2"/></g><rect class="cr-cheek" x="2" y="8" width="2" height="1"/><rect class="cr-cheek" x="12" y="8" width="2" height="1"/><g fill="#0a0a0a"><rect class="cr-eye" x="4" y="6" width="2" height="3"/><rect class="cr-eye" x="10" y="6" width="2" height="3"/><rect x="7" y="9" width="2" height="1"/></g><g fill="#f7f5ef"><rect x="4" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/></g></svg></span><span class="star tama-spark ts1" aria-hidden="true"></span><span class="star tama-spark ts2" aria-hidden="true"></span><span class="star tama-spark ts3" aria-hidden="true"></span><span class="tama-hint" id="tamaHint" aria-hidden="true">PRESS ME ✦</span></button><div class="xel gbars hm about-gbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="sec-head reveal">
     <h2>About<br><span class="lim">me</span> <span class="outline">✦</span></h2>
@@ -3098,7 +3110,7 @@ h1 .serif{font-family:var(--serif);font-style:italic;font-weight:700;
 </section>
 
 <footer id="contact">
-<div class="xel foot-dino" style="rotate:-4deg" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#ff1e9d"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><button class="xel foot-gauntlet" id="footGauntlet" type="button" aria-label="Pink translucent gauntlet with After Effects, Photoshop, InDesign and Premiere keycaps across the knuckles, Illustrator in the centre and Dreamweaver on the thumb. It snaps by itself and the footer disintegrates into pixels, then slowly comes back. Press to snap now"><span class="g-stage" aria-hidden="true"><img class="g-poster" data-asset="assets/gauntlet-poster.webp" alt="" aria-hidden="true" draggable="false"><video class="g-video" id="gauntVideo" data-asset="assets/gauntlet-pink.webm" width="640" height="896" muted defaultmuted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="snap-flash" aria-hidden="true"></span><span class="snap-ring" aria-hidden="true"></span><span class="snap-ring r2" aria-hidden="true"></span></span></button><div class="xel kc-pair foot-ctrl" style="rotate:3deg" aria-hidden="true"><img class="rkey kc-wide ctrl-key" style="--kglow:rgba(200,245,66,.45);animation-duration:9s" data-asset="assets/keys/key-ctrl.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><img class="rkey z-key" style="--kglow:rgba(255,30,157,.50);animation-duration:8s;animation-delay:-2s" data-asset="assets/keys/key-z.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"></div><div class="xel errwin hm foot-err" style="rotate:-6deg" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div>
+<div class="xel foot-dino" style="rotate:-4deg" aria-hidden="true"><svg viewBox="0 0 17 15" class="pxsvg dino-svg" aria-hidden="true"><g fill="#df31a2"><rect x="9" y="0" width="7" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="6" height="1"/><rect x="9" y="2" width="7" height="1"/><rect x="9" y="3" width="4" height="1"/><rect x="9" y="4" width="6" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="5" height="1"/><rect x="1" y="7" width="3" height="1"/><rect x="7" y="7" width="6" height="1"/><rect x="1" y="8" width="12" height="1"/><rect x="2" y="9" width="10" height="1"/><rect x="3" y="10" width="8" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="8" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="3" y="14" width="3" height="1"/><rect x="9" y="14" width="3" height="1"/><rect x="10" y="1" width="1" height="1" fill="#0a0a0a"/></g></svg></div><button class="xel foot-gauntlet" id="footGauntlet" type="button" aria-label="Pink translucent gauntlet with After Effects, Photoshop, InDesign and Premiere keycaps across the knuckles, Illustrator in the centre and Dreamweaver on the thumb. It snaps by itself and the footer disintegrates into pixels, then slowly comes back. Press to snap now"><span class="g-stage" aria-hidden="true"><img class="g-poster" data-asset="assets/gauntlet-poster.webp" alt="" aria-hidden="true" draggable="false"><video class="g-video" id="gauntVideo" data-asset="assets/gauntlet-pink.webm" width="640" height="896" muted defaultmuted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="snap-flash" aria-hidden="true"></span><span class="snap-ring" aria-hidden="true"></span><span class="snap-ring r2" aria-hidden="true"></span></span></button><div class="xel kc-pair foot-ctrl" style="rotate:3deg" aria-hidden="true"><img class="rkey kc-wide ctrl-key" style="--kglow:rgba(200,245,66,.45);animation-duration:9s" data-asset="assets/keys/key-ctrl.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><img class="rkey z-key brand-pink" style="--kglow:rgba(223,49,162,.50);animation-duration:8s;animation-delay:-2s" data-asset="assets/keys/key-z.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"></div><div class="xel errwin hm foot-err" style="rotate:-6deg" aria-hidden="true"><div class="err-bar"><span>ERROR</span><span class="err-x">✕</span></div><div class="err-body"><span class="err-ico">✕</span><p>creativity.exe<br>running_</p></div><span class="err-ok">OK</span></div>
   <h2 class="foot-title"><span class="ft-line ft-l1">Ready</span><span class="ft-line ft-l2">when you</span><span class="ft-line ft-l3">are<span class="star ft-star" aria-hidden="true"></span></span></h2>
   <div class="foot-cta">
     <a class="cta" href="https://www.instagram.com/edenmoshe_design" target="_blank" rel="noopener noreferrer" aria-label="Let's connect on Instagram">Let's connect <span class="star"></span></a>
@@ -3336,8 +3348,8 @@ function markOpen(el){
 }
 var pop=document.getElementById('projectPop'), popSheet=document.getElementById('popSheet'),
     popBody=document.getElementById('popBody');
-var FOLDERCOLORS=[['#ff1e9d','#fff'],['#c8f542','#0a0a0a'],['#f7f5ef','#0a0a0a'],['#17171c','#f7f5ef'],
-  ['#ff7ac6','#0a0a0a'],['#9ed61e','#0a0a0a'],['#f7f5ef','#0a0a0a'],['#ff1e9d','#fff']];
+var FOLDERCOLORS=[['#df31a2','#fff'],['#c8f542','#0a0a0a'],['#f7f5ef','#0a0a0a'],['#17171c','#f7f5ef'],
+  ['#df31a2','#0a0a0a'],['#9ed61e','#0a0a0a'],['#f7f5ef','#0a0a0a'],['#df31a2','#fff']];
 function showPop(el){
   var i=parseInt(el.dataset.i,10), p=PROJECTS[i];
   popSheet.style.setProperty('--popc',FOLDERCOLORS[i][0]);
@@ -3353,7 +3365,7 @@ function showPop(el){
 var caseBusy=false;
 function folderBurst(el){
   var stage=el.querySelector('.folder-tab').getBoundingClientRect();
-  var cols=['#ff1e9d','#c8f542','#f7f5ef'];
+  var cols=['#df31a2','#c8f542','#f7f5ef'];
   for(var i=0;i<14;i++){
     var b=document.createElement('span'); b.className='gburst';
     var w=14+Math.random()*42;
@@ -3570,7 +3582,7 @@ document.querySelectorAll('#headline .row').forEach(function(row){
 });
 
 /* starfield */
-var field=document.getElementById('stars'), colors=['#ff1e9d','#c8f542','#f7f5ef'];
+var field=document.getElementById('stars'), colors=['#df31a2','#c8f542','#f7f5ef'];
 for(var i=0;i<26;i++){
   var s=document.createElement('i'); var size=4+Math.random()*12;
   s.className='star'; s.style.width=size+'px'; s.style.height=size+'px';
@@ -3618,8 +3630,8 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
       presses=0, done=false, opening=false, loaded=document.readyState==='complete',
       autoTimer=null, lastPointer=0;
   var AUTO_GAP=320; /* ms between auto-presses — five keys, ~2s all in */
-  var GLOWS=['rgba(255,30,157,.55)','rgba(255,30,157,.45)','rgba(255,30,157,.55)',
-    'rgba(200,245,66,.55)','rgba(255,30,157,.5)'];
+  var GLOWS=['rgba(223,49,162,.55)','rgba(223,49,162,.45)','rgba(223,49,162,.55)',
+    'rgba(200,245,66,.55)','rgba(223,49,162,.5)'];
   var TOTAL=imgs.length-1;
   window.addEventListener('load',function(){loaded=true;});
   /* a key swaps in only once its image is loaded AND decoded — until then
@@ -3865,15 +3877,15 @@ if(gauntEl){
   function footerParts(){
     return [
       {el:footEl.querySelector('.foot-title'),density:.20,
-       cols:['#f7f5ef','#f7f5ef','#ff7ac6','#ff1e9d','#c8f542']},
+       cols:['#f7f5ef','#f7f5ef','#df31a2','#df31a2','#c8f542']},
       {el:footEl.querySelector('.foot-cta'),density:.22,
        cols:['#c8f542','#c8f542','#0a0a0a','#f7f5ef']},
       {el:footEl.querySelector('.foot-bar'),density:.16,
        cols:['#9a978f','#f7f5ef','#c8f542']},
       {el:footEl.querySelector('.foot-dino'),density:.24,
-       cols:['#ff1e9d','#ff7ac6','#f7f5ef']},
+       cols:['#df31a2','#df31a2','#f7f5ef']},
       {el:footEl.querySelector('.foot-err'),density:.20,
-       cols:['#f4f1ea','#ff1e9d','#0a0a0a']}
+       cols:['#f4f1ea','#df31a2','#0a0a0a']}
     ];
   }
   function later(ms,fn){ clearTimeout(timer); timer=setTimeout(fn,ms); }
@@ -3891,7 +3903,7 @@ if(gauntEl){
     footEl.classList.add('snapped-away');
     beat(GLOVE_AWAY_MS,function(){
       pixelDissolve([{el:gauntEl,density:.20,
-        cols:['#ff7ac6','#ff1e9d','#ffb3d9','#c8f542','#f7f5ef']}]);
+        cols:['#df31a2','#df31a2','#f3b0db','#c8f542','#f7f5ef']}]);
       footEl.classList.add('glove-away');
     });
     beat(RETURN_MS,doReturn);
