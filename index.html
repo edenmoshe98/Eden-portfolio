@@ -2966,6 +2966,26 @@ footer.glove-away .foot-gauntlet{opacity:0;filter:none}
   footer .foot-title,footer .foot-cta,footer .foot-bar,
   footer .foot-dino,footer .foot-err,.foot-gauntlet{
     transition:opacity .3s ease}}
+/* ===== v77 big floating smiley + serif "design," + tighter joins =====
+   The smiley key leaves the text line entirely: much bigger, floating
+   in the empty pocket to the right of BOLD / design, / SHARP, clear of
+   every letter. "design," takes the Playfair italic of the footer's
+   "when you". The pixel sub hugs the headline. In the footer "when
+   you" pulls up into READY so its ascenders rise over READY's lower
+   edges, painting on top of it (and its y still crosses ARE). */
+h1 .mag{font-family:var(--serif);font-style:italic;font-weight:700;
+  text-transform:none;letter-spacing:-.01em;font-size:1.12em}
+h1 .hero-key{position:absolute;display:block;left:auto;right:.5em;
+  top:-.12em;width:1.85em;height:auto;margin:0;vertical-align:baseline;
+  z-index:3;pointer-events:none}
+.hero-sub{margin-top:4px}
+@media(max-width:760px){
+  h1 .hero-key{right:0;top:-.3em;width:2.35em}
+  .hero-sub{margin-top:2px}
+}
+.foot-title .ft-l1{z-index:2}
+.foot-title .ft-l2{z-index:3;margin-top:-.2em}
+.foot-title .ft-l3{z-index:1;margin-top:-.04em}
 </style>
 </head>
 <body class="loading">
