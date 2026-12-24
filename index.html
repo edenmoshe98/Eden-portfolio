@@ -3047,6 +3047,53 @@ h1 .hero-key{top:-.28em;right:.72em}
   h1 .row.r3{margin-top:-.12em}
   h1 .hero-key{top:-.46em;right:.22em}
 }
+/* ===== v83 desktop CTRL+Z joins the snap + back-to-top key =====
+   Eden: on desktop the CTRL+Z keycaps disintegrate with the rest of
+   the footer at the snap (same stepped pixel fade, pixels in their
+   own lime/magenta) and come back with it. Mobile unchanged — the
+   keys stay gone there. Plus a back-to-top key: a glossy magenta
+   keycap with a black pixel arrow and TOP in the pixel font, lime
+   star on its corner, fixed at the right edge. It pops in only
+   after scrolling down and presses like a real key. */
+.foot-ctrl{transition:opacity 1.5s steps(14,end)}
+footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
+@media(prefers-reduced-motion:reduce){
+  .foot-ctrl{transition:opacity .3s ease}}
+#toTop{position:fixed;right:clamp(16px,3vw,34px);z-index:45;
+  bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:68px;height:68px;border:0;padding:0;animation:none;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(20px) rotate(5deg) scale(.82);
+  transition:opacity .3s ease,transform .45s cubic-bezier(.2,1.6,.35,1),
+    visibility 0s .45s}
+#toTop.show{opacity:1;visibility:visible;pointer-events:auto;
+  transform:translateY(0) rotate(-2deg) scale(1);
+  transition:opacity .25s ease,transform .45s cubic-bezier(.2,1.6,.35,1),
+    visibility 0s}
+#toTop .tt-in{position:relative;z-index:2;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;height:100%}
+#toTop .tt-arrow{width:26px;height:auto;display:block;shape-rendering:crispEdges;
+  filter:drop-shadow(2px 2px 0 rgba(200,245,66,.85))}
+#toTop .tt-t{font-family:var(--pixel);font-size:11px;line-height:1;
+  letter-spacing:.14em;color:#0a0a0a}
+#toTop .tt-star{position:absolute;top:-7px;right:-7px;width:20px;height:20px;
+  z-index:3;animation:blink 2.6s ease-in-out infinite}
+@media(hover:hover){
+  #toTop.show:hover{transform:translateY(-5px) rotate(1deg) scale(1.05)}
+  #toTop.show:hover .tt-arrow{animation:ttbob .55s steps(2,end) infinite}}
+@keyframes ttbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#toTop.show:active{transform:translateY(3px) rotate(-2deg) scale(.92);
+  transition-duration:.08s}
+#toTop:focus-visible{outline:2.5px solid var(--lime);outline-offset:5px}
+@media(max-width:760px){
+  #toTop{width:58px;height:58px;right:14px;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #toTop .tt-arrow{width:22px}
+  #toTop .tt-t{font-size:10px}}
+@media(prefers-reduced-motion:reduce){
+  #toTop,#toTop.show{transition:opacity .2s ease,visibility 0s .2s;transform:none}
+  #toTop.show{transition:opacity .2s ease,visibility 0s}
+  #toTop .tt-star,#toTop.show:hover .tt-arrow{animation:none}}
 </style>
 </head>
 <body class="loading">
@@ -3156,6 +3203,8 @@ h1 .hero-key{top:-.28em;right:.72em}
     <span aria-label="Print, Digital, Motion">Print<i class="fb-star" aria-hidden="true"></i>Digital<i class="fb-star" aria-hidden="true"></i>Motion</span>
   </div>
 </footer>
+
+<button id="toTop" class="keycap mag" type="button" aria-label="Back to top"><span class="tt-in" aria-hidden="true"><svg class="tt-arrow" viewBox="0 0 13 11" aria-hidden="true"><g fill="#0a0a0a"><rect x="5" y="0" width="3" height="2"/><rect x="3" y="2" width="7" height="2"/><rect x="1" y="4" width="11" height="2"/><rect x="4" y="6" width="5" height="5"/></g></svg><span class="tt-t">TOP</span></span><span class="star lime tt-star" aria-hidden="true"></span></button>
 
 <div id="projectPop" role="dialog" aria-modal="true" aria-label="Project"><div class="pop-sheet" id="popSheet"><div class="pop-bar"><span class="pb-num"></span><span class="pb-title"></span><button class="pop-close" aria-label="Close project">✕</button></div><div id="popBody"></div></div></div>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Project image viewer">
@@ -3852,8 +3901,8 @@ if(tamaEl){
    disintegrates into pixels that drift a little and fade slowly —
    title, button, bar, stickers, then the glove itself. No confetti.
    After the pixels are gone the footer comes back with the glove
-   reset open, rests, and the sequence loops. The CTRL+Z keycaps are
-   plain decoration again (desktop only) and take no part in this.
+   reset open, rests, and the sequence loops. On desktop the CTRL+Z
+   keycaps disintegrate and return with everything else.
    Pressing the glove snaps right away; pressing while vanished
    brings the footer back. ---- */
 var gauntEl=document.getElementById('footGauntlet');
@@ -3921,7 +3970,10 @@ if(gauntEl){
       {el:footEl.querySelector('.foot-dino'),density:.24,
        cols:['#df31a2','#df31a2','#f7f5ef']},
       {el:footEl.querySelector('.foot-err'),density:.20,
-       cols:['#f4f1ea','#df31a2','#0a0a0a']}
+       cols:['#f4f1ea','#df31a2','#0a0a0a']},
+      /* desktop CTRL+Z disintegrates too (zero-size on mobile, skipped) */
+      {el:footEl.querySelector('.foot-ctrl'),density:.22,
+       cols:['#c8f542','#c8f542','#df31a2','#df31a2','#f7f5ef']}
     ];
   }
   function later(ms,fn){ clearTimeout(timer); timer=setTimeout(fn,ms); }
@@ -4022,6 +4074,43 @@ if(gauntEl){
     else if(snappedDone && !returnedDone){ clearBeats(); doReturn(); }
   });
 }
+</script>
+<script>
+/* ---- back-to-top key: pops in after scrolling down, one press
+   flies back up fast (~half a second, ease-out). Grabbing the page
+   mid-flight cancels it; reduced motion jumps straight there. ---- */
+(function(){
+  var btn=document.getElementById('toTop'); if(!btn)return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking=false, flying=0;
+  function update(){
+    ticking=false;
+    var y=window.scrollY||document.documentElement.scrollTop;
+    btn.classList.toggle('show',y>Math.max(560,window.innerHeight*.75));
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(update); }
+  },{passive:true});
+  update();
+  function cancel(){ if(flying){ cancelAnimationFrame(flying); flying=0; } }
+  window.addEventListener('wheel',cancel,{passive:true});
+  window.addEventListener('touchstart',cancel,{passive:true});
+  btn.addEventListener('click',function(){
+    var start=window.scrollY||document.documentElement.scrollTop;
+    if(start<=0)return;
+    if(reduce){ window.scrollTo({top:0,behavior:'instant'}); update(); return; }
+    cancel();
+    var t0=null, DUR=480;
+    function step(ts){
+      if(!t0)t0=ts;
+      var p=Math.min(1,(ts-t0)/DUR), e=1-Math.pow(1-p,3);
+      window.scrollTo({top:Math.round(start*(1-e)),behavior:'instant'});
+      if(p<1){ flying=requestAnimationFrame(step); }
+      else{ flying=0; update(); }
+    }
+    flying=requestAnimationFrame(step);
+  });
+})();
 </script>
 </body>
 </html>
