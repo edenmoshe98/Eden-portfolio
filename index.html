@@ -3011,6 +3011,17 @@ h1 .serif{font-family:var(--serif);font-style:italic;font-weight:700;
   drop-shadow(0 20px 24px rgba(0,0,0,.65)) drop-shadow(0 0 32px var(--glow))}
 img.rkey.brand-pink{filter:hue-rotate(-10deg) saturate(1.05) brightness(.9) contrast(1.02)
   drop-shadow(0 20px 24px rgba(0,0,0,.65)) drop-shadow(0 0 28px var(--kglow,rgba(223,49,162,.45)))}
+
+/* ===== v80 THINKING in the regular bold face, outline only =====
+   Eden: the last headline row leaves the serif italic and goes back
+   to Archivo 900 uppercase like BOLD / SHARP, but hollow — white
+   stroke, transparent fill. The lime full stop stays solid. */
+h1 .row.r4 .outline{font-family:var(--font);font-style:normal;font-weight:900;
+  text-transform:uppercase;letter-spacing:inherit;font-size:1em;
+  color:transparent;-webkit-text-stroke:3px var(--white)}
+@media(max-width:760px){
+  h1 .row.r4 .outline{-webkit-text-stroke:2px var(--white)}
+}
 </style>
 </head>
 <body class="loading">
@@ -3051,7 +3062,7 @@ img.rkey.brand-pink{filter:hue-rotate(-10deg) saturate(1.05) brightness(.9) cont
     <span class="row r1">Bold</span>
     <span class="row r2"><span class="mag">design,</span><img class="xel rkey hero-key brand-pink" style="--kglow:rgba(223,49,162,.50);rotate:6deg;animation-duration:9s" data-asset="assets/keys/key-smiley.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"></span>
     <span class="row r3">Sharp</span>
-    <span class="row r4"><span class="serif">thinking</span><span class="lim">.</span></span>
+    <span class="row r4"><span class="outline">Thinking</span><span class="lim">.</span></span>
   </h1>
 
   <div class="hero-sub">
