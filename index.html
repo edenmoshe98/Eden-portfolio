@@ -2966,6 +2966,7 @@ footer.glove-away .foot-gauntlet{opacity:0;filter:none}
   footer .foot-title,footer .foot-cta,footer .foot-bar,
   footer .foot-dino,footer .foot-err,.foot-gauntlet{
     transition:opacity .3s ease}}
+
 /* ===== v77 big floating smiley + serif "design," + tighter joins =====
    The smiley key leaves the text line entirely: much bigger, floating
    in the empty pocket to the right of BOLD / design, / SHARP, clear of
@@ -3047,6 +3048,7 @@ h1 .hero-key{top:-.28em;right:.72em}
   h1 .row.r3{margin-top:-.12em}
   h1 .hero-key{top:-.46em;right:.22em}
 }
+
 /* ===== v83 desktop CTRL+Z joins the snap + back-to-top key =====
    Eden: on desktop the CTRL+Z keycaps disintegrate with the rest of
    the footer at the snap (same stepped pixel fade, pixels in their
@@ -3094,6 +3096,21 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   #toTop,#toTop.show{transition:opacity .2s ease,visibility 0s .2s;transform:none}
   #toTop.show{transition:opacity .2s ease,visibility 0s}
   #toTop .tt-star,#toTop.show:hover .tt-arrow{animation:none}}
+
+/* ===== v84 back-to-top is a rendered key like the rest =====
+   Eden: the arrow button should look like a key, same as all the
+   keys on the site, with a pixel arrow and no caption. So the CSS
+   keycap + TOP are gone; the button is now the glossy rendered
+   magenta keycap (assets/keys/key-arrow.webp, built on the smiley
+   key so the bevel and gloss match exactly) with a chunky black
+   pixel up-arrow and nothing else. Same pop-in, press and flight. */
+#toTop{width:72px;height:72px;background:none;box-shadow:none;border-radius:24%}
+#toTop .tt-key{width:100%;height:100%;display:block;pointer-events:none;
+  user-select:none;-webkit-user-drag:none;
+  filter:hue-rotate(-10deg) saturate(1.05) brightness(.9) contrast(1.02)
+    drop-shadow(0 14px 18px rgba(0,0,0,.6))
+    drop-shadow(0 0 22px rgba(223,49,162,.45))}
+@media(max-width:760px){#toTop{width:62px;height:62px}}
 </style>
 </head>
 <body class="loading">
@@ -3204,7 +3221,7 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   </div>
 </footer>
 
-<button id="toTop" class="keycap mag" type="button" aria-label="Back to top"><span class="tt-in" aria-hidden="true"><svg class="tt-arrow" viewBox="0 0 13 11" aria-hidden="true"><g fill="#0a0a0a"><rect x="5" y="0" width="3" height="2"/><rect x="3" y="2" width="7" height="2"/><rect x="1" y="4" width="11" height="2"/><rect x="4" y="6" width="5" height="5"/></g></svg><span class="tt-t">TOP</span></span><span class="star lime tt-star" aria-hidden="true"></span></button>
+<button id="toTop" type="button" aria-label="Back to top"><img class="tt-key" data-asset="assets/keys/key-arrow.webp" alt="" aria-hidden="true" draggable="false" decoding="async"></button>
 
 <div id="projectPop" role="dialog" aria-modal="true" aria-label="Project"><div class="pop-sheet" id="popSheet"><div class="pop-bar"><span class="pb-num"></span><span class="pb-title"></span><button class="pop-close" aria-label="Close project">✕</button></div><div id="popBody"></div></div></div>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Project image viewer">
