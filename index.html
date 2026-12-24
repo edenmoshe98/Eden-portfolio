@@ -3613,6 +3613,42 @@ footer{padding-top:clamp(64px,7.5vw,100px)}
     display:block;flex:none;margin:0;padding:0;
     line-height:1;text-align:center;vertical-align:middle}
 }
+
+/* ===== v97 Eden: (1) the typed role line matches the other pixel
+   subtitles exactly — same Minecraft pixel font, same size as the
+   section notes (16.5px desktop / 15.5px mobile), same tracking,
+   regular weight, never bold. (2) Desktop folders are complete
+   shapes: the horizontal lines now close at both ends with
+   vertical sides, so the pile reads as whole folders with shut
+   edges, the bottom one closed on all four sides. (3) Inside an
+   opened project on mobile the titles step down and wrap inside
+   the sheet, so nothing is cut off or pushed out. ===== */
+.hero .hero-sub p.type-line{
+  font-family:var(--pixel);font-weight:400;font-synthesis:none;
+  font-size:16.5px;letter-spacing:.03em;line-height:1.5;
+  text-transform:uppercase}
+.hero .hero-sub p.type-line .type-text{
+  font-family:inherit;font-weight:400;font-synthesis:none;
+  text-transform:uppercase}
+@media(max-width:760px){
+  .hero .hero-sub p.type-line{font-size:min(15.5px,4.1vw)}
+}
+@media(min-width:761px){
+  /* shut edges: vertical sides close every folder front */
+  #work .chapters .chapter[class] .folder-body{
+    border-left:1.5px solid rgba(247,245,239,.92);
+    border-right:1.5px solid rgba(247,245,239,.92)}
+  #work .chapters .chapter[class].front .folder-body{
+    border-left:1.5px solid rgba(247,245,239,.92);
+    border-right:1.5px solid rgba(247,245,239,.92)}
+}
+@media(max-width:760px){
+  .case-head{max-width:100%}
+  .case-head h3{font-size:clamp(29px,8.8vw,36px);line-height:.98;
+    max-width:100%;overflow-wrap:break-word}
+  .pop-bar .pb-title{font-size:14px;min-width:0;flex:1 1 auto}
+  .case-next b{font-size:20px;overflow-wrap:break-word}
+}
 </style>
 </head>
 <body class="loading">
@@ -3900,8 +3936,7 @@ panel.innerHTML='<div class="case-inner">'+
   '<button class="case-close" aria-label="Close project">✕</button>'+
   '<div class="case-head"><p class="case-kicker rise-in"><span class="star"></span><span class="ck"></span></p>'+
   '<h3 class="rise-in d1"></h3>'+
-  '<dl class="case-meta rise-in d2"><div><dt>Category</dt><dd class="cm-cat"></dd></div>'+
-  '<div><dt>Focus</dt><dd class="cm-tags"></dd></div>'+
+  '<dl class="case-meta rise-in d2">'+
   '<div><dt>Project</dt><dd class="cm-idx"></dd></div></dl></div>'+
   '<div class="gallery"></div>'+
   '<div class="case-foot"><button class="case-prev">← Prev</button>'+
@@ -3915,8 +3950,6 @@ function fillCase(i){
   panel.querySelector('.ck').textContent=p.tags;
   var words=p.t.split(' '), last=words.pop();
   panel.querySelector('.case-head h3').innerHTML=(words.length?words.join(' ')+' ':'')+'<em>'+last+'</em>';
-  panel.querySelector('.cm-cat').textContent=CAT[p.cat];
-  panel.querySelector('.cm-tags').textContent=p.tags;
   panel.querySelector('.cm-idx').textContent=pad(i+1)+' / 08';
   panel.setAttribute('aria-label',p.t+' — full project');
   var gal=panel.querySelector('.gallery'); gal.innerHTML='';
