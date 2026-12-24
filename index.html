@@ -3331,6 +3331,19 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   #work .chapters{--pitch:52px;--tabh:44px}}
 @media(min-width:1024px){
   #work .chapters{width:100%;margin:0}}
+/* ===== v94 Eden: mobile project-tab titles a little smaller, so no
+   word is cut off — smaller type and tracking, tighter tab sides
+   (slope narrowed to match), desktop untouched. ===== */
+@media(max-width:760px){
+  #work .chapters .chapter[class] .folder-tab{padding:1px 28px 3px;gap:7px;
+    max-width:calc(100% - 8px);
+    clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 100%,0 100%)}
+  #work .chapters .chapter[class] .folder-tab::before{
+    clip-path:polygon(20.5px 0,calc(100% - 20.5px) 0,100% 100%,0 100%)}
+  #work .chapters .chapter .folder-tab .ft-num,
+  #work .chapters .chapter .folder-tab .ft-title{
+    font-size:9.5px;letter-spacing:.03em}
+}
 </style>
 </head>
 <body class="loading">
