@@ -3200,6 +3200,37 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   .chapters .chapter .folder-body{top:14px;border-radius:2px}
   .chapters .chapter.front .folder-body{height:calc(var(--pitch) + 74px);
     border-radius:2px}}
+/* ===== v90 Eden: no text and no dots on the last (front) folder —
+   its face is completely clean — and the folders run edge to edge:
+   the pile spans the full width of the screen at every size, with
+   only the small stepped widening of the outline reference left.
+   The heading and filters keep the page's usual side padding. ===== */
+.chapters .chapter .folder-body::before,
+.chapters .chapter .folder-body::after{
+  display:none!important;content:none!important;background:none!important}
+#work{padding-inline:0}
+#work .sec-head,#work .filters{padding-inline:16px}
+#work .chapters{width:100%;margin-inline:0;--wstep:.6%}
+@media(max-width:760px){#work .chapters{--wstep:.85%}}
+@media(min-width:761px){
+  #work .sec-head,#work .filters{padding-inline:clamp(36px,5vw,76px)}
+}
+@media(min-width:761px) and (max-width:1023px){
+  #work .sec-head,#work .filters{padding-inline:36px}
+  #work .chapters{--wstep:.7%}
+}
+/* desktop: no left filter rail any more — filters sit in a row above
+   the full-width pile, and the two rail stickers go with the rail */
+@media(min-width:1024px){
+  #work{display:block}
+  #work .filters{flex-direction:row;align-items:center;margin-bottom:36px}
+  #work .chapters{width:100%;margin:0}
+  #work>.work-heart,#work>.work-dino{display:none}
+}
+@media(min-width:1728px){
+  #work{padding-inline:0}
+  #work .sec-head,#work .filters{padding-inline:calc((100vw - 1560px)/2)}
+}
 </style>
 </head>
 <body class="loading">
