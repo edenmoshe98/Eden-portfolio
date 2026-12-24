@@ -3264,6 +3264,73 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
   #work{padding-inline:calc((100vw - 1560px)/2)}
   #work .sec-head,#work .filters{padding-inline:0}
 }
+
+/* ===== v92 typing subtitle, tighter About, desktop folders restored =====
+   "Senior Graphic & Brand Designer." types itself in the pixel font
+   once the loader lifts, caret blinking at the end. The sentence
+   under About me is gone and the section pulls up; the big About
+   paragraph steps down so it stops competing with the headline.
+   On desktop the folders go back to how they were at the start:
+   black sheets with a thin white outline, slanted trapezoid tabs
+   hugging their label, a little colour in some tabs, filter rail
+   on the left. Mobile keeps the horizontal-line folders. ===== */
+.hero-sub p{min-height:1.25em}
+.hero-sub p.typing::after{content:"_";color:var(--lime);
+  animation:typeblink 1s steps(1) infinite}
+@keyframes typeblink{0%,100%{opacity:1}50%{opacity:0}}
+#about{padding-top:clamp(52px,6vw,84px)}
+#about .sec-head{margin-bottom:26px}
+.about-big{font-size:clamp(24px,2.7vw,37px);line-height:1.22}
+@media(max-width:760px){
+  #about{padding-top:48px}
+  #about .sec-head{margin-bottom:20px}
+  .about-big{font-size:22px}}
+@media(min-width:761px){
+  #work .chapters{--pitch:56px;--tabh:46px;padding:10px 0 68px}
+  .chapters .chapter .folder{left:0;right:0}
+  .chapters .chapter .folder-tab{width:max-content;
+    max-width:calc(100% - var(--tabx,0%));height:var(--tabh);
+    padding:2px 24px 8px;gap:14px;border-radius:0;
+    clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 100%,0 100%);
+    justify-content:center}
+  .chapters .chapter .folder-tab::before{inset:1.5px 1.5px 0;
+    border-radius:0;background:#070707;
+    clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 100%,0 100%)}
+  .chapters .chapter .folder-tab::after{display:none;content:none}
+  .chapters .chapter .folder-tab{color:var(--white)!important}
+  .chapters .chapter.c0 .folder-tab,.chapters .chapter.c7 .folder-tab,
+  .chapters .chapter.c6 .folder-tab{color:#0a0a0a!important}
+  .chapters .chapter.c0 .folder-tab::before,
+  .chapters .chapter.c7 .folder-tab::before{background:var(--white)}
+  .chapters .chapter.c3 .folder-tab::before{background:var(--magenta)}
+  .chapters .chapter.c6 .folder-tab::before{background:var(--lime)}
+  .chapters .chapter:hover .folder-tab,.chapters .chapter.open .folder-tab,
+  .chapters .chapter.opening .folder-tab,
+  .chapters .chapter.pulling .folder-tab,
+  .chapters .chapter:focus-within .folder-tab{color:var(--ft)!important}
+  .chapters .chapter:hover .folder-tab::before,
+  .chapters .chapter.open .folder-tab::before,
+  .chapters .chapter.opening .folder-tab::before,
+  .chapters .chapter.pulling .folder-tab::before,
+  .chapters .chapter:focus-within .folder-tab::before{background:var(--fc)}
+  .folder-tab .ft-num{font-size:15px;letter-spacing:0;opacity:1}
+  .folder-tab .ft-title{font-size:15.5px;font-weight:600;letter-spacing:0;
+    text-transform:none;text-align:center}
+  .chapters .chapter .folder-body{top:var(--tabh);
+    height:calc(var(--pitch)*2 + 12px);background:#070707;
+    border:1.5px solid rgba(247,245,239,.94);
+    border-radius:12px 12px 0 0;box-shadow:none}
+  .chapters .chapter.front .folder-body{
+    height:calc(var(--pitch) + 74px - var(--tabh));border-radius:12px}
+  .chapters .chapter:hover .folder-body,
+  .chapters .chapter:focus-within .folder-body{border-color:#fff;box-shadow:none}
+  .chapters .chapter.open .folder-body,
+  .chapters .chapter.opening .folder-body{border-color:var(--fc);box-shadow:none}
+}
+@media(min-width:761px) and (max-width:1023px){
+  #work .chapters{--pitch:52px;--tabh:44px}}
+@media(min-width:1024px){
+  #work .chapters{width:100%;margin:0}}
 </style>
 </head>
 <body class="loading">
@@ -3348,7 +3415,6 @@ footer.snapped-away .foot-ctrl{opacity:0;transition-delay:.22s}
 <button class="about-tama" id="aboutTama" type="button" data-variant="1" aria-pressed="false" aria-label="Tamagotchi — press to hatch a little creature"><img data-asset="assets/tamagotchi.webp" alt="" draggable="false"><span class="tama-creature" aria-hidden="true"><svg viewBox="0 0 16 14" class="pxsvg" aria-hidden="true"><g class="acc acc-cat cr-fill"><rect x="2" y="0" width="2" height="3"/><rect x="12" y="0" width="2" height="3"/><rect class="cr-cheek" x="2" y="1" width="1" height="1"/><rect class="cr-cheek" x="13" y="1" width="1" height="1"/></g><g class="acc acc-ant"><rect class="cr-cheek" x="7" y="0" width="2" height="1"/><rect class="cr-cheek" x="6" y="1" width="4" height="1"/><rect x="7" y="2" width="2" height="1" fill="#f7f5ef"/></g><g class="acc acc-horn cr-cheek"><rect x="0" y="0" width="2" height="1"/><rect x="1" y="1" width="2" height="2"/><rect x="14" y="0" width="2" height="1"/><rect x="13" y="1" width="2" height="2"/></g><g class="cr-fill"><rect x="3" y="3" width="10" height="1"/><rect x="2" y="4" width="12" height="1"/><rect x="1" y="5" width="14" height="5"/><rect x="2" y="10" width="12" height="1"/><rect x="3" y="11" width="10" height="1"/><rect x="3" y="12" width="3" height="2"/><rect x="10" y="12" width="3" height="2"/></g><rect class="cr-cheek" x="2" y="8" width="2" height="1"/><rect class="cr-cheek" x="12" y="8" width="2" height="1"/><g fill="#0a0a0a"><rect class="cr-eye" x="4" y="6" width="2" height="3"/><rect class="cr-eye" x="10" y="6" width="2" height="3"/><rect x="7" y="9" width="2" height="1"/></g><g fill="#f7f5ef"><rect x="4" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/></g></svg></span><span class="star tama-spark ts1" aria-hidden="true"></span><span class="star tama-spark ts2" aria-hidden="true"></span><span class="star tama-spark ts3" aria-hidden="true"></span><span class="tama-hint" id="tamaHint" aria-hidden="true">PRESS ME ✦</span></button><div class="xel gbars hm about-gbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="sec-head reveal">
     <h2>About<br><span class="lim">me</span> <span class="outline">✦</span></h2>
-    <p class="sec-note">Graphic &amp; brand designer. <b class="uiux-line">UI/UX at Tiltan.</b></p>
   </div>
   <div class="about-grid">
     <div class="reveal">
@@ -4277,6 +4343,33 @@ if(gauntEl){
     }
     flying=requestAnimationFrame(step);
   });
+})();
+</script>
+
+<script>
+/* ---- v92: hero subtitle types itself once the loader lifts ---- */
+(function(){
+  var el=document.querySelector('.hero-sub p'); if(!el)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var full=el.textContent; el.textContent=''; el.classList.add('typing');
+  el.setAttribute('aria-label',full);
+  var started=false;
+  function type(){
+    if(started)return; started=true;
+    var i=0;
+    (function step(){
+      el.textContent=full.slice(0,++i);
+      if(i<full.length)setTimeout(step,46);
+    })();
+  }
+  if(document.body.classList.contains('loaded'))type();
+  else{
+    var mo=new MutationObserver(function(){
+      if(document.body.classList.contains('loaded')){mo.disconnect();type();}
+    });
+    mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+    setTimeout(function(){mo.disconnect();type();},6000);
+  }
 })();
 </script>
 </body>
